@@ -1,0 +1,38 @@
+{
+  "name": "4-Cut Splitter — Photo Booth Strip Cutter",
+  "short_name": "4-Cut Splitter",
+  "description": "Split a Life4Cut or Photoism 4-cut photo booth strip into clean 1:1 squares for Instagram, plus 4:5 posts and 9:16 stories. Automatic frame detection, batch ZIP download, 100% offline.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0B0C0F",
+  "theme_color": "#0B0C0F",
+  "lang": "en",
+  "dir": "ltr",
+  "categories": [
+    "photo",
+    "utilities",
+    "productivity"
+  ],
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

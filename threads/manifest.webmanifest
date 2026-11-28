@@ -1,0 +1,38 @@
+{
+  "name": "리치킹덤 스레드 스튜디오",
+  "short_name": "스레드 스튜디오",
+  "description": "상품명과 핵심 포인트만 넣으면 첫 줄 후킹과 본문, 첫 댓글 링크까지 10초 만에 스레드 초안이 나옵니다. 7일 키우기 농장과 발행 기록, 사진 2장 미리보기까지.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#08090C",
+  "theme_color": "#08090C",
+  "lang": "ko",
+  "dir": "ltr",
+  "categories": [
+    "productivity",
+    "social",
+    "utilities"
+  ],
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

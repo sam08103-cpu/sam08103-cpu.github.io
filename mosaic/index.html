@@ -1,0 +1,1242 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no">
+<title>EXIF·모자이크 — 사진 개인정보 지우기</title>
+<meta name="description" content="사진을 고르면 위치·기기·촬영 정보를 바로 점검하고, 손가락으로 문질러 얼굴과 계좌번호를 가린 뒤 메타데이터가 0건인 파일로 저장하는 리치킹덤 웹앱입니다.">
+<meta name="theme-color" content="#0B0C0F">
+<meta name="color-scheme" content="dark">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="EXIF 모자이크">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<style>
+:root{
+  --bg:#0B0C0F; --bg2:#0F1116; --card:#15171E; --card2:#1B1E27; --card3:#22252F;
+  --line:rgba(255,255,255,.085); --line2:rgba(255,255,255,.055);
+  --ink:#F5F3ED; --ink2:#B7B4AB; --muted:#7C7A73;
+  --gold:#E7B54A; --gold2:#F8DE9C; --goldsoft:rgba(231,181,74,.13); --goldline:rgba(231,181,74,.34);
+  --good:#5FDF95; --danger:#F87171;
+  --sans:'Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR','Noto Sans CJK KR',system-ui,sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;height:100%}
+html{-webkit-text-size-adjust:100%}
+body{
+  background:var(--bg); color:var(--ink); font-family:var(--sans);
+  -webkit-font-smoothing:antialiased; overflow:hidden; overscroll-behavior:none;
+  -webkit-user-select:none; user-select:none; touch-action:manipulation;
+  background-image:radial-gradient(120% 42% at 50% -6%,rgba(231,181,74,.13),transparent 60%);
+  background-repeat:no-repeat;
+}
+[hidden]{display:none!important}
+button{font-family:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer}
+input{font-family:inherit}
+b,i,p{margin:0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+.app{height:100dvh;display:flex;flex-direction:column;max-width:460px;margin:0 auto;position:relative}
+@supports not (height:100dvh){.app{height:100vh}}
+
+/* ---------- header ---------- */
+.hdr{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:calc(env(safe-area-inset-top,0px) + 12px) 16px 10px}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.mark{width:35px;height:35px;border-radius:11px;flex:0 0 auto;display:grid;place-items:center;
+  background:linear-gradient(155deg,#F8DE9C,#D2A03A);box-shadow:0 4px 14px rgba(231,181,74,.24)}
+.mark svg{width:19px;height:19px;color:#241B05}
+.bt{display:flex;flex-direction:column;gap:1px;min-width:0}
+.bt b{font-size:15px;font-weight:800;letter-spacing:-.015em;white-space:nowrap;line-height:1.25}
+.bt i{font-style:normal;font-size:10px;letter-spacing:.06em;color:var(--muted);white-space:nowrap}
+.ghost{flex:0 0 auto;height:34px;padding:0 12px;border-radius:10px;font-size:11.5px;font-weight:700;
+  color:var(--ink2);background:rgba(255,255,255,.045);border:1px solid var(--line)}
+.ghost:disabled{opacity:.34}
+
+/* ---------- meta card ---------- */
+.meta{flex:0 0 auto;margin:0 14px 7px;padding:9px 12px 8px;border-radius:14px;
+  background:var(--card);border:1px solid var(--line)}
+.mhead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:7px}
+.file{flex:1 1 auto;min-width:0;font-size:10.5px;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.file em{font-style:normal;color:var(--muted)}
+.badge{flex:0 0 auto;font-size:10px;font-weight:800;letter-spacing:.01em;padding:3.5px 8px;border-radius:999px;border:1px solid var(--line);color:var(--muted);background:var(--card2)}
+.badge.bad{color:#FFB4A8;background:rgba(248,113,113,.11);border-color:rgba(248,113,113,.34)}
+.badge.ok{color:#8BF0BB;background:rgba(95,223,149,.1);border-color:rgba(95,223,149,.3)}
+.chips{display:flex;flex-wrap:wrap;gap:4px;padding-bottom:1px}
+.chip{flex:0 0 auto;display:inline-flex;align-items:baseline;gap:5px;font-size:10.5px;line-height:1.15;
+  padding:5px 8px;border-radius:8px;background:var(--card2);border:1px solid var(--line);color:var(--ink2);white-space:nowrap}
+.chip i{font-style:normal;font-weight:800;font-size:9px;letter-spacing:.02em;color:var(--muted)}
+.chip.bad{background:rgba(248,113,113,.07);border-color:rgba(248,113,113,.28)}
+.chip.bad i{color:#FF9E90}
+.chip.ok{background:rgba(95,223,149,.06);border-color:rgba(95,223,149,.26)}
+.chip.ok i{color:#7EE7AF}
+.mnote{margin:6px 0 0;font-size:10px;line-height:1.5;color:var(--muted)}
+
+/* ---------- stage ---------- */
+.stage{flex:1 1 auto;min-height:120px;position:relative;margin:0 10px;border-radius:18px;overflow:hidden;
+  border:1px solid var(--line);
+  background:
+    radial-gradient(120% 90% at 50% 0%,rgba(255,255,255,.05),rgba(255,255,255,0) 60%),
+    repeating-conic-gradient(#14161C 0% 25%,#101218 0% 50%) 0 0/18px 18px;}
+#view{display:block;width:100%;height:100%;touch-action:none;cursor:crosshair}
+.empty{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;padding:18px 22px;gap:9px;background:linear-gradient(180deg,rgba(15,17,22,.55),rgba(11,12,15,.86))}
+.eicon{width:62px;height:62px;border-radius:19px;display:grid;place-items:center;margin-bottom:2px;
+  background:radial-gradient(120% 120% at 32% 20%,rgba(231,181,74,.24),rgba(231,181,74,.05));
+  border:1px solid var(--goldline);box-shadow:0 8px 24px rgba(0,0,0,.3)}
+.eicon svg{width:30px;height:30px;color:var(--gold2)}
+.empty b{font-size:15px;font-weight:800;letter-spacing:-.01em}
+.empty p{font-size:11.5px;line-height:1.62;color:var(--ink2);max-width:260px}
+.big{height:48px;padding:0 26px;border-radius:14px;font-size:13.5px;font-weight:800;margin-top:4px;
+  background:linear-gradient(160deg,#F9E3AE,#E3B34B);color:#241B05;box-shadow:0 6px 18px rgba(231,181,74,.26)}
+.link{font-size:11px;color:var(--muted);text-decoration:underline;text-decoration-color:rgba(255,255,255,.2);text-underline-offset:3px;padding:6px}
+.ebadges{display:flex;gap:5px;flex-wrap:wrap;justify-content:center;margin-top:6px}
+.ebadges span{font-size:9px;color:var(--muted);padding:4px 7px;border-radius:7px;background:rgba(255,255,255,.04);border:1px solid var(--line2)}
+.hint{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);z-index:3;pointer-events:none;
+  font-size:10px;color:#241B05;background:rgba(248,222,156,.92);padding:6px 11px;border-radius:999px;
+  box-shadow:0 4px 14px rgba(0,0,0,.35);white-space:nowrap}
+
+/* ---------- panel ---------- */
+.panel{flex:0 0 auto;display:flex;flex-direction:column;gap:7px;
+  padding:8px 14px calc(env(safe-area-inset-bottom,0px) + 11px)}
+.tools{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;padding:4px;border-radius:14px;
+  background:var(--card);border:1px solid var(--line)}
+.tool{display:flex;align-items:center;justify-content:center;gap:6px;height:38px;border-radius:10px;
+  font-size:12.5px;font-weight:700;color:var(--ink2);transition:background .15s,color .15s}
+.tool svg{width:15px;height:15px;flex:0 0 auto}
+.tool.on{background:linear-gradient(160deg,#F9E3AE,#E3B34B);color:#241B05;box-shadow:0 3px 12px rgba(231,181,74,.2)}
+.ctx{min-height:32px;display:flex;flex-direction:column;justify-content:center}
+.srow{display:flex;align-items:center;gap:9px;height:32px}
+.sl{flex:0 0 auto;width:24px;font-size:10.5px;color:var(--muted);letter-spacing:.02em}
+.sv{flex:0 0 auto;width:24px;text-align:right;font-size:10.5px;color:var(--ink2);font-variant-numeric:tabular-nums}
+input[type=range]{-webkit-appearance:none;appearance:none;flex:1 1 auto;height:28px;background:transparent;margin:0;min-width:0}
+input[type=range]::-webkit-slider-runnable-track{height:5px;border-radius:3px;
+  background:linear-gradient(90deg,#E7B54A var(--p,40%),rgba(255,255,255,.09) var(--p,40%))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;margin-top:-7.5px;border-radius:50%;
+  background:#FBF3DF;border:2px solid #D9A93F;box-shadow:0 2px 8px rgba(0,0,0,.45)}
+input[type=range]::-moz-range-track{height:5px;border-radius:3px;background:rgba(255,255,255,.09)}
+input[type=range]::-moz-range-progress{height:5px;border-radius:3px;background:#E7B54A}
+input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:#FBF3DF;border:2px solid #D9A93F}
+.colors{display:flex;align-items:center;gap:8px;height:32px}
+.dot{width:24px;height:24px;border-radius:8px;background:var(--c,#000);border:1.5px solid rgba(255,255,255,.18);position:relative}
+.dot.on{border-color:var(--gold2);box-shadow:0 0 0 3px rgba(231,181,74,.17)}
+.cn{font-size:10px;color:var(--muted);margin-left:2px}
+.acts{display:grid;grid-template-columns:1.15fr .5fr .78fr 1.35fr;gap:6px}
+.act{height:46px;border-radius:12px;display:flex;align-items:center;justify-content:center;gap:4px;
+  font-size:12.5px;font-weight:700;color:var(--ink2);background:var(--card2);border:1px solid var(--line)}
+.act svg{width:16px;height:16px}
+.act.ico{padding:0}
+.act:disabled{opacity:.33}
+.act.primary{background:linear-gradient(160deg,#F9E3AE,#E3B34B);color:#241B05;border:0;
+  box-shadow:0 5px 16px rgba(231,181,74,.24);font-weight:800}
+
+/* ---------- sheet ---------- */
+.sheet{position:fixed;inset:0;z-index:60;display:flex;align-items:flex-end;justify-content:center}
+.scrim{position:absolute;inset:0;background:rgba(4,5,7,.66);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+.shbody{position:relative;width:100%;max-width:460px;background:#12141A;border-radius:22px 22px 0 0;
+  border-top:1px solid var(--line);padding:14px 16px calc(env(safe-area-inset-bottom,0px) + 16px);
+  box-shadow:0 -16px 40px rgba(0,0,0,.55);animation:up .2s ease}
+@keyframes up{from{transform:translateY(18px);opacity:.5}to{transform:none;opacity:1}}
+.shhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.shhead b{font-size:13.5px;font-weight:800}
+.shhead .x{font-size:11.5px;color:var(--muted);padding:6px 8px;margin-right:-8px}
+.fmt{display:flex;align-items:center;gap:11px;width:100%;text-align:left;padding:12px;border-radius:13px;
+  background:var(--card);border:1px solid var(--line);margin-bottom:8px}
+.fmt:active{background:var(--card2)}
+.fmt .tag{flex:0 0 auto;width:46px;height:31px;border-radius:8px;display:grid;place-items:center;
+  font-size:10.5px;font-weight:800;letter-spacing:.03em;color:var(--gold2);background:rgba(231,181,74,.13);border:1px solid var(--goldline)}
+.fmt .tag.j{color:#B7CEFF;background:rgba(120,170,255,.11);border-color:rgba(120,170,255,.26)}
+.ftxt b{display:block;font-size:12.5px;font-weight:700;margin-bottom:2px}
+.ftxt i{font-style:normal;font-size:10px;color:var(--muted)}
+.shnote{font-size:10px;line-height:1.55;color:var(--muted);margin:3px 2px 0}
+.warnbox{margin-top:9px;padding:10px 11px;border-radius:11px;background:rgba(248,113,113,.08);border:1px solid rgba(248,113,113,.26)}
+.warnbox b{display:block;font-size:11.5px;margin-bottom:3px;color:#FFC3B8}
+.warnbox p{font-size:10px;line-height:1.5;color:#D8B3AC}
+
+/* ---------- toast ---------- */
+.toast{position:fixed;left:12px;right:12px;margin:0 auto;max-width:436px;bottom:220px;
+  z-index:70;display:flex;align-items:center;gap:10px;
+  background:#1D2029;border:1px solid rgba(255,255,255,.11);border-radius:14px;padding:10px 12px;
+  box-shadow:0 14px 34px rgba(0,0,0,.55);animation:tin .18s ease}
+@keyframes tin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+#toastText{flex:1 1 auto;min-width:0}
+#toastText b{display:block;font-size:11.5px;font-weight:700;line-height:1.35}
+#toastText i{display:block;font-style:normal;font-size:9.5px;color:var(--muted);line-height:1.4;margin-top:2px}
+#toastAct{flex:0 0 auto;font-size:11px;font-weight:800;color:#241B05;padding:8px 11px;border-radius:9px;
+  background:linear-gradient(160deg,#F9E3AE,#E3B34B)}
+
+/* deed.page 무료 배지가 하단 버튼을 덮지 않도록 자리 비움 */
+body.deed-badge .panel{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 58px)}
+
+@media (max-height:720px){
+  .meta{padding:7px 11px 7px}
+  .mnote{display:none}
+  .act{height:42px}
+  .tool{height:34px}
+  .hdr{padding-top:calc(env(safe-area-inset-top,0px) + 8px);padding-bottom:6px}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="hdr">
+    <div class="brand">
+      <span class="mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.4-2.9 7.4-7 9-4.1-1.6-7-4.6-7-9V6l7-3z"/><path d="M9 11.8l2 2 4-4.2"/></svg>
+      </span>
+      <span class="bt"><b>EXIF·모자이크</b><i>사진 개인정보 지우기</i></span>
+    </div>
+    <button class="ghost" id="btnNew" disabled>새 사진</button>
+  </header>
+
+  <section class="meta" id="meta" hidden>
+    <div class="mhead">
+      <span class="file" id="fileName">사진</span>
+      <span class="badge" id="metaBadge">점검 중</span>
+    </div>
+    <div class="chips" id="chips"></div>
+    <p class="mnote" id="mnote">저장하면 사진을 새로 그려서 위치·기기·촬영 정보가 0건인 파일로 만들어져요</p>
+  </section>
+
+  <main class="stage" id="stage">
+    <div class="empty" id="empty">
+      <div class="eicon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="8.6" cy="9.6" r="1.7"/><path d="M4.2 17.4l4.3-4.3 3 3 2.6-2.6 5.7 5.7"/></svg>
+      </div>
+      <b>가릴 사진을 골라 주세요</b>
+      <p>스레드·당근에 올리기 전, 위치 정보와 얼굴·계좌번호를 한 번에 정리해요.</p>
+      <button class="big" id="btnPick">사진 선택</button>
+      <button class="link" id="btnDemo">예시 사진으로 먼저 해보기</button>
+      <div class="ebadges"><span>100% 기기 안에서 처리</span><span>서버 전송 없음</span><span>가입 없음</span></div>
+    </div>
+    <canvas id="view"></canvas>
+    <div class="hint" id="hint" hidden>손가락으로 문질러 가리세요</div>
+  </main>
+
+  <section class="panel" id="panel">
+    <div class="tools" id="tools" role="group" aria-label="가리기 도구">
+      <button class="tool on" data-tool="mosaic" aria-pressed="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="6.5" height="6.5" rx="1.2"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.2"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.2"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.2"/></svg>
+        모자이크
+      </button>
+      <button class="tool" data-tool="blur" aria-pressed="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2.4"/><path d="M6.4 6.4a8 8 0 0 0 0 11.2M17.6 17.6a8 8 0 0 0 0-11.2M3.6 3.6a12 12 0 0 0 0 16.8M20.4 20.4a12 12 0 0 0 0-16.8"/></svg>
+        블러
+      </button>
+      <button class="tool" data-tool="solid" aria-pressed="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="4.5" width="15" height="15" rx="3"/><path d="M8 15.5l7.5-7.5" opacity=".45"/></svg>
+        가리기
+      </button>
+    </div>
+
+    <div class="srow">
+      <span class="sl">굵기</span>
+      <input type="range" id="brush" min="10" max="90" value="36" step="1" aria-label="브러시 굵기">
+      <span class="sv" id="brushV">36</span>
+    </div>
+
+    <div class="ctx">
+      <div class="srow" data-for="mosaic">
+        <span class="sl">픽셀</span>
+        <input type="range" id="cell" min="4" max="28" value="12" step="1" aria-label="모자이크 픽셀 크기">
+        <span class="sv" id="cellV">12</span>
+      </div>
+      <div class="srow" data-for="blur" hidden>
+        <span class="sl">강도</span>
+        <input type="range" id="blurAmt" min="6" max="40" value="18" step="1" aria-label="블러 강도">
+        <span class="sv" id="blurV">18</span>
+      </div>
+      <div class="colors" data-for="solid" hidden>
+        <button class="dot on" data-color="#000000" style="--c:#0A0A0C" aria-label="검정으로 가리기"></button>
+        <button class="dot" data-color="#ffffff" style="--c:#FFFFFF" aria-label="흰색으로 가리기"></button>
+        <button class="dot" data-color="#8A8F98" style="--c:#8A8F98" aria-label="회색으로 가리기"></button>
+        <span class="cn">가리는 색</span>
+      </div>
+    </div>
+
+    <div class="acts">
+      <button class="act" id="btnUndo" disabled>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14l-4-4 4-4"/><path d="M5 10h8.5a5.5 5.5 0 1 1 0 11H10"/></svg>
+        되돌리기
+      </button>
+      <button class="act ico" id="btnRedo" aria-label="다시 실행" disabled>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14l4-4-4-4"/><path d="M19 10h-8.5a5.5 5.5 0 1 0 0 11H14"/></svg>
+      </button>
+      <button class="act" id="btnReset" disabled>원본</button>
+      <button class="act primary" id="btnSave" disabled>저장</button>
+    </div>
+  </section>
+</div>
+
+<input type="file" id="file" accept="image/*" hidden>
+
+<div class="sheet" id="sheet" hidden>
+  <div class="scrim" data-close="1"></div>
+  <div class="shbody" role="dialog" aria-modal="true" aria-label="저장 형식 선택">
+    <div class="shhead"><b>저장 형식</b><button class="x" data-close="1">닫기</button></div>
+    <button class="fmt" data-fmt="png">
+      <span class="tag">PNG</span>
+      <span class="ftxt"><b>고화질 PNG</b><i>무손실 · 글자와 선이 가장 선명해요</i></span>
+    </button>
+    <button class="fmt" data-fmt="jpg">
+      <span class="tag j">JPG</span>
+      <span class="ftxt"><b>JPG (용량 작게)</b><i>업로드용 · 화질 95%로 저장해요</i></span>
+    </button>
+    <p class="shnote">저장하는 순간 사진을 새로 그려서 위치·기기·촬영 정보가 0건인 파일로 만들어져요. 원본 사진은 그대로 남습니다.</p>
+  </div>
+</div>
+
+<div class="toast" id="toast" hidden>
+  <span id="toastText"></span>
+  <button id="toastAct" hidden>다음 사진</button>
+</div>
+
+<script>
+/* EXIF·모자이크 — 사진은 이 브라우저 밖으로 한 장도 나가지 않습니다. */
+(function(){
+'use strict';
+
+var MAXSIDE = 3000;
+var $ = function(s){ return document.querySelector(s); };
+var $$ = function(s){ return Array.prototype.slice.call(document.querySelectorAll(s)); };
+
+var stage = $('#stage');
+var view = $('#view');
+var vctx = view.getContext('2d');
+var fileInput = $('#file');
+var emptyEl = $('#empty');
+var metaEl = $('#meta');
+var hintEl = $('#hint');
+var toastEl = $('#toast');
+var toastText = $('#toastText');
+var toastAct = $('#toastAct');
+var sheetEl = $('#sheet');
+
+var S = {
+  loaded:false, busy:false,
+  img:null, srcBlob:null, name:'',
+  W:0, H:0, ow:0, oh:0,
+  scale:1, ox:0, oy:0,
+  strokes:[], undone:[], backup:null,
+  tool:'mosaic', brush:36, cell:12, blur:18, color:'#000000',
+  drawing:false, pointerId:null, stroke:null,
+  base:null, fx:null, fxW:0, fxH:0, bs:0.5,
+  meta:null, cap:false
+};
+
+var work = document.createElement('canvas');
+var wctx = work.getContext('2d');
+var supportsFilter = (function(){
+  try { wctx.filter = 'blur(1px)'; var ok = (wctx.filter === 'blur(1px)'); wctx.filter = 'none'; return ok; }
+  catch(e){ return false; }
+})();
+
+/* ---------------- utils ---------------- */
+function clamp(v,a,b){ return v<a?a:(v>b?b:v); }
+function canvasOf(w,h){ var c=document.createElement('canvas'); c.width=Math.max(1,Math.round(w)); c.height=Math.max(1,Math.round(h)); return c; }
+function fmtSize(b){ if(!b && b!==0) return ''; if(b>1048576) return (b/1048576).toFixed(1)+'MB'; return Math.max(1,Math.round(b/1024))+'KB'; }
+function rr(ctx,x,y,w,h,r){
+  if(ctx.roundRect){ ctx.beginPath(); ctx.roundRect(x,y,w,h,r); return; }
+  ctx.beginPath();
+  ctx.moveTo(x+r,y); ctx.lineTo(x+w-r,y); ctx.quadraticCurveTo(x+w,y,x+w,y+r);
+  ctx.lineTo(x+w,y+h-r); ctx.quadraticCurveTo(x+w,y+h,x+w-r,y+h);
+  ctx.lineTo(x+r,y+h); ctx.quadraticCurveTo(x,y+h,x,y+h-r);
+  ctx.lineTo(x,y+r); ctx.quadraticCurveTo(x,y,x+r,y);
+  ctx.closePath();
+}
+
+/* ---------------- view ---------------- */
+function layout(){
+  if(!S.loaded) return;
+  var box = stage.getBoundingClientRect();
+  var pad = 6;
+  var aw = Math.max(40, box.width - pad*2);
+  var ah = Math.max(40, box.height - pad*2);
+  S.scale = Math.min(aw / S.W, ah / S.H);
+  S.ox = (box.width - S.W*S.scale)/2;
+  S.oy = (box.height - S.H*S.scale)/2;
+  render();
+}
+
+var rafId = 0;
+function requestRender(){
+  if(rafId) return;
+  rafId = requestAnimationFrame(function(){ rafId = 0; render(); });
+}
+
+function render(){
+  if(!S.loaded) return;
+  var box = stage.getBoundingClientRect();
+  var dpr = Math.min(3, window.devicePixelRatio || 1);
+  var cw = Math.max(1, Math.round(box.width * dpr));
+  var ch = Math.max(1, Math.round(box.height * dpr));
+  if(view.width !== cw || view.height !== ch){ view.width = cw; view.height = ch; }
+  vctx.setTransform(1,0,0,1,0,0);
+  vctx.clearRect(0,0,cw,ch);
+  vctx.setTransform(dpr,0,0,dpr,0,0);
+  vctx.imageSmoothingEnabled = true;
+  vctx.imageSmoothingQuality = 'high';
+  vctx.drawImage(work, S.ox, S.oy, S.W*S.scale, S.H*S.scale);
+}
+
+window.addEventListener('resize', function(){ if(S.loaded){ layout(); } });
+if(window.ResizeObserver){ new ResizeObserver(function(){ if(S.loaded) layout(); }).observe(stage); }
+
+/* ---------------- EXIF parse ---------------- */
+var TSIZE = {1:1,2:1,3:2,4:4,5:8,6:1,7:1,8:2,9:4,10:8,11:4,12:8};
+
+function u16(u8,p,le){ if(p+1>=u8.length) return 0; return le ? (u8[p]|(u8[p+1]<<8)) : ((u8[p]<<8)|u8[p+1]); }
+function u32(u8,p,le){
+  if(p+3>=u8.length) return 0;
+  if(le) return (u8[p]|(u8[p+1]<<8)|(u8[p+2]<<16)|(u8[p+3]<<24))>>>0;
+  return ((u8[p]<<24)|(u8[p+1]<<16)|(u8[p+2]<<8)|u8[p+3])>>>0;
+}
+function asciiStr(u8,p,end){
+  var s='', lim = Math.min(end, u8.length, p+300);
+  for(var i=p;i<lim;i++){ if(u8[i]===0) break; s += String.fromCharCode(u8[i]); }
+  return s;
+}
+function rational(u8,p,le){ var n=u32(u8,p,le), d=u32(u8,p+4,le); return d ? n/d : 0; }
+function cleanDate(s){
+  if(!s) return '';
+  var m = s.match(/(\d{4})[:\-.](\d{2})[:\-.](\d{2})[ T](\d{2}):(\d{2})/);
+  if(m) return m[1]+'.'+m[2]+'.'+m[3]+' '+m[4]+':'+m[5];
+  return s.slice(0,19);
+}
+
+function blankMeta(){
+  return {format:'', gps:null, make:'', model:'', date:'', software:'', artist:'', copyright:'', other:[], error:false};
+}
+
+function readIfd(u8, tiff, ifdOff, le, cb){
+  if(ifdOff<0 || ifdOff+2>u8.length) return;
+  var n = u16(u8, ifdOff, le);
+  if(n<1 || n>400) return;
+  for(var i=0;i<n;i++){
+    var e = ifdOff + 2 + i*12;
+    if(e+12>u8.length) break;
+    var tag = u16(u8,e,le);
+    var type = u16(u8,e+2,le);
+    var count = u32(u8,e+4,le);
+    var size = (TSIZE[type]||8) * count;
+    var voff = size>4 ? tiff + u32(u8,e+8,le) : e+8;
+    try { cb(tag, type, count, voff, le); } catch(err){}
+  }
+}
+
+function readGps(u8, tiff, off, le, R){
+  var g = {latRef:'', lonRef:'', lat:null, lon:null, alt:null, altRef:0, date:''};
+  readIfd(u8, tiff, off, le, function(tag,type,count,v){
+    if(tag===1) g.latRef = asciiStr(u8,v,v+count);
+    else if(tag===2) g.lat = [rational(u8,v,le), rational(u8,v+8,le), rational(u8,v+16,le)];
+    else if(tag===3) g.lonRef = asciiStr(u8,v,v+count);
+    else if(tag===4) g.lon = [rational(u8,v,le), rational(u8,v+8,le), rational(u8,v+16,le)];
+    else if(tag===5) g.alt = rational(u8,v,le);
+    else if(tag===6) g.altRef = u8[v];
+    else if(tag===0x1D) g.date = asciiStr(u8,v,v+count);
+  });
+  if(g.lat && g.lon){
+    var lat = g.lat[0] + g.lat[1]/60 + g.lat[2]/3600;
+    var lon = g.lon[0] + g.lon[1]/60 + g.lon[2]/3600;
+    if((g.latRef||'').toUpperCase().indexOf('S')===0) lat = -lat;
+    if((g.lonRef||'').toUpperCase().indexOf('W')===0) lon = -lon;
+    R.gps = { lat:lat, lon:lon, alt: (g.alt!=null ? g.alt*(g.altRef===1?-1:1) : null) };
+  } else if(g.latRef || g.lonRef){
+    R.other.push('위치 태그');
+  }
+}
+
+function parseTiff(u8, off, end, R){
+  if(off+8>u8.length) return;
+  var bo = String.fromCharCode(u8[off],u8[off+1]);
+  var le = bo==='II';
+  if(!le && bo!=='MM') return;
+  if(u16(u8,off+2,le)!==42) return;
+  var ifd0 = off + u32(u8,off+4,le);
+  var exifIfd = 0, gpsIfd = 0;
+  readIfd(u8, off, ifd0, le, function(tag,type,count,v,le2){
+    if(tag===0x010F) R.make = asciiStr(u8,v,v+count);
+    else if(tag===0x0110) R.model = asciiStr(u8,v,v+count);
+    else if(tag===0x0131) R.software = asciiStr(u8,v,v+count);
+    else if(tag===0x013B) R.artist = asciiStr(u8,v,v+count);
+    else if(tag===0x8298) R.copyright = asciiStr(u8,v,v+count);
+    else if(tag===0x0132) R.date = cleanDate(asciiStr(u8,v,v+count));
+    else if(tag===0x8769) exifIfd = u32(u8,v,le2);
+    else if(tag===0x8825) gpsIfd = u32(u8,v,le2);
+  });
+  if(exifIfd && off+exifIfd < u8.length){
+    readIfd(u8, off, off+exifIfd, le, function(tag,type,count,v){
+      if((tag===0x9003 || tag===0x9004) && !R.date) R.date = cleanDate(asciiStr(u8,v,v+count));
+      else if(tag===0x927C) R.other.push('카메라 제조사 기록');
+      else if(tag===0xA420) R.other.push('사진 고유 ID');
+    });
+  }
+  if(gpsIfd && off+gpsIfd < u8.length) readGps(u8, off, off+gpsIfd, le, R);
+}
+
+function parseJpeg(u8,R){
+  var i=2, guard=0;
+  while(i<u8.length-3 && guard++<4000){
+    if(u8[i]!==0xFF){ i++; continue; }
+    var m = u8[i+1];
+    if(m===0xFF){ i++; continue; }
+    if(m===0xD8 || m===0x01 || (m>=0xD0 && m<=0xD7)){ i+=2; continue; }
+    if(m===0xDA) break;
+    var len = (u8[i+2]<<8)|u8[i+3];
+    if(len<2) break;
+    var start = i+4, end = i+2+len;
+    if(m===0xE1){
+      var head = asciiStr(u8,start,Math.min(end,start+48));
+      if(head.indexOf('Exif')===0) parseTiff(u8, start+6, end, R);
+      else if(head.indexOf('http://ns.adobe.com/xap')===0) R.other.push('XMP 편집 기록');
+    } else if(m===0xED){
+      R.other.push('포토샵·IPTC 정보');
+    } else if(m===0xFE){
+      R.other.push('사진 설명 메모');
+    }
+    i = end;
+  }
+}
+
+function parsePng(u8,R){
+  var p=8, guard=0;
+  while(p+12<=u8.length && guard++<4000){
+    var len = ((u8[p]<<24)|(u8[p+1]<<16)|(u8[p+2]<<8)|u8[p+3])>>>0;
+    var t = String.fromCharCode(u8[p+4],u8[p+5],u8[p+6],u8[p+7]);
+    var data = p+8+len;
+    if(t==='eXIf'){
+      var off = p+8;
+      if(String.fromCharCode(u8[off],u8[off+1],u8[off+2],u8[off+3])==='Exif') off += 6;
+      parseTiff(u8, off, data, R);
+    } else if(t==='tEXt' || t==='iTXt' || t==='zTXt'){
+      var txt = asciiStr(u8,p+8,Math.min(data,p+8+80)).toLowerCase();
+      if(txt.indexOf('gps')>=0 || txt.indexOf('location')>=0 || txt.indexOf('latitude')>=0) R.other.push('위치 텍스트');
+      else if(txt.indexOf('parameters')<0) R.other.push('텍스트 메타');
+    } else if(t==='IEND'){ break; }
+    p = data + 4;
+  }
+}
+
+function parseWebp(u8,R){
+  var p=12, guard=0;
+  while(p+8<=u8.length && guard++<400){
+    var tag = String.fromCharCode(u8[p],u8[p+1],u8[p+2],u8[p+3]);
+    var size = (u8[p+4]|(u8[p+5]<<8)|(u8[p+6]<<16)|(u8[p+7]<<24))>>>0;
+    var data = p+8;
+    if(tag==='EXIF'){
+      var off = data;
+      if(String.fromCharCode(u8[off],u8[off+1],u8[off+2],u8[off+3])==='Exif') off += 6;
+      parseTiff(u8, off, data+size, R);
+    } else if(tag==='XMP '){
+      R.other.push('XMP 편집 기록');
+    }
+    p = data + size + (size % 2);
+  }
+}
+
+function parseMeta(buf, type){
+  var R = blankMeta();
+  try {
+    var u8 = new Uint8Array(buf);
+    if(u8.length>3 && u8[0]===0xFF && u8[1]===0xD8){ R.format='JPEG'; parseJpeg(u8,R); }
+    else if(u8.length>8 && u8[0]===0x89 && u8[1]===0x50){ R.format='PNG'; parsePng(u8,R); }
+    else if(u8.length>12 && String.fromCharCode(u8[0],u8[1],u8[2],u8[3])==='RIFF'){ R.format='WebP'; parseWebp(u8,R); }
+    else { R.format = (type||'').replace('image/','').toUpperCase() || 'IMAGE'; }
+  } catch(e){ R.error = true; }
+  return R;
+}
+
+function metaCats(m){
+  if(!m) return [];
+  var c = [];
+  if(m.gps) c.push('위치');
+  if(m.make || m.model) c.push('기기');
+  if(m.date) c.push('촬영일');
+  if(m.software || m.artist || m.copyright) c.push('작성자');
+  if(m.other && m.other.length) c.push('기타');
+  return c;
+}
+
+/* ---------------- meta UI ---------------- */
+function chip(kind, label, value){
+  var s = document.createElement('span');
+  s.className = 'chip ' + kind;
+  var i = document.createElement('i');
+  i.textContent = label;
+  s.appendChild(i);
+  s.appendChild(document.createTextNode(value));
+  return s;
+}
+
+function renderMeta(){
+  var m = S.meta || blankMeta();
+  var cats = metaCats(m);
+
+  var f = $('#fileName');
+  f.textContent = '';
+  f.appendChild(document.createTextNode(S.name + ' '));
+  var em = document.createElement('em');
+  em.textContent = '· ' + S.ow + '×' + S.oh + (S.srcBlob ? ' · ' + fmtSize(S.srcBlob.size) : '');
+  f.appendChild(em);
+
+  var badge = $('#metaBadge');
+  if(cats.length){ badge.className = 'badge bad'; badge.textContent = cats.length + '종 감지'; }
+  else { badge.className = 'badge ok'; badge.textContent = '정보 없음'; }
+
+  var box = $('#chips');
+  box.textContent = '';
+  if(m.gps){
+    box.appendChild(chip('bad','위치', m.gps.lat.toFixed(5) + ', ' + m.gps.lon.toFixed(5)));
+  }
+  if(m.model || m.make){
+    box.appendChild(chip('bad','기기', ((m.make || '') + ' ' + (m.model || '')).trim()));
+  }
+  if(m.date) box.appendChild(chip('warn','촬영일', m.date));
+  if(m.software) box.appendChild(chip('warn','편집', m.software.slice(0,18)));
+  if(m.artist || m.copyright) box.appendChild(chip('warn','작성자', (m.artist || m.copyright).slice(0,18)));
+  if(m.other && m.other.length) box.appendChild(chip('warn','기타', m.other.slice(0,2).join(' · ')));
+  if(!cats.length){
+    box.appendChild(chip('ok','점검 결과','위치·기기·촬영 정보 없음'));
+    box.appendChild(chip('ok','저장','새로 그려 0건으로 저장'));
+  }
+
+  $('#mnote').textContent = cats.length
+    ? '저장하면 사진을 새로 그려서 위 정보가 0건으로 지워져요'
+    : '지울 정보가 없었어요. 저장하면 0건인 새 파일로 만들어요';
+}
+
+/* ---------------- stroke engine ---------------- */
+function prepFx(st){
+  S.base = canvasOf(S.W, S.H);
+  S.base.getContext('2d').drawImage(work, 0, 0);
+  S.bs = supportsFilter ? 0.5 : 0.3;
+
+  if(st.tool === 'mosaic'){
+    var c = Math.max(2, Math.round(st.cell));
+    var fw = Math.max(2, Math.ceil(S.W / c)), fh = Math.max(2, Math.ceil(S.H / c));
+    S.fx = canvasOf(fw, fh); S.fxW = fw; S.fxH = fh;
+    var f = S.fx.getContext('2d');
+    f.imageSmoothingEnabled = true;
+    f.imageSmoothingQuality = 'high';
+    f.drawImage(S.base, 0, 0, fw, fh);
+  } else if(st.tool === 'blur'){
+    var bs = S.bs;
+    var bw = Math.max(2, Math.round(S.W * bs)), bh = Math.max(2, Math.round(S.H * bs));
+    S.fx = canvasOf(bw, bh); S.fxW = bw; S.fxH = bh;
+    var f2 = S.fx.getContext('2d');
+    f2.imageSmoothingEnabled = true;
+    f2.imageSmoothingQuality = 'high';
+    if(supportsFilter && st.blur > 0){ f2.filter = 'blur(' + Math.max(0.4, (st.blur * bs)).toFixed(2) + 'px)'; }
+    f2.drawImage(S.base, 0, 0, bw, bh);
+    f2.filter = 'none';
+  } else {
+    S.fx = null; S.fxW = 0; S.fxH = 0;
+  }
+}
+
+var softC = null;
+function softCanvas(d){
+  if(!softC || softC.width !== d) softC = canvasOf(d, d);
+  return softC;
+}
+
+function stamp(st, p){
+  var r = st.r;
+  if(r <= 0) return;
+  var px = clamp(p.x, r, Math.max(r, S.W - r));
+  var py = clamp(p.y, r, Math.max(r, S.H - r));
+
+  if(st.tool === 'solid'){
+    wctx.save();
+    wctx.beginPath();
+    wctx.arc(px, py, r, 0, 6.2832);
+    wctx.fillStyle = st.color;
+    wctx.fill();
+    wctx.restore();
+    return;
+  }
+  if(!S.fx || !S.fxW || !S.fxH) return;
+
+  if(st.tool === 'blur'){
+    /* 가장자리를 부드럽게 풀어주는 스탬프 */
+    var bs = S.bs;
+    var rr2 = Math.ceil(r);
+    var d = rr2 * 2;
+    var c2 = softCanvas(d);
+    var cc = c2.getContext('2d');
+    cc.globalCompositeOperation = 'source-over';
+    cc.clearRect(0, 0, d, d);
+    cc.imageSmoothingEnabled = true;
+    cc.imageSmoothingQuality = 'high';
+    cc.drawImage(S.fx, (px - rr2) * bs, (py - rr2) * bs, d * bs, d * bs, 0, 0, d, d);
+    cc.globalCompositeOperation = 'destination-in';
+    var grad = cc.createRadialGradient(rr2, rr2, r * 0.42, rr2, rr2, r);
+    grad.addColorStop(0, 'rgba(0,0,0,1)');
+    grad.addColorStop(0.68, 'rgba(0,0,0,.94)');
+    grad.addColorStop(1, 'rgba(0,0,0,0)');
+    cc.fillStyle = grad;
+    cc.fillRect(0, 0, d, d);
+    cc.globalCompositeOperation = 'source-over';
+    wctx.drawImage(c2, px - rr2, py - rr2);
+    return;
+  }
+
+  wctx.save();
+  wctx.beginPath();
+  wctx.arc(px, py, r, 0, 6.2832);
+  wctx.clip();
+
+  var c = Math.max(2, Math.round(st.cell));
+  var sx = clamp(Math.floor((px - r) / c), 0, S.fxW - 1);
+  var sy = clamp(Math.floor((py - r) / c), 0, S.fxH - 1);
+  var ex = clamp(Math.ceil((px + r) / c), sx + 1, S.fxW);
+  var ey = clamp(Math.ceil((py + r) / c), sy + 1, S.fxH);
+  wctx.imageSmoothingEnabled = false;
+  wctx.drawImage(S.fx, sx, sy, ex - sx, ey - sy, sx * c, sy * c, (ex - sx) * c, (ey - sy) * c);
+  wctx.restore();
+}
+
+function pushPoint(st, p){
+  var x = clamp(p.x, 0, S.W), y = clamp(p.y, 0, S.H);
+  var pts = st.pts;
+  if(!pts.length){ pts.push({x:x,y:y}); stamp(st, {x:x,y:y}); return; }
+  var last = pts[pts.length - 1];
+  var dx = x - last.x, dy = y - last.y;
+  var d = Math.sqrt(dx*dx + dy*dy);
+  if(d < 0.5) return;
+  var step = Math.max(1.2, st.r * 0.22);
+  var n = Math.max(1, Math.ceil(d / step));
+  for(var i=1;i<=n;i++){
+    var t = i / n;
+    var q = {x: last.x + dx*t, y: last.y + dy*t};
+    pts.push(q);
+    stamp(st, q);
+  }
+}
+
+function toImage(e){
+  var r = view.getBoundingClientRect();
+  return { x: (e.clientX - r.left - S.ox) / S.scale, y: (e.clientY - r.top - S.oy) / S.scale };
+}
+
+function beginStroke(p){
+  var st = {
+    tool: S.tool,
+    r: Math.max(3, S.brush / S.scale),
+    cell: Math.max(2, Math.round(S.cell / S.scale)),
+    blur: Math.max(1, (S.blur / S.scale) * 0.6),
+    color: S.color,
+    pts: []
+  };
+  S.drawing = true;
+  S.stroke = st;
+  prepFx(st);
+  pushPoint(st, p);
+  hintEl.hidden = true;
+  requestRender();
+}
+
+function endStroke(){
+  if(!S.drawing) return;
+  S.drawing = false;
+  S.pointerId = null;
+  var st = S.stroke;
+  S.stroke = null;
+  S.base = null; S.fx = null;
+  if(st && st.pts.length){
+    S.strokes.push(st);
+    if(S.strokes.length > 240) S.strokes.shift();
+    S.undone = [];
+    S.backup = null;
+  }
+  refresh();
+  requestRender();
+}
+
+function onDown(e){
+  if(!S.loaded || S.busy) return;
+  if(e.pointerType === 'mouse' && e.button !== 0) return;
+  if(S.drawing) return;
+  e.preventDefault();
+  S.pointerId = e.pointerId;
+  if(view.setPointerCapture){ try { view.setPointerCapture(e.pointerId); } catch(err){} }
+  beginStroke(toImage(e));
+}
+
+function onMove(e){
+  if(!S.drawing || e.pointerId !== S.pointerId) return;
+  e.preventDefault();
+  var list = e.getCoalescedEvents ? e.getCoalescedEvents() : null;
+  if(list && list.length){
+    for(var i=0;i<list.length;i++) pushPoint(S.stroke, toImage(list[i]));
+  } else {
+    pushPoint(S.stroke, toImage(e));
+  }
+  requestRender();
+}
+
+view.addEventListener('pointerdown', onDown);
+view.addEventListener('pointermove', onMove);
+view.addEventListener('pointerup', function(e){ if(e.pointerId === S.pointerId || S.pointerId == null) endStroke(); });
+view.addEventListener('pointercancel', endStroke);
+view.addEventListener('lostpointercapture', function(){ if(S.drawing) endStroke(); });
+
+/* 화면 스크롤·확대 차단 */
+['touchstart','touchmove','gesturestart'].forEach(function(t){
+  view.addEventListener(t, function(e){ if(S.loaded) e.preventDefault(); }, {passive:false});
+});
+view.addEventListener('wheel', function(e){ e.preventDefault(); }, {passive:false});
+document.addEventListener('gesturestart', function(e){ e.preventDefault(); }, {passive:false});
+
+/* ---------------- history ---------------- */
+function repaint(){
+  if(!S.loaded) return;
+  wctx.setTransform(1,0,0,1,0,0);
+  wctx.clearRect(0,0,S.W,S.H);
+  wctx.imageSmoothingEnabled = true;
+  wctx.imageSmoothingQuality = 'high';
+  wctx.drawImage(S.img, 0, 0, S.W, S.H);
+  for(var i=0;i<S.strokes.length;i++){
+    var st = S.strokes[i];
+    prepFx(st);
+    for(var j=0;j<st.pts.length;j++) stamp(st, st.pts[j]);
+  }
+  S.base = null; S.fx = null;
+  requestRender();
+}
+
+function undo(){
+  if(!S.loaded || S.busy || S.drawing) return;
+  if(S.strokes.length){
+    S.undone.push(S.strokes.pop());
+    repaint();
+  } else if(S.backup){
+    S.strokes = S.backup;
+    S.backup = null;
+    repaint();
+  }
+  refresh();
+}
+
+function redo(){
+  if(!S.loaded || S.busy || S.drawing || !S.undone.length) return;
+  S.strokes.push(S.undone.pop());
+  repaint();
+  refresh();
+}
+
+function resetAll(){
+  if(!S.loaded || !S.strokes.length) return;
+  S.backup = S.strokes.slice();
+  S.strokes = [];
+  S.undone = [];
+  repaint();
+  refresh();
+  showToast('편집을 모두 지웠어요', '되돌리기로 살릴 수 있어요', false);
+}
+
+/* ---------------- save ---------------- */
+function inspect(blob, cb){
+  var fr = new FileReader();
+  fr.onload = function(){
+    var u8 = new Uint8Array(fr.result);
+    var hits = [];
+    if(u8[0]===0xFF && u8[1]===0xD8){
+      var i=2, guard=0;
+      while(i<u8.length-3 && guard++<4000){
+        if(u8[i]!==0xFF){ i++; continue; }
+        var m = u8[i+1];
+        if(m===0xFF){ i++; continue; }
+        if(m===0xD8 || m===0x01 || (m>=0xD0 && m<=0xD7)){ i+=2; continue; }
+        if(m===0xDA) break;
+        var len = (u8[i+2]<<8)|u8[i+3];
+        if(len<2) break;
+        if(m===0xE1) hits.push('EXIF');
+        else if(m===0xED) hits.push('IPTC');
+        else if(m===0xFE) hits.push('메모');
+        i = i+2+len;
+      }
+    } else if(u8[0]===0x89 && u8[1]===0x50){
+      var p=8, g2=0;
+      while(p+12<=u8.length && g2++<4000){
+        var l = ((u8[p]<<24)|(u8[p+1]<<16)|(u8[p+2]<<8)|u8[p+3])>>>0;
+        var t = String.fromCharCode(u8[p+4],u8[p+5],u8[p+6],u8[p+7]);
+        if(t==='tEXt'||t==='iTXt'||t==='zTXt'||t==='eXIf') hits.push(t);
+        if(t==='IEND') break;
+        p = p+12+l;
+      }
+    }
+    cb({ clean: hits.length===0, hits: hits });
+  };
+  fr.onerror = function(){ cb({ clean:true, hits:[] }); };
+  fr.readAsArrayBuffer(blob);
+}
+
+function stampName(){
+  var d = new Date();
+  function z(n){ return n<10 ? '0'+n : ''+n; }
+  return '' + d.getFullYear() + z(d.getMonth()+1) + z(d.getDate()) + '_' + z(d.getHours()) + z(d.getMinutes()) + z(d.getSeconds());
+}
+
+function deliver(blob, name){
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement('a');
+  a.href = url;
+  a.download = name;
+  a.rel = 'noopener';
+  a.style.display = 'none';
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(function(){ try{ a.remove(); URL.revokeObjectURL(url); }catch(e){} }, 30000);
+}
+
+function saveAs(fmt){
+  closeSheet();
+  if(!S.loaded || S.busy) return;
+  S.busy = true;
+  var btn = $('#btnSave');
+  btn.textContent = '저장 중';
+  refresh();
+
+  var mime = fmt === 'png' ? 'image/png' : 'image/jpeg';
+  var name = 'exif_mosaic_' + stampName() + (fmt === 'png' ? '.png' : '.jpg');
+
+  var done = function(){
+    S.busy = false;
+    btn.textContent = '저장';
+    refresh();
+  };
+
+  try {
+    work.toBlob(function(blob){
+      if(!blob){
+        done();
+        showToast('저장하지 못했어요', '사진을 다시 골라 주세요', false);
+        return;
+      }
+      inspect(blob, function(res){
+        deliver(blob, name);
+        done();
+        var title = '저장 완료';
+        var sub = S.W + '×' + S.H + ' · ' + fmtSize(blob.size) + ' · ' + (res.clean ? '메타데이터 0건 확인' : '남은 항목: ' + res.hits.join(', '));
+        showToast(title, sub, true);
+      });
+    }, mime, 0.95);
+  } catch(err){
+    done();
+    showToast('저장하지 못했어요', '다른 사진으로 다시 시도해 주세요', false);
+  }
+}
+
+/* ---------------- toast ---------------- */
+var toastTimer = 0;
+function showToast(title, sub, withNext){
+  clearTimeout(toastTimer);
+  var panelEl = document.querySelector('.panel');
+  var ph = panelEl ? panelEl.getBoundingClientRect().height : 200;
+  toastEl.style.bottom = Math.round(ph + 10) + 'px';
+  toastText.textContent = '';
+  var b = document.createElement('b');
+  b.textContent = title;
+  toastText.appendChild(b);
+  if(sub){
+    var i = document.createElement('i');
+    i.textContent = sub;
+    toastText.appendChild(i);
+  }
+  toastAct.hidden = !withNext;
+  toastEl.hidden = false;
+  toastTimer = setTimeout(function(){ toastEl.hidden = true; }, withNext ? 9000 : 3400);
+}
+function hideToast(){ clearTimeout(toastTimer); toastEl.hidden = true; }
+
+/* ---------------- load ---------------- */
+function loadViaImg(blob){
+  return new Promise(function(res, rej){
+    var url = URL.createObjectURL(blob);
+    var im = new Image();
+    im.onload = function(){ res({ el:im, url:url, w:im.naturalWidth, h:im.naturalHeight }); };
+    im.onerror = function(){ URL.revokeObjectURL(url); rej(new Error('decode')); };
+    im.src = url;
+  });
+}
+
+function loadBitmap(blob){
+  if(!window.createImageBitmap) return Promise.reject(new Error('no bitmap'));
+  return createImageBitmap(blob, { imageOrientation:'from-image' }).then(function(bm){
+    return { el:bm, url:'', w:bm.width, h:bm.height };
+  });
+}
+
+function loadPhoto(blob, name){
+  if(!blob) return;
+  hideToast();
+  S.busy = true;
+  refresh();
+
+  var meta = blankMeta();
+  var readMeta = new Promise(function(res){
+    var fr = new FileReader();
+    fr.onload = function(){
+      try { res(parseMeta(fr.result, blob.type || '')); } catch(e){ res(meta); }
+    };
+    fr.onerror = function(){ res(meta); };
+    fr.readAsArrayBuffer(blob);
+  });
+
+  var pickSrc = loadBitmap(blob).catch(function(){ return loadViaImg(blob); })
+    .then(function(s){ return s; })
+    .catch(function(){ return loadViaImg(blob); });
+
+  Promise.all([readMeta, pickSrc]).then(function(out){
+    var m = out[0], src = out[1];
+    var sw = src.w, sh = src.h;
+    if(!sw || !sh) throw new Error('empty');
+
+    if(S.img && S.img !== src.el){
+      if(S.img.close){ try { S.img.close(); } catch(e){} }
+    }
+
+    var k = Math.min(1, MAXSIDE / Math.max(sw, sh));
+    S.W = Math.max(1, Math.round(sw * k));
+    S.H = Math.max(1, Math.round(sh * k));
+    S.ow = sw; S.oh = sh;
+    S.cap = k < 1;
+
+    work.width = S.W; work.height = S.H;
+    wctx.setTransform(1,0,0,1,0,0);
+    wctx.imageSmoothingEnabled = true;
+    wctx.imageSmoothingQuality = 'high';
+    wctx.clearRect(0,0,S.W,S.H);
+    wctx.drawImage(src.el, 0, 0, S.W, S.H);
+
+    S.img = src.el;
+    S.srcBlob = blob;
+    S.name = name || 'photo';
+    S.meta = m;
+    S.strokes = []; S.undone = []; S.backup = null;
+    S.loaded = true;
+    S.busy = false;
+
+    emptyEl.hidden = true;
+    metaEl.hidden = false;
+    renderMeta();
+    layout();
+    refresh();
+    hintEl.hidden = false;
+    setTimeout(function(){ if(!S.drawing) hintEl.hidden = true; }, 4200);
+  }).catch(function(err){
+    S.busy = false;
+    emptyEl.hidden = false;
+    refresh();
+    showToast('이 사진은 열 수 없어요', 'HEIC·RAW 형식이면 폰에서 JPG로 바꿔 주세요', false);
+  });
+}
+
+function loadFile(file){
+  if(!file) return;
+  if(!/^image\//.test(file.type) && !/\.(jpe?g|png|webp|heic|heif|bmp|gif)$/i.test(file.name || '')){
+    showToast('사진 파일이 아니에요', 'JPG·PNG·WebP 사진을 골라 주세요', false);
+    return;
+  }
+  loadPhoto(file, file.name || 'photo');
+}
+
+/* ---------------- demo ---------------- */
+function demoBlob(){
+  var c = canvasOf(900, 1180);
+  var x = c.getContext('2d');
+  var g = x.createLinearGradient(0,0,900,1180);
+  g.addColorStop(0,'#EDE4D4'); g.addColorStop(1,'#D6CAB6');
+  x.fillStyle = g; x.fillRect(0,0,900,1180);
+
+  x.save();
+  x.shadowColor = 'rgba(90,70,45,.25)'; x.shadowBlur = 40; x.shadowOffsetY = 14;
+  x.fillStyle = '#FDFBF6'; rr(x,70,80,760,1000,22); x.fill();
+  x.restore();
+
+  x.fillStyle = '#23304C'; x.font = '800 44px sans-serif';
+  x.fillText('택배 송장', 120, 178);
+  x.fillStyle = '#9A9483'; x.font = '600 25px sans-serif';
+  x.fillText('운송장 1234-5678-9012', 120, 218);
+
+  /* 얼굴 */
+  x.save();
+  x.beginPath(); x.arc(672,196,74,0,6.2832); x.clip();
+  x.fillStyle = '#EFD3B4'; x.fillRect(570,90,220,230);
+  x.fillStyle = '#3B2A20';
+  x.beginPath(); x.arc(672,120,82,Math.PI,0); x.fill();
+  x.fillStyle = '#2B2118';
+  x.beginPath(); x.arc(646,196,8,0,6.2832); x.fill();
+  x.beginPath(); x.arc(700,196,8,0,6.2832); x.fill();
+  x.strokeStyle = '#A96B4E'; x.lineWidth = 6;
+  x.beginPath(); x.arc(673,222,24,0.3,Math.PI-0.3); x.stroke();
+  x.restore();
+  x.strokeStyle = '#D8CFBE'; x.lineWidth = 3;
+  x.beginPath(); x.arc(672,196,74,0,6.2832); x.stroke();
+
+  var rows = [
+    ['받는 분', '김민수'],
+    ['연락처', '010-1234-5678'],
+    ['주소', '서울 강남구 테헤란로 123'],
+    ['', '101동 1002호'],
+    ['상품', '겨울 니트 외 2건']
+  ];
+  var y = 330;
+  x.textBaseline = 'alphabetic';
+  rows.forEach(function(r){
+    x.fillStyle = '#9A9483'; x.font = '600 24px sans-serif';
+    x.fillText(r[0], 120, y);
+    x.fillStyle = '#23262E'; x.font = '700 32px sans-serif';
+    x.fillText(r[1], 250, y);
+    y += r[0] === '주소' ? 48 : 82;
+  });
+
+  x.strokeStyle = '#E6DFD1'; x.lineWidth = 2;
+  for(var i=0;i<6;i++){
+    var yy = 700 + i*62;
+    x.beginPath(); x.moveTo(120,yy); x.lineTo(780,yy); x.stroke();
+  }
+  x.fillStyle = '#23262E'; x.font = '800 30px sans-serif';
+  x.fillText('배송 메모: 문 앞에 두고 연락 주세요 010-1234-5678', 120, 1090);
+
+  return new Promise(function(res){ c.toBlob(res, 'image/jpeg', 0.92); });
+}
+
+/* ---------------- UI ---------------- */
+function syncRange(el){
+  var min = parseFloat(el.min || '0'), max = parseFloat(el.max || '100');
+  var v = parseFloat(el.value);
+  var p = ((v - min) / (max - min)) * 100;
+  el.style.setProperty('--p', p.toFixed(1) + '%');
+}
+
+function refresh(){
+  var has = S.loaded && !S.busy;
+  $('#btnUndo').disabled = !has || (!S.strokes.length && !S.backup);
+  $('#btnRedo').disabled = !has || !S.undone.length;
+  $('#btnReset').disabled = !has || !S.strokes.length;
+  $('#btnSave').disabled = !has;
+  $('#btnNew').disabled = !has;
+}
+
+function setTool(name){
+  S.tool = name;
+  $$('.tool').forEach(function(b){
+    var on = b.getAttribute('data-tool') === name;
+    b.classList.toggle('on', on);
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+  });
+  $$('.ctx [data-for]').forEach(function(el){
+    el.hidden = el.getAttribute('data-for') !== name;
+  });
+}
+
+function openSheet(){ if(S.loaded && !S.busy) sheetEl.hidden = false; }
+function closeSheet(){ sheetEl.hidden = true; }
+
+function pickFile(){
+  if(S.busy) return;
+  try { fileInput.value = ''; } catch(e){}
+  fileInput.click();
+}
+
+/* events */
+$('#btnPick').addEventListener('click', pickFile);
+$('#btnNew').addEventListener('click', pickFile);
+toastAct.addEventListener('click', function(){ toastEl.hidden = true; pickFile(); });
+fileInput.addEventListener('change', function(){
+  var f = fileInput.files && fileInput.files[0];
+  if(f) loadFile(f);
+});
+
+$('#btnDemo').addEventListener('click', function(){
+  if(S.busy) return;
+  S.busy = true;
+  refresh();
+  demoBlob().then(function(b){
+    S.busy = false;
+    if(!b){ showToast('예시 사진을 만들지 못했어요', '', false); return; }
+    var f;
+    try { f = new File([b], 'sample_sticker.jpg', {type:'image/jpeg'}); }
+    catch(e){ f = b; f.name = 'sample_sticker.jpg'; }
+    loadPhoto(f, 'sample_sticker.jpg');
+  }).catch(function(){
+    S.busy = false; refresh();
+  });
+});
+
+$$('.tool').forEach(function(b){
+  b.addEventListener('click', function(){ setTool(b.getAttribute('data-tool')); });
+});
+
+var brushEl = $('#brush'), cellEl = $('#cell'), blurEl = $('#blurAmt');
+brushEl.addEventListener('input', function(){ S.brush = parseInt(brushEl.value,10); $('#brushV').textContent = brushEl.value; syncRange(brushEl); });
+cellEl.addEventListener('input', function(){ S.cell = parseInt(cellEl.value,10); $('#cellV').textContent = cellEl.value; syncRange(cellEl); });
+blurEl.addEventListener('input', function(){ S.blur = parseInt(blurEl.value,10); $('#blurV').textContent = blurEl.value; syncRange(blurEl); });
+
+$$('.dot').forEach(function(d){
+  d.addEventListener('click', function(){
+    S.color = d.getAttribute('data-color');
+    $$('.dot').forEach(function(o){ o.classList.toggle('on', o === d); });
+  });
+});
+
+$('#btnUndo').addEventListener('click', undo);
+$('#btnRedo').addEventListener('click', redo);
+$('#btnReset').addEventListener('click', resetAll);
+$('#btnSave').addEventListener('click', openSheet);
+
+$$('[data-close]').forEach(function(el){ el.addEventListener('click', closeSheet); });
+$$('[data-fmt]').forEach(function(b){
+  b.addEventListener('click', function(){ saveAs(b.getAttribute('data-fmt')); });
+});
+
+document.addEventListener('keydown', function(e){
+  if(!(e.ctrlKey || e.metaKey)) return;
+  if(e.key === 'z' || e.key === 'Z'){ e.preventDefault(); if(e.shiftKey) redo(); else undo(); }
+});
+
+/* 호스팅 배지가 하단 버튼을 가리면 자리를 비켜준다 */
+function checkHostBadge(){
+  var hit = false;
+  for(var i=0;i<document.body.children.length;i++){
+    var el = document.body.children[i];
+    if(el.tagName !== 'A') continue;
+    var cs = getComputedStyle(el);
+    if(cs.position !== 'fixed') continue;
+    var r = el.getBoundingClientRect();
+    if(r.height > 0 && r.bottom > window.innerHeight - 90 && r.left > window.innerWidth * 0.45) hit = true;
+  }
+  if(document.body.classList.contains('deed-badge') !== hit){
+    document.body.classList.toggle('deed-badge', hit);
+    if(S.loaded) layout();
+  }
+}
+checkHostBadge();
+setTimeout(checkHostBadge, 700);
+setTimeout(checkHostBadge, 2000);
+window.addEventListener('load', checkHostBadge);
+if(window.MutationObserver){
+  new MutationObserver(checkHostBadge).observe(document.body, {childList:true});
+}
+
+/* init */
+syncRange(brushEl); syncRange(cellEl); syncRange(blurEl);
+setTool('mosaic');
+refresh();
+
+if('serviceWorker' in navigator){
+  window.addEventListener('load', function(){
+    navigator.serviceWorker.register('sw.js').catch(function(){});
+  });
+}
+})();
+
+</script>
+</body>
+</html>

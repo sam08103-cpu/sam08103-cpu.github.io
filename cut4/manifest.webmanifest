@@ -1,0 +1,38 @@
+{
+  "name": "인생네컷 자르기 — 포토부스 1컷씩 분리",
+  "short_name": "인생네컷 자르기",
+  "description": "인생네컷·포토이즘·하루필름 사진의 프레임 여백을 자동으로 찾아 1컷씩 자르고, 인스타 1:1·피드 4:5·폰 배경 9:16까지 한 번에 저장합니다.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0B0C0F",
+  "theme_color": "#0B0C0F",
+  "lang": "ko",
+  "dir": "ltr",
+  "categories": [
+    "photo",
+    "utilities",
+    "productivity"
+  ],
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

@@ -1,0 +1,1933 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no">
+<title>모션그래픽 메이커 — 블로그·릴스용 움직이는 배너·GIF</title>
+<meta name="description" content="블로그 배너, 숫자 카운트업, 비교 그래프, 릴스 키네틱 타이포, 정사각 스티커를 움직이는 GIF·영상·PNG로 만드는 모션그래픽 PWA. 렌더링과 GIF 인코딩까지 폰 안에서만 처리합니다.">
+<meta name="theme-color" content="#0B0C0F">
+<meta name="color-scheme" content="dark">
+<meta name="format-detection" content="telephone=no">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="모션그래픽">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<style>
+:root{
+  --bg:#0B0C0F; --bg2:#0F1116; --card:#15171E; --card2:#1B1E27; --card3:#22252F;
+  --line:rgba(255,255,255,.085); --line2:rgba(255,255,255,.055);
+  --ink:#F5F3ED; --ink2:#B7B4AB; --muted:#7C7A73;
+  --gold:#E7B54A; --gold2:#F8DE9C; --goldsoft:rgba(231,181,74,.13); --goldline:rgba(231,181,74,.34);
+  --good:#5FDF95; --danger:#F87171;
+  --sans:'Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR','Noto Sans CJK KR',system-ui,sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;height:100%}
+html{-webkit-text-size-adjust:100%}
+body{
+  background:var(--bg); color:var(--ink); font-family:var(--sans);
+  -webkit-font-smoothing:antialiased; overscroll-behavior:none;
+  -webkit-user-select:none; user-select:none;
+  background-image:radial-gradient(120% 38% at 50% -8%,rgba(231,181,74,.13),transparent 62%);
+  background-repeat:no-repeat;
+}
+[hidden]{display:none!important}
+button{font-family:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer}
+input,textarea{font-family:inherit}
+p{margin:0}
+
+.app{height:100dvh;display:flex;flex-direction:column;max-width:460px;margin:0 auto;position:relative;overflow:hidden}
+@supports not (height:100dvh){.app{height:100vh}}
+
+/* ---------- header ---------- */
+.hdr{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:calc(env(safe-area-inset-top,0px) + 13px) 16px 11px}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.mark{width:35px;height:35px;border-radius:11px;flex:0 0 auto;display:grid;place-items:center;
+  background:linear-gradient(155deg,#F8DE9C,#D2A03A);box-shadow:0 4px 14px rgba(231,181,74,.24)}
+.mark svg{width:19px;height:19px;color:#241B05}
+.bt{display:flex;flex-direction:column;gap:1px;min-width:0}
+.bt b{font-size:15.5px;font-weight:800;letter-spacing:-.015em;white-space:nowrap;line-height:1.25}
+.bt i{font-style:normal;font-size:10px;letter-spacing:.04em;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pill{flex:0 0 auto;font-size:9.5px;font-weight:700;letter-spacing:.01em;padding:5px 9px;border-radius:999px;
+  color:#8BF0BB;background:rgba(95,223,149,.09);border:1px solid rgba(95,223,149,.26);white-space:nowrap;
+  display:inline-flex;align-items:center;gap:4px}
+.pill:before{content:'';width:5px;height:5px;border-radius:50%;background:#5FDF95;box-shadow:0 0 6px #5FDF95}
+
+/* ---------- scroll ---------- */
+.views{flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;
+  padding:2px 14px calc(env(safe-area-inset-bottom,0px) + 16px);display:flex;flex-direction:column;gap:9px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px}
+.cardhead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:9px}
+.cardhead b{font-size:12px;font-weight:800;letter-spacing:-.01em;white-space:nowrap}
+.cardhead b span{color:var(--gold2);font-variant-numeric:tabular-nums}
+.badge{flex:0 0 auto;font-size:9.5px;font-weight:800;letter-spacing:.01em;padding:3.5px 8px;border-radius:999px;
+  border:1px solid var(--line);color:var(--muted);background:var(--card2);font-variant-numeric:tabular-nums;
+  white-space:nowrap;max-width:66%;overflow:hidden;text-overflow:ellipsis}
+.badge.ok{color:#8BF0BB;background:rgba(95,223,149,.1);border-color:rgba(95,223,149,.3)}
+.badge.gold{color:#F0C97A;background:rgba(231,181,74,.1);border-color:rgba(231,181,74,.3)}
+
+/* ---------- preview ---------- */
+.pvbox{position:relative;border-radius:13px;overflow:hidden;background:#08090C;
+  border:1px solid var(--line2);display:grid;place-items:center;padding:8px;min-height:158px}
+#pvCanvas{display:block;max-width:100%;max-height:226px;border-radius:3px}
+.pvbox.trans{background-color:#fff;
+  background-image:linear-gradient(45deg,#E3E6EB 25%,transparent 25%),linear-gradient(-45deg,#E3E6EB 25%,transparent 25%),
+    linear-gradient(45deg,transparent 75%,#E3E6EB 75%),linear-gradient(-45deg,transparent 75%,#E3E6EB 75%);
+  background-size:18px 18px;background-position:0 0,0 9px,9px -9px,-9px 0}
+.pvbar{display:flex;align-items:center;gap:9px;margin-top:9px}
+.pvplay{width:38px;height:38px;border-radius:50%;flex:0 0 auto;display:grid;place-items:center;
+  background:linear-gradient(160deg,#F9E3AE,#E3B34B);color:#241B05;box-shadow:0 3px 10px rgba(231,181,74,.22)}
+.pvplay svg{width:15px;height:15px}
+.loop{flex:1 1 auto;min-width:0;height:7px;border-radius:99px;background:rgba(255,255,255,.09);overflow:hidden}
+.loop i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#E3B34B,#F9E3AE)}
+.pvt{flex:0 0 auto;font-size:9.5px;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums;min-width:44px;text-align:right}
+.pvfoot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:7px}
+.pvfoot span{font-size:9.5px;color:var(--muted);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* ---------- template grid ---------- */
+.tgrid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.tcard{position:relative;border-radius:12px;background:var(--card2);border:1px solid var(--line);
+  padding:6px 6px 7px;display:flex;flex-direction:column;gap:5px;text-align:left;min-width:0}
+.tthumb{position:relative;width:100%;aspect-ratio:16/10;border-radius:7px;overflow:hidden;background:#0A0B0E;
+  border:1px solid var(--line2)}
+.tthumb canvas{display:block;width:100%;height:100%}
+.tcard b{display:block;font-size:10.5px;font-weight:800;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tcard small{display:block;font-size:8.5px;font-weight:600;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tcard.on{border-color:var(--goldline);background:rgba(231,181,74,.1);box-shadow:inset 0 0 0 1px rgba(231,181,74,.18)}
+.tcard.on b{color:#FBE7B6}
+.tcard .tick{position:absolute;top:9px;right:9px;width:15px;height:15px;border-radius:50%;
+  display:none;place-items:center;background:linear-gradient(160deg,#F9E3AE,#E3B34B);color:#241B05;
+  box-shadow:0 2px 6px rgba(0,0,0,.4);z-index:2}
+.tcard .tick svg{width:9px;height:9px}
+.tcard.on .tick{display:grid}
+
+/* ---------- form ---------- */
+.fl{display:flex;flex-direction:column;gap:5px;min-width:0}
+.fl + .fl{margin-top:8px}
+.fl > span{font-size:9.5px;font-weight:800;color:var(--muted);letter-spacing:.02em;display:flex;justify-content:space-between;gap:6px}
+.fl > span i{font-style:normal;font-weight:600;color:#5E5C56;letter-spacing:0}
+input[type=text],input[type=number]{width:100%;background:var(--bg2);border:1px solid var(--line2);border-radius:10px;color:var(--ink);
+  font-size:13.5px;padding:0 11px;height:41px;outline:none;display:block;
+  -webkit-user-select:text;user-select:text}
+input[type=text]:focus,input[type=number]:focus{border-color:var(--goldline);box-shadow:0 0 0 3px rgba(231,181,74,.09)}
+input::placeholder{color:#6B6962}
+input[type=number]{-moz-appearance:textfield;appearance:textfield}
+input[type=number]::-webkit-outer-spin-button,input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.frow{display:grid;grid-template-columns:1fr 88px;gap:6px;align-items:end}
+.frow .fl + .fl{margin-top:0}
+.hint{font-size:9.5px;line-height:1.6;color:var(--muted);margin-top:8px;word-break:keep-all}
+
+/* ---------- segments ---------- */
+.seg{display:grid;gap:4px;padding:4px;border-radius:12px;background:var(--bg2);border:1px solid var(--line)}
+.seg.two{grid-template-columns:1fr 1fr}
+.seg.three{grid-template-columns:repeat(3,1fr)}
+.seg button{height:32px;border-radius:8px;font-size:10.5px;font-weight:700;color:var(--ink2);
+  display:flex;align-items:center;justify-content:center;gap:4px;white-space:nowrap;min-width:0}
+.seg button b{font-weight:800;font-variant-numeric:tabular-nums}
+.seg button.on{background:linear-gradient(160deg,#F9E3AE,#E3B34B);color:#241B05;font-weight:800}
+.seglabel{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:11px 0 6px}
+.seglabel span{font-size:10.5px;font-weight:700;color:var(--ink2)}
+.seglabel em{font-style:normal;font-size:9px;color:var(--muted)}
+
+/* ---------- swatches ---------- */
+.swatches{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.swatches button{position:relative;height:34px;min-width:0;border-radius:9px;border:1px solid var(--line);
+  background:var(--card2);display:flex;align-items:center;justify-content:center;gap:5px;font-size:9.5px;font-weight:700;
+  color:var(--ink2);padding:0 4px}
+.swatches i{width:13px;height:13px;border-radius:50%;flex:0 0 auto;border:1px solid rgba(255,255,255,.22)}
+.swatches button.on{border-color:var(--goldline);background:rgba(231,181,74,.13);color:#FBE7B6}
+.swatches button.on i{box-shadow:0 0 0 2px rgba(231,181,74,.28)}
+.swatches label{position:relative;height:34px;min-width:0;border-radius:9px;border:1px dashed var(--line);
+  background:var(--card2);display:flex;align-items:center;justify-content:center;gap:5px;font-size:9.5px;font-weight:700;
+  color:var(--ink2);padding:0 4px;overflow:hidden}
+.swatches label input[type=color]{position:absolute;inset:0;width:100%;height:100%;opacity:0;border:0;padding:0}
+.swatches label .ring{width:13px;height:13px;border-radius:50%;border:1px solid rgba(255,255,255,.3);flex:0 0 auto}
+
+/* ---------- buttons ---------- */
+.btn{height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;gap:6px;
+  font-size:12.5px;font-weight:700;color:var(--ink2);background:var(--card2);border:1px solid var(--line)}
+.btn svg{width:15px;height:15px;flex:0 0 auto}
+.btn:active{transform:translateY(1px)}
+.btn.primary{background:linear-gradient(160deg,#F9E3AE,#E3B34B);color:#241B05;border:0;
+  box-shadow:0 5px 16px rgba(231,181,74,.24);font-weight:800}
+.btn:disabled{opacity:.4;box-shadow:none}
+.btn.wide{width:100%;height:46px;font-size:13px}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px}
+.footnote{font-size:9.5px;line-height:1.6;color:var(--muted);margin:0 3px;word-break:keep-all}
+
+/* ---------- busy ---------- */
+.busy{position:fixed;inset:0;z-index:80;display:grid;place-items:center;padding:24px;
+  background:rgba(5,6,8,.62);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.busybox{width:100%;max-width:300px;background:#191C24;border:1px solid rgba(255,255,255,.1);
+  border-radius:17px;padding:16px;box-shadow:0 18px 50px rgba(0,0,0,.6);animation:bin .16s ease}
+@keyframes bin{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:none}}
+.busybox b{display:block;font-size:12.5px;font-weight:800;margin-bottom:10px}
+.bar{height:6px;border-radius:99px;background:rgba(255,255,255,.09);overflow:hidden}
+.bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#E3B34B,#F9E3AE);
+  transition:width .18s ease}
+.busyfoot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:9px}
+.busyfoot span{font-size:10px;color:var(--muted);font-variant-numeric:tabular-nums}
+.busyfoot em{font-style:normal;font-size:10px;color:var(--ink2);font-weight:800;font-variant-numeric:tabular-nums}
+
+/* ---------- toast ---------- */
+.toast{position:fixed;left:12px;right:12px;margin:0 auto;max-width:436px;
+  bottom:calc(env(safe-area-inset-bottom,0px) + 16px);z-index:90;
+  display:flex;align-items:center;gap:10px;background:#1D2029;border:1px solid rgba(255,255,255,.11);
+  border-radius:14px;padding:10px 12px;box-shadow:0 14px 34px rgba(0,0,0,.55);animation:tin .18s ease}
+@keyframes tin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+#toastText{flex:1 1 auto;min-width:0;font-size:11.5px;font-weight:700;line-height:1.45;word-break:keep-all}
+#toastText i{display:block;font-style:normal;font-size:9.5px;font-weight:500;color:var(--muted);margin-top:2px}
+
+/* deed.page 무료 배지가 하단을 덮지 않도록 자리 비움 */
+body.deed-badge .views{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 66px)}
+body.deed-badge .toast{bottom:calc(env(safe-area-inset-bottom,0px) + 62px)}
+
+@media (max-height:720px){
+  .hdr{padding-top:calc(env(safe-area-inset-top,0px) + 9px);padding-bottom:8px}
+  .card{padding:11px}
+  .pvbox{min-height:132px}
+  #pvCanvas{max-height:190px}
+  .btn{height:42px}
+  .tcard small{display:none}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="hdr">
+    <div class="brand">
+      <span class="mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 5.6v12.8l10-6.4z" fill="currentColor" stroke="none"/><path d="M4.6 7.4v9.2"/><path d="M2.2 10v4"/></svg>
+      </span>
+      <span class="bt"><b>모션그래픽 메이커</b><i>블로그·릴스용 움직이는 배너·GIF</i></span>
+    </div>
+    <span class="pill">기기 내 처리</span>
+  </header>
+
+  <main class="views" id="views">
+    <div class="card">
+      <div class="cardhead"><b>실시간 미리보기</b><span class="badge gold" id="resBadge">800 × 280</span></div>
+      <div class="pvbox" id="pvBox">
+        <canvas id="pvCanvas" width="800" height="280" aria-label="모션그래픽 미리보기"></canvas>
+      </div>
+      <div class="pvbar">
+        <button class="pvplay" id="btnPlay" type="button" aria-label="일시정지">
+          <svg id="icoPause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6.5" y="5" width="4" height="14" rx="1.3"/><rect x="13.5" y="5" width="4" height="14" rx="1.3"/></svg>
+          <svg id="icoPlay" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" hidden><path d="M8 5.2v13.6L19 12z"/></svg>
+        </button>
+        <div class="loop"><i id="loopFill"></i></div>
+        <span class="pvt" id="pvTime">0.0 / 2.4초</span>
+      </div>
+      <div class="pvfoot"><span id="pvCap">템플릿 5종 중 하나를 고르고 문구만 바꾸면 바로 움직여요.</span></div>
+    </div>
+
+    <div class="card">
+      <div class="cardhead"><b>모션 템플릿</b><span class="badge" id="tplBadge">1 / 5</span></div>
+      <div class="tgrid" id="tgrid"></div>
+    </div>
+
+    <div class="card">
+      <div class="cardhead"><b>문구 넣기</b><span class="badge" id="fieldBadge">배너</span></div>
+      <div id="fields"></div>
+    </div>
+
+    <div class="card">
+      <div class="cardhead"><b>컬러와 배경</b><span class="badge" id="colorBadge">에메랄드</span></div>
+      <div class="swatches" id="swAccent" aria-label="포인트 컬러">
+        <button data-accent="#12B886" class="on"><i style="background:#12B886"></i>에메랄드</button>
+        <button data-accent="#3B82F6"><i style="background:#3B82F6"></i>블루</button>
+        <button data-accent="#E7B54A"><i style="background:#E7B54A"></i>골드</button>
+        <button data-accent="#F4623A"><i style="background:#F4623A"></i>코랄</button>
+        <button data-accent="#8B5CF6"><i style="background:#8B5CF6"></i>퍼플</button>
+        <button data-accent="#24406E"><i style="background:#24406E"></i>네이비</button>
+        <label style="grid-column:1 / -1"><span class="ring" id="accentRing" style="background:#12B886"></span>직접 고르기
+          <input type="color" id="accentPick" value="#12b886" aria-label="포인트 컬러 직접 고르기">
+        </label>
+      </div>
+
+      <div class="seglabel"><span>배경</span><em id="bgHint">밝은 카드</em></div>
+      <div class="seg three" id="segBg" role="tablist" aria-label="배경 모드">
+        <button data-bg="light" class="on" role="tab" aria-selected="true">밝은 카드</button>
+        <button data-bg="dark" role="tab" aria-selected="false">다크 카드</button>
+        <button data-bg="trans" role="tab" aria-selected="false">투명</button>
+      </div>
+
+      <div id="transBox" hidden>
+        <div class="seglabel"><span>투명 배경 저장</span><em id="transHint">GIF·PNG에 투명</em></div>
+        <div class="seg three" id="segTrans" role="tablist" aria-label="투명 배경 저장 방식">
+          <button data-trans="alpha" class="on" role="tab" aria-selected="true">투명</button>
+          <button data-trans="#FFFFFF" role="tab" aria-selected="false">흰색</button>
+          <button data-trans="#0E1014" role="tab" aria-selected="false">검정</button>
+        </div>
+      </div>
+
+      <div class="seglabel"><span>속도</span><em id="speedHint">한 바퀴 2.4초</em></div>
+      <div class="seg two" id="segSpeed" role="tablist" aria-label="재생 속도">
+        <button data-speed="normal" class="on" role="tab" aria-selected="true">보통 <b>2.4초</b></button>
+        <button data-speed="fast" role="tab" aria-selected="false">빠르게 <b>1.6초</b></button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="cardhead"><b>내보내기</b><span class="badge" id="expBadge">GIF · WebM · PNG</span></div>
+      <button class="btn primary wide" id="btnGif" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v10M8 10.4l4 4 4-4M4.5 18.5h15"/></svg>
+        <span id="btnGifLabel">움직이는 GIF 저장</span>
+      </button>
+      <div class="actions">
+        <button class="btn" id="btnWebm" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.8" y="6" width="12.4" height="12" rx="3"/><path d="M15.2 11.2l5.2-3v7.6l-5.2-3z"/></svg>
+          영상 저장
+        </button>
+        <button class="btn" id="btnPng" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.4" y="4.6" width="17.2" height="14.8" rx="3"/><circle cx="8.6" cy="9.6" r="1.5"/><path d="M4.4 17.4l4.6-4.4 3.1 3 2.7-2.4 4.8 4.4"/></svg>
+          장면 PNG
+        </button>
+      </div>
+      <p class="hint" id="expHint">GIF은 반복 재생되는 움직이는 이미지라 블로그·스레드에 바로 붙일 수 있어요. 영상은 릴스·틱톡용 2바퀴 녹화예요.</p>
+    </div>
+
+    <p class="footnote">5종 템플릿, 컬러, 문구는 폰에 저장돼 다음에 열어도 그대로예요. 렌더링과 GIF 인코딩은 전부 이 브라우저 안에서 끝나고, 만든 파일은 서버로 보내지 않아요.</p>
+  </main>
+
+  <div class="busy" id="busy" hidden>
+    <div class="busybox">
+      <b id="busyTitle">GIF 만드는 중</b>
+      <div class="bar"><i id="busyFill"></i></div>
+      <div class="busyfoot"><span id="busyNote">프레임 그리는 중</span><em id="busyPct">0%</em></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" hidden>
+    <svg viewBox="0 0 24 24" fill="none" stroke="#5FDF95" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" width="15" height="15" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 7"/></svg>
+    <span id="toastText"></span>
+  </div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ============================================================
+     모션그래픽 메이커 — 템플릿 5종 렌더러 + 순수 JS GIF89a 인코더
+     외부 라이브러리/네트워크 없이 브라우저 Canvas 안에서 끝난다.
+     ============================================================ */
+
+  var FAM = '"Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", "Noto Sans CJK KR", "Malgun Gothic", sans-serif';
+
+  var TPL = [
+    { id: 'banner', name: '블로그 강조 배너', w: 800, h: 280, ratio: '20 : 7', desc: '체크 뱃지 · 형광펜 · 화살표', slug: 'banner', cap: '블로그 상단·본문에 넣는 가로 배너예요.' },
+    { id: 'countup', name: '숫자 카운트업', w: 800, h: 400, ratio: '2 : 1', desc: '카운트업 · 진행 바 · 스파클', slug: 'countup', cap: '수익·조회수 같은 숫자를 0부터 올려 보여줘요.' },
+    { id: 'bars', name: '비교 막대 그래프', w: 800, h: 450, ratio: '16 : 9', desc: '3개 항목 막대 차오르기', slug: 'chart', cap: '채널별·항목별 비교를 한 장으로 정리해요.' },
+    { id: 'reels', name: '키네틱 타이포 릴스', w: 720, h: 1280, ratio: '9 : 16', desc: '3줄 슬라이드 · 줌인', slug: 'reels', cap: '릴스·틱톡 첫 장면이나 자막 모션으로 써요.' },
+    { id: 'sticker', name: '정사각 강조 스티커', w: 600, h: 600, ratio: '1 : 1', desc: '배지 바운스 · 회전 링', slug: 'sticker', cap: '미리캔버스·스레드에 붙이는 정사각 스티커예요.' }
+  ];
+
+  var ACCENTS = [
+    { hex: '#12B886', name: '에메랄드' },
+    { hex: '#3B82F6', name: '블루' },
+    { hex: '#E7B54A', name: '골드' },
+    { hex: '#F4623A', name: '코랄' },
+    { hex: '#8B5CF6', name: '퍼플' },
+    { hex: '#24406E', name: '네이비' }
+  ];
+
+  var DEFAULTS = {
+    tpl: 0,
+    accent: '#12B886',
+    bg: 'light',
+    trans: 'alpha',
+    speed: 'normal',
+    text: {
+      banner: { label: 'BLOG TIP', title: '블로그 방문자 3배 늘리는 법', hl: '3배', sub: '검색 상위노출 체크리스트' },
+      countup: { label: '이번 달 블로그 수익', goal: '1000000', unit: '원', sub: '9월 1일 ~ 9월 30일' },
+      bars: {
+        label: '채널별 유입 비교', unit: '%',
+        items: [{ label: '블로그', value: '92' }, { label: '스레드', value: '64' }, { label: '인스타', value: '41' }]
+      },
+      reels: { label: 'BLOG GROWTH', title: '조회수 3배 늘린 한 가지 습관', hl: '3배', sub: '오늘부터 7일만 해보세요' },
+      sticker: { label: '리치킹덤', title: '오늘도 한 편', hl: '', sub: '블로그·릴스 모션' }
+    }
+  };
+
+  var STORE_KEY = 'rk_motion_v1';
+  var S = load();
+
+  function clone(o) { return JSON.parse(JSON.stringify(o)); }
+
+  function load() {
+    var base = clone(DEFAULTS);
+    try {
+      var raw = localStorage.getItem(STORE_KEY);
+      if (!raw) return base;
+      var d = JSON.parse(raw);
+      if (!d || typeof d !== 'object') return base;
+      if (typeof d.tpl === 'number' && d.tpl >= 0 && d.tpl < TPL.length) base.tpl = d.tpl;
+      if (typeof d.accent === 'string' && /^#[0-9a-f]{6}$/i.test(d.accent)) base.accent = d.accent;
+      if (d.bg === 'light' || d.bg === 'dark' || d.bg === 'trans') base.bg = d.bg;
+      if (d.trans === 'alpha' || d.trans === '#FFFFFF' || d.trans === '#0E1014') base.trans = d.trans;
+      if (d.speed === 'normal' || d.speed === 'fast') base.speed = d.speed;
+      if (d.text && typeof d.text === 'object') {
+        TPL.forEach(function (t) {
+          var src = d.text[t.id];
+          if (!src || typeof src !== 'object') return;
+          var dst = base.text[t.id];
+          Object.keys(dst).forEach(function (k) {
+            if (k === 'items') {
+              if (Array.isArray(src.items) && src.items.length === 3) {
+                dst.items = src.items.map(function (it, i) {
+                  return {
+                    label: String(it && it.label != null ? it.label : dst.items[i].label).slice(0, 8),
+                    value: String(it && it.value != null ? it.value : dst.items[i].value).slice(0, 6)
+                  };
+                });
+              }
+            } else if (typeof src[k] === 'string') {
+              dst[k] = src[k].slice(0, 60);
+            }
+          });
+        });
+      }
+    } catch (e) { return base; }
+    return base;
+  }
+
+  var saveTimer = 0;
+  function save() {
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(function () {
+      try { localStorage.setItem(STORE_KEY, JSON.stringify(S)); } catch (e) {}
+    }, 180);
+  }
+
+  /* ---------- 색 도우미 ---------- */
+  function toRgb(hex) {
+    var h = String(hex || '#000000').replace('#', '');
+    if (h.length === 3) h = h[0] + h[0] + h[1] + h[1] + h[2] + h[2];
+    var n = parseInt(h, 16);
+    if (!isFinite(n)) n = 0;
+    return { r: (n >> 16) & 255, g: (n >> 8) & 255, b: n & 255 };
+  }
+  function rgba(hex, a) {
+    var c = toRgb(hex);
+    return 'rgba(' + c.r + ',' + c.g + ',' + c.b + ',' + a + ')';
+  }
+  function shade(hex, amt) {
+    var c = toRgb(hex), r, g, b;
+    if (amt >= 0) {
+      r = c.r + (255 - c.r) * amt; g = c.g + (255 - c.g) * amt; b = c.b + (255 - c.b) * amt;
+    } else {
+      r = c.r * (1 + amt); g = c.g * (1 + amt); b = c.b * (1 + amt);
+    }
+    return 'rgb(' + Math.round(r) + ',' + Math.round(g) + ',' + Math.round(b) + ')';
+  }
+  function accentName(hex) {
+    for (var i = 0; i < ACCENTS.length; i++) {
+      if (ACCENTS[i].hex.toLowerCase() === String(hex).toLowerCase()) return ACCENTS[i].name;
+    }
+    return '직접 지정';
+  }
+
+  function pal() {
+    var dark = S.bg === 'dark';
+    var a = S.accent;
+    return {
+      dark: dark,
+      bg: dark ? '#14161C' : '#FFFFFF',
+      ink: dark ? '#F5F3ED' : '#12141A',
+      sub: dark ? '#B0ADA6' : '#5B6270',
+      hair: dark ? 'rgba(255,255,255,.10)' : 'rgba(20,22,28,.09)',
+      card: dark ? '#1C1F29' : '#F4F5F8',
+      accent: a,
+      accent2: shade(a, .34),
+      accentDark: shade(a, -.34),
+      soft: rgba(a, dark ? .2 : .13),
+      soft2: rgba(a, dark ? .1 : .07)
+    };
+  }
+
+  /* ---------- 수학 도우미 ---------- */
+  function clamp(v, a, b) { return v < a ? a : (v > b ? b : v); }
+  function seg(t, a, b) { return clamp((t - a) / (b - a), 0, 1); }
+  function eOut(t) { return 1 - Math.pow(1 - t, 3); }
+  function eInOut(t) { return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+  function eBack(t) {
+    var c1 = 1.70158, c3 = c1 + 1;
+    return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2);
+  }
+  function fmtNum(n) {
+    n = Math.round(n);
+    var s = String(Math.abs(n));
+    s = s.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    return (n < 0 ? '-' : '') + s;
+  }
+  function digits(v) {
+    var n = parseFloat(String(v).replace(/[^0-9.\-]/g, ''));
+    return isFinite(n) ? n : 0;
+  }
+  function nowStamp() {
+    var d = new Date();
+    function p(x) { return (x < 10 ? '0' : '') + x; }
+    return '' + d.getFullYear() + p(d.getMonth() + 1) + p(d.getDate()) + '_' + p(d.getHours()) + p(d.getMinutes());
+  }
+
+  /* ---------- 캔버스 도우미 ---------- */
+  function rr(c, x, y, w, h, r) {
+    var rad = Math.min(r, Math.abs(w) / 2, Math.abs(h) / 2);
+    c.beginPath();
+    c.moveTo(x + rad, y);
+    c.lineTo(x + w - rad, y);
+    c.arcTo(x + w, y, x + w, y + rad, rad);
+    c.lineTo(x + w, y + h - rad);
+    c.arcTo(x + w, y + h, x + w - rad, y + h, rad);
+    c.lineTo(x + rad, y + h);
+    c.arcTo(x, y + h, x, y + h - rad, rad);
+    c.lineTo(x, y + rad);
+    c.arcTo(x, y, x + rad, y, rad);
+    c.closePath();
+  }
+  function setFont(c, weight, size, spacing) {
+    c.font = weight + ' ' + size + 'px ' + FAM;
+    if (c.letterSpacing !== undefined) c.letterSpacing = (spacing || 0) + 'px';
+  }
+  function wrap(c, text, maxW, maxLines) {
+    var words = String(text || '').replace(/\s+/g, ' ').trim().split(' ');
+    if (!words.length || !words[0]) return [''];
+    var lines = [], cur = '';
+    for (var i = 0; i < words.length; i++) {
+      var test = cur ? cur + ' ' + words[i] : words[i];
+      if (c.measureText(test).width <= maxW || !cur) {
+        cur = test;
+      } else {
+        lines.push(cur);
+        cur = words[i];
+        if (lines.length === maxLines) return null;
+      }
+    }
+    lines.push(cur);
+    if (lines.length > maxLines) return null;
+    return lines;
+  }
+  function fitTitle(c, text, maxW, maxLines, size, weight) {
+    for (var s = size; s >= size * 0.5; s -= 1) {
+      setFont(c, weight, s);
+      var lines = wrap(c, text, maxW, maxLines);
+      if (lines) return { size: s, lines: lines };
+    }
+    setFont(c, weight, size * 0.5);
+    var l = wrap(c, text, maxW, maxLines);
+    return { size: size * 0.5, lines: l || [String(text || '').slice(0, 24)] };
+  }
+  function drawRich(c, line, x, y, o) {
+    setFont(c, o.weight || '800', o.size, o.spacing || 0);
+    c.textAlign = 'left';
+    c.textBaseline = 'alphabetic';
+    c.fillStyle = o.color;
+    if (o.hl && o.hlP > 0) {
+      var idx = line.indexOf(o.hl);
+      if (idx >= 0) {
+        var pre = c.measureText(line.slice(0, idx)).width;
+        var hw = c.measureText(o.hl).width;
+        var bh = Math.max(5, o.size * 0.15);
+        c.save();
+        c.fillStyle = o.hlColor;
+        var w = (hw + 6) * o.hlP;
+        rr(c, x + pre - 3, y + o.size * 0.12, w, bh, bh / 2);
+        c.fill();
+        c.restore();
+        setFont(c, o.weight || '800', o.size, o.spacing || 0);
+        c.fillStyle = o.color;
+      }
+    }
+    c.fillText(line, x, y);
+  }
+  function star(c, cx, cy, r, points, inner) {
+    var n = points || 5, rot = -Math.PI / 2;
+    c.beginPath();
+    for (var i = 0; i < n * 2; i++) {
+      var rad = i % 2 === 0 ? r : r * (inner || .44);
+      var a = rot + i * Math.PI / n;
+      var x = cx + Math.cos(a) * rad, y = cy + Math.sin(a) * rad;
+      if (i === 0) c.moveTo(x, y); else c.lineTo(x, y);
+    }
+    c.closePath();
+  }
+  function checkMark(c, cx, cy, s, progress) {
+    c.save();
+    c.strokeStyle = '#FFFFFF';
+    c.lineWidth = Math.max(4, s * 0.18);
+    c.lineCap = 'round';
+    c.lineJoin = 'round';
+    var len = s * 2.3;
+    c.setLineDash([len, len]);
+    c.lineDashOffset = len * (1 - clamp(progress, 0, 1));
+    c.beginPath();
+    c.moveTo(cx - s * 0.46, cy + s * 0.02);
+    c.lineTo(cx - s * 0.1, cy + s * 0.4);
+    c.lineTo(cx + s * 0.52, cy - s * 0.38);
+    c.stroke();
+    c.restore();
+  }
+
+  function drawTemplate(c, W, H, t) {
+    switch (TPL[S.tpl].id) {
+      case 'countup': return drawCountup(c, W, H, t);
+      case 'bars': return drawBars(c, W, H, t);
+      case 'reels': return drawReels(c, W, H, t);
+      case 'sticker': return drawSticker(c, W, H, t);
+      default: return drawBanner(c, W, H, t);
+    }
+  }
+
+  /* ---------- 1. 블로그 강조 배너 ---------- */
+  function drawBanner(c, W, H, t) {
+    var P = pal(), T = S.text.banner;
+    if (S.bg !== 'trans') { c.fillStyle = P.bg; c.fillRect(0, 0, W, H); }
+
+    if (S.bg !== 'trans') {
+      var g = c.createRadialGradient(W * 0.82, H * 0.05, 10, W * 0.82, H * 0.05, W * 0.55);
+      g.addColorStop(0, rgba(P.accent, .17));
+      g.addColorStop(1, rgba(P.accent, 0));
+      c.fillStyle = g;
+      c.fillRect(0, 0, W, H);
+    }
+
+    var ps = eOut(seg(t, 0, .3));
+    c.fillStyle = P.accent;
+    c.globalAlpha = ps;
+    rr(c, 0, 0, 9, H * ps, 0);
+    c.fill();
+    c.globalAlpha = 1;
+
+    var tx = 60;
+    var p1 = eOut(seg(t, 0, .16));
+    c.globalAlpha = p1;
+    setFont(c, '800', 17, 2.4);
+    c.fillStyle = P.accent;
+    c.textAlign = 'left';
+    c.fillText(T.label, tx + 18, 64 + (1 - p1) * 8);
+    c.beginPath();
+    c.arc(tx + 4, 58, 5, 0, Math.PI * 2);
+    c.fill();
+    c.globalAlpha = 1;
+
+    var box = fitTitle(c, T.title, W - tx - 200, 2, 46, '800');
+    var lh = box.size * 1.14;
+    var ty = 118;
+    for (var i = 0; i < box.lines.length; i++) {
+      var a = eOut(seg(t, .1 + i * .08, .36 + i * .08));
+      c.globalAlpha = a;
+      drawRich(c, box.lines[i], tx, ty + i * lh + (1 - a) * 16, {
+        weight: '800', size: box.size, color: P.ink,
+        hl: T.hl, hlP: eOut(seg(t, .3 + i * .06, .55 + i * .06)), hlColor: rgba(P.accent, .42)
+      });
+    }
+    c.globalAlpha = 1;
+
+    var psub = eOut(seg(t, .46, .68));
+    var subY = ty + (box.lines.length - 1) * lh + 44;
+    c.globalAlpha = psub;
+    setFont(c, '600', 20);
+    c.fillStyle = P.sub;
+    c.fillText(T.sub, tx, subY + (1 - psub) * 12);
+    c.globalAlpha = 1;
+
+    var cx = W - 96, cy = 132, r = 45;
+    var pb = seg(t, .18, .5);
+    var sc = pb <= 0 ? 0 : eBack(pb);
+    c.save();
+    c.translate(cx, cy);
+    c.scale(sc, sc);
+    c.beginPath();
+    c.arc(0, 0, r + 10, 0, Math.PI * 2);
+    c.strokeStyle = rgba(P.accent, .28);
+    c.lineWidth = 2;
+    c.stroke();
+    var bg = c.createLinearGradient(-r, -r, r, r);
+    bg.addColorStop(0, P.accent2);
+    bg.addColorStop(1, P.accentDark);
+    c.beginPath();
+    c.arc(0, 0, r, 0, Math.PI * 2);
+    c.fillStyle = bg;
+    c.fill();
+    checkMark(c, 0, 0, r * 0.72, eOut(seg(t, .34, .56)));
+    c.restore();
+
+    var pa = eOut(seg(t, .52, .72));
+    if (pa > 0) {
+      var bob = Math.sin((t - .52) * Math.PI * 5.2) * 5;
+      c.save();
+      c.globalAlpha = pa;
+      c.strokeStyle = P.accent;
+      c.lineWidth = 4;
+      c.lineCap = 'round';
+      c.lineJoin = 'round';
+      var ay = 208 + bob;
+      c.beginPath();
+      c.moveTo(cx - 9, ay - 6);
+      c.lineTo(cx, ay + 4);
+      c.lineTo(cx + 9, ay - 6);
+      c.stroke();
+      c.restore();
+    }
+  }
+
+  /* ---------- 2. 숫자 카운트업 ---------- */
+  function drawCountup(c, W, H, t) {
+    var P = pal(), T = S.text.countup;
+    if (S.bg !== 'trans') { c.fillStyle = P.bg; c.fillRect(0, 0, W, H); }
+
+    if (S.bg !== 'trans') {
+      var g = c.createRadialGradient(W / 2, H * 0.95, 20, W / 2, H * 0.95, W * 0.62);
+      g.addColorStop(0, rgba(P.accent, .2));
+      g.addColorStop(1, rgba(P.accent, 0));
+      c.fillStyle = g;
+      c.fillRect(0, 0, W, H);
+    }
+
+    var p0 = eOut(seg(t, 0, .18));
+    c.globalAlpha = p0;
+    c.textAlign = 'center';
+    setFont(c, '700', 22, 1.6);
+    c.fillStyle = P.sub;
+    c.fillText(T.label, W / 2, 92 + (1 - p0) * 10);
+
+    var p = eOut(seg(t, .06, .7));
+    var goal = Math.max(1, digits(T.goal));
+    var val = goal * p;
+    var numStr = fmtNum(val);
+    setFont(c, '900', 108, -1);
+    var nw = c.measureText(numStr).width;
+    setFont(c, '800', 46);
+    var uw = c.measureText(T.unit).width;
+    var gap = T.unit ? 10 : 0;
+    var total = nw + gap + uw;
+    var x0 = (W - total) / 2;
+    var baseY = 222;
+
+    c.textAlign = 'left';
+    setFont(c, '900', 108, -1);
+    c.fillStyle = P.ink;
+    c.fillText(numStr, x0, baseY);
+    if (T.unit) {
+      setFont(c, '800', 46);
+      c.fillStyle = P.accent;
+      c.fillText(T.unit, x0 + nw + gap, baseY);
+    }
+    c.globalAlpha = 1;
+
+    var bx = 150, bw = 500, by = 282, bh = 14;
+    c.fillStyle = P.dark ? 'rgba(255,255,255,.1)' : 'rgba(20,22,28,.08)';
+    rr(c, bx, by, bw, bh, bh / 2);
+    c.fill();
+    if (p > 0) {
+      var lg = c.createLinearGradient(bx, 0, bx + bw, 0);
+      lg.addColorStop(0, P.accent);
+      lg.addColorStop(1, P.accent2);
+      c.fillStyle = lg;
+      rr(c, bx, by, Math.max(bh, bw * p), bh, bh / 2);
+      c.fill();
+      c.beginPath();
+      c.arc(bx + bw * p, by + bh / 2, bh * 0.62, 0, Math.PI * 2);
+      c.fillStyle = P.accent2;
+      c.fill();
+    }
+
+    var sparks = [
+      { x: 124, y: 130, r: 13, d: .58 }, { x: 648, y: 108, r: 10, d: .64 },
+      { x: 674, y: 238, r: 7, d: .7 }, { x: 118, y: 242, r: 8, d: .66 },
+      { x: 352, y: 102, r: 6, d: .72 }, { x: 596, y: 322, r: 9, d: .74 }
+    ];
+    for (var i = 0; i < sparks.length; i++) {
+      var sp = sparks[i];
+      var a = seg(t, sp.d, sp.d + .14);
+      if (a <= 0) continue;
+      var grow = eBack(a);
+      c.save();
+      c.globalAlpha = a * .9;
+      c.fillStyle = rgba(P.accent, .85);
+      c.translate(sp.x, sp.y);
+      c.rotate(a * 1.1 + i);
+      star(c, 0, 0, sp.r * grow, 4, .34);
+      c.fill();
+      c.restore();
+    }
+
+    var ps = eOut(seg(t, .55, .8));
+    c.globalAlpha = ps;
+    c.textAlign = 'center';
+    setFont(c, '600', 20);
+    c.fillStyle = P.sub;
+    c.fillText(T.sub, W / 2, 344 + (1 - ps) * 10);
+    c.globalAlpha = 1;
+  }
+
+  /* ---------- 3. 비교 막대 그래프 ---------- */
+  function drawBars(c, W, H, t) {
+    var P = pal(), T = S.text.bars;
+    if (S.bg !== 'trans') { c.fillStyle = P.bg; c.fillRect(0, 0, W, H); }
+
+    if (S.bg !== 'trans') {
+      var g = c.createLinearGradient(0, 0, W, H);
+      g.addColorStop(0, rgba(P.accent, P.dark ? .12 : .07));
+      g.addColorStop(1, rgba(P.accent, 0));
+      c.fillStyle = g;
+      c.fillRect(0, 0, W, H);
+    }
+
+    var p0 = eOut(seg(t, 0, .16));
+    c.globalAlpha = p0;
+    setFont(c, '800', 15, 2.2);
+    c.textAlign = 'left';
+    c.fillStyle = P.accent;
+    c.fillText('BLOG DATA', 58, 62);
+
+    var bt = fitTitle(c, T.label, W - 220, 1, 34, '800');
+    setFont(c, '800', bt.size);
+    c.fillStyle = P.ink;
+    c.fillText(bt.lines[0], 58, 108 + (1 - p0) * 8);
+
+    c.textAlign = 'right';
+    setFont(c, '800', 15, .4);
+    c.fillStyle = P.sub;
+    c.fillText(T.unit + ' 기준', W - 58, 62);
+    c.globalAlpha = 1;
+
+    var vals = T.items.map(function (it) { return Math.abs(digits(it.value)); });
+    var maxV = Math.max.apply(null, vals.concat([1]));
+    var x0 = 58, trackX = 214, trackW = 424, barH = 46, y0 = 168, step = 90;
+
+    for (var i = 0; i < T.items.length; i++) {
+      var it = T.items[i];
+      var y = y0 + i * step;
+      var p = eOut(seg(t, .1 + i * .11, .52 + i * .11));
+
+      setFont(c, '700', 21);
+      c.textAlign = 'left';
+      c.fillStyle = P.ink;
+      c.globalAlpha = eOut(seg(t, .02 + i * .06, .24 + i * .06));
+      c.fillText(String(it.label).slice(0, 8), x0, y + barH / 2 + 8);
+
+      c.globalAlpha = 1;
+      c.fillStyle = P.dark ? 'rgba(255,255,255,.075)' : 'rgba(20,22,28,.055)';
+      rr(c, trackX, y, trackW, barH, 12);
+      c.fill();
+
+      var ratio = Math.max(0, Math.min(1, vals[i] / maxV));
+      var fw = trackW * ratio * p;
+      if (fw > 1) {
+        var lg = c.createLinearGradient(trackX, 0, trackX + trackW, 0);
+        lg.addColorStop(0, i === 0 ? P.accent : rgba(P.accent, .82));
+        lg.addColorStop(1, i === 0 ? P.accent2 : rgba(P.accent2, .8));
+        c.fillStyle = lg;
+        rr(c, trackX, y, Math.max(barH * 0.5, fw), barH, 12);
+        c.fill();
+      }
+
+      c.globalAlpha = eOut(seg(t, .14 + i * .11, .4 + i * .11));
+      c.textAlign = 'right';
+      setFont(c, '900', 26, -.4);
+      c.fillStyle = P.ink;
+      c.fillText(fmtNum(vals[i]) + T.unit, W - 40, y + barH / 2 + 9);
+      c.globalAlpha = 1;
+    }
+  }
+
+  /* ---------- 4. 키네틱 타이포 릴스 ---------- */
+  function drawReels(c, W, H, t) {
+    var P = pal(), T = S.text.reels;
+    if (S.bg !== 'trans') {
+      var bg = c.createLinearGradient(0, 0, W * .4, H);
+      bg.addColorStop(0, P.bg);
+      bg.addColorStop(1, P.dark ? '#0D0F14' : '#F1F3F7');
+      c.fillStyle = bg;
+      c.fillRect(0, 0, W, H);
+    }
+
+    if (S.bg !== 'trans') {
+      var glow = c.createRadialGradient(W * .84, H * .14, 20, W * .84, H * .14, W * .95);
+      glow.addColorStop(0, rgba(P.accent, .3));
+      glow.addColorStop(1, rgba(P.accent, 0));
+      c.fillStyle = glow;
+      c.fillRect(0, 0, W, H);
+    }
+
+    var drift = Math.sin(t * Math.PI * 2) * 14;
+    if (S.bg !== 'trans') {
+      c.strokeStyle = rgba(P.accent, .18);
+      c.lineWidth = 2;
+      for (var i = 0; i < 3; i++) {
+        c.beginPath();
+        c.arc(W * .8, H * .56, 150 + i * 78 + drift, 0, Math.PI * 2);
+        c.stroke();
+      }
+    }
+
+    var p0 = eOut(seg(t, 0, .2));
+    c.globalAlpha = p0;
+    setFont(c, '800', 22, 3.2);
+    c.textAlign = 'left';
+    c.fillStyle = P.accent;
+    c.fillText(T.label, 64 - 36 * (1 - p0), 480 - 74);
+    c.fillRect(64, 480 - 52, 46 * p0, 4);
+    c.globalAlpha = 1;
+
+    var box = fitTitle(c, T.title, W - 128, 2, 96, '900');
+    var lh = box.size * 1.16;
+    var ty = 674 - (box.lines.length - 1) * lh / 2;
+    for (var j = 0; j < box.lines.length; j++) {
+      var a = eOut(seg(t, .12 + j * .12, .44 + j * .12));
+      var sc = .9 + .1 * a;
+      c.save();
+      c.globalAlpha = a;
+      c.translate(64, ty + j * lh);
+      c.scale(sc, sc);
+      drawRich(c, box.lines[j], 0, 0, {
+        weight: '900', size: box.size, color: P.ink,
+        hl: T.hl, hlP: eOut(seg(t, .34 + j * .1, .6 + j * .1)), hlColor: rgba(P.accent, .5)
+      });
+      c.restore();
+    }
+    c.globalAlpha = 1;
+
+    var subY = ty + (box.lines.length - 1) * lh + 116;
+    var psub = eOut(seg(t, .48, .74));
+    var tw = 0;
+    setFont(c, '800', 30);
+    tw = c.measureText(T.sub).width;
+    var boxW = Math.min(W - 128, tw + 56);
+    var slideX = 64 + (1 - psub) * -26;
+    c.save();
+    c.globalAlpha = psub;
+    c.translate(slideX, subY);
+    c.beginPath();
+    rr(c, 0, -42, boxW, 68, 14);
+    c.fillStyle = P.accent;
+    c.fill();
+    c.fillStyle = P.dark ? '#0E1014' : '#FFFFFF';
+    setFont(c, '800', 30);
+    c.textAlign = 'left';
+    c.fillText(T.sub, 24, 4);
+    c.restore();
+    c.globalAlpha = 1;
+
+    var pd = eOut(seg(t, .7, .9));
+    c.globalAlpha = pd;
+    for (var k = 0; k < 3; k++) {
+      c.beginPath();
+      var rr2 = k === Math.floor(t * 3) % 3 ? 7 : 4.5;
+      c.arc(64 + k * 26, H - 96, rr2, 0, Math.PI * 2);
+      c.fillStyle = k === Math.floor(t * 3) % 3 ? P.accent : rgba(P.accent, .34);
+      c.fill();
+    }
+    c.globalAlpha = 1;
+
+    var pc = eOut(seg(t, .62, .84));
+    if (pc > 0) {
+      var bobC = Math.sin((t - .62) * Math.PI * 4) * 5;
+      c.save();
+      c.globalAlpha = pc;
+      c.translate(W - 116, 1104 + (1 - pc) * 18 + bobC);
+      c.beginPath();
+      c.arc(0, 0, 46, 0, Math.PI * 2);
+      c.fillStyle = rgba(P.accent, .14);
+      c.fill();
+      c.strokeStyle = rgba(P.accent, .4);
+      c.lineWidth = 2;
+      c.stroke();
+      c.strokeStyle = P.accent;
+      c.lineWidth = 4;
+      c.lineCap = 'round';
+      c.lineJoin = 'round';
+      c.beginPath();
+      c.moveTo(0, 14);
+      c.lineTo(0, -14);
+      c.moveTo(-9, -5);
+      c.lineTo(0, -15);
+      c.lineTo(9, -5);
+      c.stroke();
+      c.restore();
+    }
+    c.globalAlpha = 1;
+  }
+
+  /* ---------- 5. 정사각 강조 스티커 ---------- */
+  function drawSticker(c, W, H, t) {
+    var P = pal(), T = S.text.sticker;
+    if (S.bg !== 'trans') {
+      c.fillStyle = P.bg;
+      c.fillRect(0, 0, W, H);
+      var g = c.createRadialGradient(W / 2, H * .34, 20, W / 2, H * .34, W * .78);
+      g.addColorStop(0, rgba(P.accent, P.dark ? .22 : .14));
+      g.addColorStop(1, rgba(P.accent, 0));
+      c.fillStyle = g;
+      c.fillRect(0, 0, W, H);
+    }
+
+    var cx = W / 2, cy = 208, r = 88;
+    var pb = seg(t, .04, .36);
+    var sc = pb <= 0 ? 0 : eBack(pb);
+    var settle = Math.sin(clamp((t - .36) / .2, 0, 1) * Math.PI * 3) * 0.045 * (1 - seg(t, .36, .62));
+    var pop = sc * (1 + settle);
+
+    c.save();
+    c.translate(cx, cy);
+    c.save();
+    c.rotate(t * Math.PI * 2 * .18);
+    c.beginPath();
+    c.arc(0, 0, r + 22, 0, Math.PI * 2);
+    c.setLineDash([7, 9]);
+    c.strokeStyle = rgba(P.accent, .38);
+    c.lineWidth = 2.4;
+    c.stroke();
+    c.restore();
+
+    c.scale(pop, pop);
+    var bg = c.createLinearGradient(-r, -r, r, r);
+    bg.addColorStop(0, P.accent2);
+    bg.addColorStop(1, P.accentDark);
+    c.beginPath();
+    c.arc(0, 0, r, 0, Math.PI * 2);
+    c.fillStyle = bg;
+    c.fill();
+    c.beginPath();
+    c.arc(0, 0, r - 9, 0, Math.PI * 2);
+    c.strokeStyle = 'rgba(255,255,255,.34)';
+    c.lineWidth = 2;
+    c.stroke();
+    star(c, 0, 0, r * .52, 5, .45);
+    c.fillStyle = '#FFFFFF';
+    c.globalAlpha = .96;
+    c.fill();
+    c.globalAlpha = 1;
+    c.restore();
+
+    var p0 = eOut(seg(t, 0, .18));
+    c.globalAlpha = p0;
+    c.textAlign = 'center';
+    setFont(c, '800', 18, 3);
+    c.fillStyle = P.accent;
+    c.fillText(T.label, cx, 82 + (1 - p0) * 8);
+    c.globalAlpha = 1;
+
+    var box = fitTitle(c, T.title, W - 96, 2, 54, '900');
+    var lh = box.size * 1.18;
+    var ty = 388;
+    var lines = box.lines;
+    for (var i = 0; i < lines.length; i++) {
+      var a = eOut(seg(t, .26 + i * .1, .52 + i * .1));
+      c.save();
+      c.globalAlpha = a;
+      c.translate(cx, ty + i * lh + (1 - a) * 14);
+      setFont(c, '900', box.size);
+      if (T.hl && lines[i].indexOf(T.hl) >= 0 && seg(t, .44, .66) > 0) {
+        var p = eOut(seg(t, .44, .66));
+        var pre = c.measureText(lines[i].slice(0, lines[i].indexOf(T.hl))).width;
+        var hw = c.measureText(T.hl).width;
+        var twAll = c.measureText(lines[i]).width;
+        var startX = -twAll / 2;
+        c.fillStyle = rgba(P.accent, .4);
+        rr(c, startX + pre - 3, -box.size * .3, (hw + 6) * p, box.size * .42, 6);
+        c.fill();
+      }
+      c.fillStyle = P.ink;
+      c.textAlign = 'center';
+      setFont(c, '900', box.size);
+      c.fillText(lines[i], 0, 0);
+      c.restore();
+    }
+    c.globalAlpha = 1;
+
+    var ps = eOut(seg(t, .5, .74));
+    c.globalAlpha = ps;
+    c.textAlign = 'center';
+    setFont(c, '700', 21);
+    c.fillStyle = P.sub;
+    c.fillText(T.sub, cx, ty + (lines.length - 1) * lh + 56 + (1 - ps) * 10);
+    c.globalAlpha = 1;
+
+    var sparks = [{ x: 118, y: 168, r: 12, d: .5 }, { x: 486, y: 196, r: 9, d: .58 }, { x: 452, y: 108, r: 6, d: .66 }];
+    for (var k = 0; k < sparks.length; k++) {
+      var sp = sparks[k];
+      var sa = seg(t, sp.d, sp.d + .14);
+      if (sa <= 0) continue;
+      c.save();
+      c.globalAlpha = sa * .9;
+      c.fillStyle = rgba(P.accent, .8);
+      c.translate(sp.x, sp.y);
+      c.rotate(sa * .9 + k);
+      star(c, 0, 0, sp.r * eBack(sa), 4, .34);
+      c.fill();
+      c.restore();
+    }
+  }
+
+  /* ============================================================
+     재생 엔진
+     ============================================================ */
+  var cv = document.getElementById('pvCanvas');
+  var ctx = cv.getContext('2d');
+  var pvBox = document.getElementById('pvBox');
+  var loopFill = document.getElementById('loopFill');
+  var pvTime = document.getElementById('pvTime');
+  var resBadge = document.getElementById('resBadge');
+  var tplBadge = document.getElementById('tplBadge');
+  var pvCap = document.getElementById('pvCap');
+  var icoPlay = document.getElementById('icoPlay');
+  var icoPause = document.getElementById('icoPause');
+  var btnPlay = document.getElementById('btnPlay');
+
+  var playing = true;
+  var pos = 0;
+  var last = 0;
+
+  function duration() { return S.speed === 'fast' ? 1600 : 2400; }
+
+  function paint(c, W, H, t, scale) {
+    var sc = scale || 1;
+    c.setTransform(1, 0, 0, 1, 0, 0);
+    c.clearRect(0, 0, c.canvas.width, c.canvas.height);
+    c.setTransform(sc, 0, 0, sc, 0, 0);
+    c.textAlign = 'left';
+    c.textBaseline = 'alphabetic';
+    c.globalAlpha = 1;
+    if (S.bg === 'trans' && S.trans !== 'alpha') {
+      c.fillStyle = S.trans;
+      c.fillRect(0, 0, W, H);
+    }
+    drawTemplate(c, W, H, clamp(t, 0, 1));
+  }
+
+  function sizeCanvas() {
+    var tpl = TPL[S.tpl];
+    if (cv.width !== tpl.w || cv.height !== tpl.h) {
+      cv.width = tpl.w;
+      cv.height = tpl.h;
+    }
+    resBadge.textContent = tpl.w + ' × ' + tpl.h + ' · ' + tpl.ratio;
+    tplBadge.textContent = (S.tpl + 1) + ' / ' + TPL.length;
+    pvCap.textContent = tpl.cap;
+    pvBox.classList.toggle('trans', S.bg === 'trans');
+  }
+
+  function drawNow() {
+    sizeCanvas();
+    paint(ctx, cv.width, cv.height, pos / duration(), 1);
+    loopFill.style.width = (pos / duration() * 100).toFixed(1) + '%';
+    pvTime.textContent = (pos / 1000).toFixed(1) + ' / ' + (duration() / 1000).toFixed(1) + '초';
+  }
+
+  function tick(ts) {
+    if (!last) last = ts;
+    var dt = ts - last;
+    last = ts;
+    if (dt > 200) dt = 200;
+    if (playing) pos = (pos + dt) % duration();
+    drawNow();
+    requestAnimationFrame(tick);
+  }
+
+  /* ============================================================
+     UI: 템플릿 · 문구 · 컬러
+     ============================================================ */
+  var tgrid = document.getElementById('tgrid');
+  var fields = document.getElementById('fields');
+  var fieldBadge = document.getElementById('fieldBadge');
+
+  function buildTemplates() {
+    tgrid.innerHTML = '';
+    TPL.forEach(function (tp, i) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'tcard' + (i === S.tpl ? ' on' : '');
+      b.setAttribute('data-tpl', String(i));
+      b.setAttribute('aria-pressed', i === S.tpl ? 'true' : 'false');
+      b.innerHTML = '<span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5 9.5 17.5 19.5 7"/></svg></span>' +
+        '<span class="tthumb"><canvas width="320" height="200"></canvas></span>' +
+        '<b>' + tp.name + '</b><small>' + tp.w + '×' + tp.h + ' · ' + tp.ratio + '</small>';
+      b.addEventListener('click', function () { selectTemplate(i); });
+      tgrid.appendChild(b);
+    });
+    renderThumbs();
+  }
+
+  function paintThumb(c, tp, t) {
+    var tw = 320, th = 200;
+    c.setTransform(1, 0, 0, 1, 0, 0);
+    c.clearRect(0, 0, tw, th);
+    c.fillStyle = '#0A0B0E';
+    c.fillRect(0, 0, tw, th);
+    var s = Math.min(tw / tp.w, th / tp.h) * 0.94;
+    var dx = (tw - tp.w * s) / 2, dy = (th - tp.h * s) / 2;
+    c.setTransform(s, 0, 0, s, dx, dy);
+    c.textAlign = 'left';
+    c.textBaseline = 'alphabetic';
+    c.globalAlpha = 1;
+    drawTemplate(c, tp.w, tp.h, t);
+    c.setTransform(1, 0, 0, 1, 0, 0);
+  }
+
+  function renderThumbs() {
+    var cards = tgrid.querySelectorAll('.tcard');
+    var saved = S.tpl;
+    for (var i = 0; i < cards.length; i++) {
+      var cnv = cards[i].querySelector('canvas');
+      if (!cnv) continue;
+      S.tpl = i;
+      paintThumb(cnv.getContext('2d'), TPL[i], .62);
+    }
+    S.tpl = saved;
+  }
+
+  function selectTemplate(i) {
+    if (i === S.tpl) return;
+    S.tpl = i;
+    pos = playing ? 0 : duration() * 0.55;
+    var cards = tgrid.querySelectorAll('.tcard');
+    for (var k = 0; k < cards.length; k++) {
+      var on = k === i;
+      cards[k].classList.toggle('on', on);
+      cards[k].setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+    fieldBadge.textContent = shortName();
+    buildFields();
+    renderThumbs();
+    drawNow();
+    save();
+  }
+
+  function shortName() {
+    return ['배너', '카운트업', '그래프', '릴스', '스티커'][S.tpl];
+  }
+
+  function fieldSpec() {
+    var id = TPL[S.tpl].id;
+    if (id === 'banner') return [
+      { k: 'label', label: '상단 라벨', ph: 'BLOG TIP', max: 18 },
+      { k: 'title', label: '메인 제목', ph: '블로그 방문자 3배 늘리는 법', max: 34 },
+      { k: 'hl', label: '형광펜 강조 단어', ph: '제목 안의 단어', max: 10, note: '제목과 같은 단어' },
+      { k: 'sub', label: '서브 문구', ph: '검색 상위노출 체크리스트', max: 28 }
+    ];
+    if (id === 'countup') return [
+      { k: 'label', label: '위쪽 라벨', ph: '이번 달 블로그 수익', max: 24 },
+      { k: 'goal', label: '목표 숫자', ph: '1000000', max: 12, num: true },
+      { k: 'unit', label: '단위', ph: '원', max: 6 },
+      { k: 'sub', label: '서브 문구', ph: '9월 1일 ~ 9월 30일', max: 28 }
+    ];
+    if (id === 'bars') return [
+      { k: 'label', label: '그래프 제목', ph: '채널별 유입 비교', max: 22 },
+      { k: 'unit', label: '수치 단위', ph: '%', max: 4 }
+    ];
+    if (id === 'reels') return [
+      { k: 'label', label: '1줄 · 라벨', ph: 'BLOG GROWTH', max: 20 },
+      { k: 'title', label: '2줄 · 메인 문구', ph: '조회수 3배 늘린 한 가지 습관', max: 34 },
+      { k: 'hl', label: '강조 단어', ph: '메인 문구 안의 단어', max: 10, note: '자동 밑줄' },
+      { k: 'sub', label: '3줄 · 마무리', ph: '오늘부터 7일만 해보세요', max: 24 }
+    ];
+    return [
+      { k: 'label', label: '상단 라벨', ph: '리치킹덤', max: 18 },
+      { k: 'title', label: '메인 문구', ph: '오늘도 한 편', max: 24 },
+      { k: 'hl', label: '강조 단어', ph: '메인 문구 안의 단어', max: 10, note: '형광펜' },
+      { k: 'sub', label: '서브 문구', ph: '블로그·릴스 모션', max: 24 }
+    ];
+  }
+
+  function buildFields() {
+    var T = S.text[TPL[S.tpl].id];
+    var spec = fieldSpec();
+    var html = '';
+    spec.forEach(function (f) {
+      html += '<div class="fl"><span>' + f.label + '<i data-count="' + f.k + '"></i></span>' +
+        '<input type="' + (f.num ? 'text' : 'text') + '" inputmode="' + (f.num ? 'numeric' : 'text') + '" ' +
+        'maxlength="' + f.max + '" data-k="' + f.k + '" value="' + escAttr(T[f.k]) + '" ' +
+        'placeholder="' + escAttr(f.ph) + '" autocomplete="off" spellcheck="false" aria-label="' + f.label + '"></div>';
+    });
+    if (TPL[S.tpl].id === 'bars') {
+      T.items.forEach(function (it, i) {
+        html += '<div class="fl"><span>항목 ' + (i + 1) + '<i></i></span><div class="frow">' +
+          '<input type="text" maxlength="8" data-k="b' + i + 'l" value="' + escAttr(it.label) + '" placeholder="항목 이름" autocomplete="off" spellcheck="false" aria-label="항목 ' + (i + 1) + ' 라벨">' +
+          '<input type="text" inputmode="numeric" maxlength="6" data-k="b' + i + 'v" value="' + escAttr(it.value) + '" placeholder="0" autocomplete="off" spellcheck="false" aria-label="항목 ' + (i + 1) + ' 수치">' +
+          '</div></div>';
+      });
+    }
+    fields.innerHTML = html;
+    updateCounts();
+  }
+
+  function escAttr(v) {
+    return String(v == null ? '' : v).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+
+  function updateCounts() {
+    var T = S.text[TPL[S.tpl].id];
+    var spec = fieldSpec();
+    spec.forEach(function (f) {
+      var el = fields.querySelector('[data-count="' + f.k + '"]');
+      if (!el) return;
+      var v = String(T[f.k] || '');
+      el.textContent = f.k === 'hl' && f.note ? f.note : '';
+      if (!f.note) el.textContent = v.length + ' / ' + f.max;
+      else el.textContent = f.note;
+    });
+  }
+
+  fields.addEventListener('input', function (e) {
+    var el = e.target;
+    if (!el || !el.getAttribute) return;
+    var k = el.getAttribute('data-k');
+    if (!k) return;
+    var T = S.text[TPL[S.tpl].id];
+    var v = el.value;
+    if (k === 'goal') v = v.replace(/[^0-9]/g, '').slice(0, 12);
+    if (/^b[0-2][lv]$/.test(k)) {
+      var idx = parseInt(k.charAt(1), 10);
+      if (k.charAt(2) === 'l') T.items[idx].label = v.slice(0, 8);
+      else T.items[idx].value = v.replace(/[^0-9.]/g, '').slice(0, 6);
+    } else {
+      var max = 60;
+      var spec = fieldSpec();
+      for (var i = 0; i < spec.length; i++) if (spec[i].k === k) max = spec[i].max;
+      T[k] = v.slice(0, max);
+    }
+    if (k === 'goal' && el.value !== v) el.value = v;
+    updateCounts();
+    renderThumbs();
+    save();
+  });
+
+  fields.addEventListener('change', function () {
+    renderThumbs();
+  });
+
+  /* ---------- 컬러 · 배경 · 속도 ---------- */
+  var swAccent = document.getElementById('swAccent');
+  var accentPick = document.getElementById('accentPick');
+  var accentRing = document.getElementById('accentRing');
+  var colorBadge = document.getElementById('colorBadge');
+  var segBg = document.getElementById('segBg');
+  var segTrans = document.getElementById('segTrans');
+  var segSpeed = document.getElementById('segSpeed');
+  var transBox = document.getElementById('transBox');
+  var bgHint = document.getElementById('bgHint');
+  var transHint = document.getElementById('transHint');
+  var speedHint = document.getElementById('speedHint');
+
+  function markSeg(box, attr, value) {
+    var btns = box.querySelectorAll('button');
+    for (var i = 0; i < btns.length; i++) {
+      var on = btns[i].getAttribute(attr) === value;
+      btns[i].classList.toggle('on', on);
+      btns[i].setAttribute('aria-selected', on ? 'true' : 'false');
+    }
+  }
+
+  function applyColorUI() {
+    var btns = swAccent.querySelectorAll('button[data-accent]');
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].classList.toggle('on', btns[i].getAttribute('data-accent').toLowerCase() === S.accent.toLowerCase());
+    }
+    accentRing.style.background = S.accent;
+    accentPick.value = S.accent.toLowerCase();
+    colorBadge.textContent = accentName(S.accent);
+    bgHint.textContent = S.bg === 'light' ? '밝은 카드' : (S.bg === 'dark' ? '다크 카드' : '투명 배경');
+    transHint.textContent = S.trans === 'alpha' ? 'GIF·PNG에 투명' : (S.trans === '#FFFFFF' ? '흰색으로 채움' : '검정으로 채움');
+    speedHint.textContent = S.speed === 'fast' ? '한 바퀴 1.6초' : '한 바퀴 2.4초';
+    markSeg(segBg, 'data-bg', S.bg);
+    markSeg(segTrans, 'data-trans', S.trans);
+    markSeg(segSpeed, 'data-speed', S.speed);
+    transBox.hidden = S.bg !== 'trans';
+  }
+
+  swAccent.addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-accent]');
+    if (!b) return;
+    S.accent = b.getAttribute('data-accent');
+    applyColorUI();
+    renderThumbs();
+    drawNow();
+    save();
+  });
+  accentPick.addEventListener('input', function () {
+    if (!/^#[0-9a-f]{6}$/i.test(accentPick.value)) return;
+    S.accent = accentPick.value;
+    applyColorUI();
+    renderThumbs();
+    drawNow();
+    save();
+  });
+
+  segBg.addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-bg]');
+    if (!b) return;
+    S.bg = b.getAttribute('data-bg');
+    applyColorUI();
+    renderThumbs();
+    drawNow();
+    save();
+  });
+  segTrans.addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-trans]');
+    if (!b) return;
+    S.trans = b.getAttribute('data-trans');
+    applyColorUI();
+    renderThumbs();
+    drawNow();
+    save();
+  });
+  segSpeed.addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-speed]');
+    if (!b) return;
+    S.speed = b.getAttribute('data-speed');
+    pos = 0;
+    applyColorUI();
+    drawNow();
+    save();
+  });
+
+  function setIcon(el, show) {
+    if (show) el.removeAttribute('hidden');
+    else el.setAttribute('hidden', '');
+  }
+
+  btnPlay.addEventListener('click', function () {
+    playing = !playing;
+    setIcon(icoPlay, !playing);
+    setIcon(icoPause, playing);
+    btnPlay.setAttribute('aria-label', playing ? '일시정지' : '재생');
+  });
+
+  /* ============================================================
+     GIF89a 인코더 (256색 팔레트 + LZW)
+     ============================================================ */
+  function ByteBuf(n) {
+    this.a = new Uint8Array(n || 65536);
+    this.n = 0;
+  }
+  ByteBuf.prototype.ensure = function (k) {
+    if (this.n + k <= this.a.length) return;
+    var s = this.a.length;
+    while (s < this.n + k) s *= 2;
+    var b = new Uint8Array(s);
+    b.set(this.a.subarray(0, this.n));
+    this.a = b;
+  };
+  ByteBuf.prototype.b = function (v) { this.ensure(1); this.a[this.n++] = v & 255; };
+  ByteBuf.prototype.w = function (v) { this.ensure(2); this.a[this.n++] = v & 255; this.a[this.n++] = (v >> 8) & 255; };
+  ByteBuf.prototype.bytes = function (arr) { this.ensure(arr.length); this.a.set(arr, this.n); this.n += arr.length; };
+  ByteBuf.prototype.str = function (s) { for (var i = 0; i < s.length; i++) this.b(s.charCodeAt(i)); };
+  ByteBuf.prototype.get = function () { return this.a.slice(0, this.n); };
+
+  function histCount(hist, box) {
+    var w = 0;
+    for (var r = box.r0; r <= box.r1; r++) {
+      var base = r << 10;
+      for (var g = box.g0; g <= box.g1; g++) {
+        var base2 = base | (g << 5);
+        for (var b = box.b0; b <= box.b1; b++) w += hist[base2 | b];
+      }
+    }
+    return w;
+  }
+
+  function medianCut(hist, maxColors) {
+    var boxes = [{ r0: 0, r1: 31, g0: 0, g1: 31, b0: 0, b1: 31 }];
+    boxes[0].w = histCount(hist, boxes[0]);
+    if (!boxes[0].w) return [{ r: 0, g: 0, b: 0 }];
+
+    while (boxes.length < maxColors) {
+      var bi = -1, best = -1;
+      for (var i = 0; i < boxes.length; i++) {
+        var b = boxes[i];
+        if (b.w <= 0) continue;
+        var range = Math.max(b.r1 - b.r0, b.g1 - b.g0, b.b1 - b.b0);
+        if (range <= 0) continue;
+        var score = b.w * (range + 1);
+        if (score > best) { best = score; bi = i; }
+      }
+      if (bi < 0) break;
+      var box = boxes[bi];
+      var rl = box.r1 - box.r0, gl = box.g1 - box.g0, bl = box.b1 - box.b0;
+      var axis = (rl >= gl && rl >= bl) ? 0 : (gl >= bl ? 1 : 2);
+      var cr = new Int32Array(32), cg = new Int32Array(32), cb = new Int32Array(32);
+      for (var r2 = box.r0; r2 <= box.r1; r2++) {
+        for (var g2 = box.g0; g2 <= box.g1; g2++) {
+          var bb = (r2 << 10) | (g2 << 5);
+          for (var b2 = box.b0; b2 <= box.b1; b2++) {
+            var cnt = hist[bb | b2];
+            if (!cnt) continue;
+            cr[r2] += cnt; cg[g2] += cnt; cb[b2] += cnt;
+          }
+        }
+      }
+      var counts = axis === 0 ? cr : (axis === 1 ? cg : cb);
+      var lo = axis === 0 ? box.r0 : (axis === 1 ? box.g0 : box.b0);
+      var hi = axis === 0 ? box.r1 : (axis === 1 ? box.g1 : box.b1);
+      var total = box.w, acc = 0, split = lo;
+      for (var v = lo; v <= hi; v++) {
+        acc += counts[v];
+        if (acc * 2 >= total) { split = v; break; }
+      }
+      if (split >= hi) split = hi - 1;
+      if (split < lo) split = lo;
+      var A = { r0: box.r0, r1: box.r1, g0: box.g0, g1: box.g1, b0: box.b0, b1: box.b1, w: 0 };
+      var B = { r0: box.r0, r1: box.r1, g0: box.g0, g1: box.g1, b0: box.b0, b1: box.b1, w: 0 };
+      if (axis === 0) { A.r1 = split; B.r0 = split + 1; }
+      else if (axis === 1) { A.g1 = split; B.g0 = split + 1; }
+      else { A.b1 = split; B.b0 = split + 1; }
+      A.w = histCount(hist, A);
+      B.w = histCount(hist, B);
+      if (!A.w || !B.w) { box.w = 0; continue; }
+      boxes.splice(bi, 1, A, B);
+    }
+
+    var out = [];
+    for (var k = 0; k < boxes.length; k++) {
+      var bx = boxes[k], sr = 0, sg = 0, sb = 0, sw = 0;
+      for (var r3 = bx.r0; r3 <= bx.r1; r3++) {
+        for (var g3 = bx.g0; g3 <= bx.g1; g3++) {
+          var base3 = (r3 << 10) | (g3 << 5);
+          for (var b3 = bx.b0; b3 <= bx.b1; b3++) {
+            var w3 = hist[base3 | b3];
+            if (!w3) continue;
+            sr += w3 * ((r3 << 3) + 4);
+            sg += w3 * ((g3 << 3) + 4);
+            sb += w3 * ((b3 << 3) + 4);
+            sw += w3;
+          }
+        }
+      }
+      out.push(sw ? { r: Math.round(sr / sw), g: Math.round(sg / sw), b: Math.round(sb / sw) } : { r: 255, g: 255, b: 255 });
+    }
+    return out;
+  }
+
+  function nearest(palArr, r, g, b) {
+    var best = 0, bd = 1e12;
+    for (var i = 0; i < palArr.length; i++) {
+      var p = palArr[i];
+      var dr = r - p.r, dg = g - p.g, db = b - p.b;
+      var d = dr * dr * 3 + dg * dg * 4 + db * db * 2;
+      if (d < bd) { bd = d; best = i; }
+    }
+    return best;
+  }
+
+  function lzwWrite(buf, indices, minCode) {
+    var clearCode = 1 << minCode;
+    var eoi = clearCode + 1;
+    var codeSize = minCode + 1;
+    var next = eoi + 1;
+    var dict = new Map();
+    var cur = 0, shift = 0;
+    var block = new Uint8Array(255);
+    var blen = 0;
+
+    function flush() {
+      if (!blen) return;
+      buf.b(blen);
+      buf.bytes(block.subarray(0, blen));
+      blen = 0;
+    }
+    function emit(code) {
+      cur |= code << shift;
+      shift += codeSize;
+      while (shift >= 8) {
+        block[blen++] = cur & 255;
+        if (blen === 255) flush();
+        cur >>= 8;
+        shift -= 8;
+      }
+    }
+
+    buf.b(minCode);
+    emit(clearCode);
+    var ib = indices[0];
+    for (var i = 1; i < indices.length; i++) {
+      var k = indices[i];
+      var key = (ib << 8) | k;
+      var found = dict.get(key);
+      if (found !== undefined) { ib = found; continue; }
+      emit(ib);
+      if (next === 4096) {
+        emit(clearCode);
+        dict = new Map();
+        next = eoi + 1;
+        codeSize = minCode + 1;
+      } else {
+        if (next >= (1 << codeSize)) codeSize++;
+        dict.set(key, next);
+        next++;
+      }
+      ib = k;
+    }
+    emit(ib);
+    emit(eoi);
+    if (shift > 0) {
+      block[blen++] = cur & 255;
+      if (blen === 255) flush();
+    }
+    flush();
+    buf.b(0);
+  }
+
+  function gifHeader(buf, W, H, palArr, transparent) {
+    buf.str('GIF89a');
+    buf.w(W);
+    buf.w(H);
+    buf.b(0xF7);
+    buf.b(0);
+    buf.b(0);
+    for (var i = 0; i < 256; i++) {
+      var p = palArr[i];
+      if (!p) { buf.b(0); buf.b(0); buf.b(0); continue; }
+      buf.b(p.r); buf.b(p.g); buf.b(p.b);
+    }
+    buf.b(0x21); buf.b(0xFF); buf.b(0x0B);
+    buf.str('NETSCAPE2.0');
+    buf.b(0x03); buf.b(0x01); buf.w(0); buf.b(0);
+  }
+
+  function gifFrame(buf, W, H, indices, delayCs, transparent) {
+    buf.b(0x21); buf.b(0xF9); buf.b(0x04);
+    buf.b(transparent ? 0x09 : 0x04);
+    buf.w(delayCs);
+    buf.b(0);
+    buf.b(0);
+    buf.b(0x2C);
+    buf.w(0); buf.w(0); buf.w(W); buf.w(H);
+    buf.b(0);
+    lzwWrite(buf, indices, 8);
+  }
+
+  /* ============================================================
+     내보내기
+     ============================================================ */
+  var busy = document.getElementById('busy');
+  var busyTitle = document.getElementById('busyTitle');
+  var busyFill = document.getElementById('busyFill');
+  var busyPct = document.getElementById('busyPct');
+  var busyNote = document.getElementById('busyNote');
+  var toastEl = document.getElementById('toast');
+  var toastText = document.getElementById('toastText');
+  var toastTimer = 0;
+  var exporting = false;
+
+  function toast(msg, note) {
+    toastText.innerHTML = '';
+    toastText.appendChild(document.createTextNode(msg));
+    if (note) {
+      var i = document.createElement('i');
+      i.textContent = note;
+      toastText.appendChild(i);
+    }
+    toastEl.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.hidden = true; }, 3600);
+  }
+  function showBusy(title, note) {
+    busyTitle.textContent = title;
+    busyNote.textContent = note || '';
+    busyFill.style.width = '0%';
+    busyPct.textContent = '0%';
+    busy.hidden = false;
+  }
+  function setBusy(pct, note) {
+    var v = Math.round(clamp(pct, 0, 1) * 100);
+    busyFill.style.width = v + '%';
+    busyPct.textContent = v + '%';
+    if (note) busyNote.textContent = note;
+  }
+  function hideBusy() { busy.hidden = true; }
+  function nextTick() { return new Promise(function (r) { setTimeout(r, 0); }); }
+
+  function saveBlob(blob, name) {
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = name;
+    a.style.display = 'none';
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function () {
+      URL.revokeObjectURL(url);
+      if (a.parentNode) a.parentNode.removeChild(a);
+    }, 2000);
+  }
+  function kbText(n) {
+    if (n >= 1024 * 1024) return (n / 1024 / 1024).toFixed(2) + 'MB';
+    return Math.max(1, Math.round(n / 1024)) + 'KB';
+  }
+
+  var CONTENT_TYPE = 'image/gif';
+
+  async function exportGif() {
+    if (exporting) return;
+    exporting = true;
+    var tpl = TPL[S.tpl];
+    var W = tpl.w, H = tpl.h;
+    var area = W * H;
+    var fps = area > 500000 ? 12.5 : 20;
+    var dm = duration();
+    var frames = Math.max(8, Math.round(dm / 1000 * fps));
+    var delay = Math.round(100 / fps);
+    var transparent = (S.bg === 'trans' && S.trans === 'alpha');
+
+    showBusy('GIF 만드는 중', '프레임 그리는 중');
+    await nextTick();
+
+    var cnv = document.createElement('canvas');
+    cnv.width = W; cnv.height = H;
+    var cx = cnv.getContext('2d', { willReadFrequently: true });
+    var step = Math.max(1, Math.floor(area / 5200));
+    var hist = new Int32Array(32768);
+    var i, p, d;
+
+    try {
+      for (i = 0; i < frames; i++) {
+        paint(cx, W, H, i / frames, 1);
+        d = cx.getImageData(0, 0, W, H).data;
+        for (p = 0; p < area; p += step) {
+          var ap = d[p * 4 + 3];
+          if (ap < 128) continue;
+          var o = p * 4;
+          hist[((d[o] >> 3) << 10) | ((d[o + 1] >> 3) << 5) | (d[o + 2] >> 3)]++;
+        }
+        if (i % 3 === 0) {
+          setBusy((i + 1) / frames * 0.3, '색상표 만드는 중');
+          await nextTick();
+        }
+      }
+
+      var colors = medianCut(hist, transparent ? 255 : 256);
+      var table = new Array(256);
+      var palArr = colors;
+      var startIdx = transparent ? 1 : 0;
+      for (i = 0; i < 256; i++) {
+        if (i < startIdx) table[i] = { r: 0, g: 0, b: 0 };
+        else {
+          var c = colors[i - startIdx];
+          table[i] = c || { r: 0, g: 0, b: 0 };
+        }
+      }
+      var cache = new Int16Array(32768);
+      for (i = 0; i < cache.length; i++) cache[i] = -1;
+
+      var buf = new ByteBuf(W * H * Math.max(4, frames) + 4096);
+      gifHeader(buf, W, H, table, transparent);
+      var idx = new Uint8Array(area);
+
+      for (i = 0; i < frames; i++) {
+        paint(cx, W, H, i / frames, 1);
+        d = cx.getImageData(0, 0, W, H).data;
+        for (p = 0; p < area; p++) {
+          var o2 = p * 4;
+          var a = d[o2 + 3];
+          if (transparent && a < 128) { idx[p] = 0; continue; }
+          var r = d[o2], g = d[o2 + 1], b = d[o2 + 2];
+          var key = ((r >> 3) << 10) | ((g >> 3) << 5) | (b >> 3);
+          var v = cache[key];
+          if (v < 0) {
+            v = nearest(palArr, r, g, b) + startIdx;
+            cache[key] = v;
+          }
+          idx[p] = v;
+        }
+        gifFrame(buf, W, H, idx, delay, transparent);
+        if (i % 2 === 0) {
+          setBusy(0.3 + (i + 1) / frames * 0.68, '프레임 ' + (i + 1) + ' / ' + frames);
+          await nextTick();
+        }
+      }
+      buf.b(0x3B);
+      setBusy(1, '파일 마무리 중');
+      await nextTick();
+
+      var bytes = buf.get();
+      var blob = new Blob([bytes], { type: CONTENT_TYPE });
+      saveBlob(blob, 'motion_' + tpl.slug + '_' + nowStamp() + '.gif');
+      hideBusy();
+      toast('GIF 저장 완료 · ' + kbText(blob.size), tpl.w + '×' + tpl.h + ' · ' + frames + '프레임');
+    } catch (e) {
+      hideBusy();
+      toast('GIF를 만들지 못했어요', String(e && e.message ? e.message : e).slice(0, 60));
+    }
+    exporting = false;
+  }
+
+  function exportPng() {
+    var tpl = TPL[S.tpl];
+    var scale = 2;
+    var cnv = document.createElement('canvas');
+    cnv.width = tpl.w * scale;
+    cnv.height = tpl.h * scale;
+    var cx = cnv.getContext('2d');
+    paint(cx, tpl.w, tpl.h, pos / duration(), scale);
+    cnv.toBlob(function (blob) {
+      if (!blob) { toast('PNG를 만들지 못했어요'); return; }
+      saveBlob(blob, 'motion_' + tpl.slug + '_' + nowStamp() + '.png');
+      toast('PNG 저장 완료 · ' + kbText(blob.size), (tpl.w * scale) + '×' + (tpl.h * scale));
+    }, 'image/png');
+  }
+
+  function exportWebm() {
+    if (exporting) return;
+    var tpl = TPL[S.tpl];
+    var W = tpl.w, H = tpl.h;
+    if (typeof MediaRecorder === 'undefined') {
+      toast('이 브라우저는 영상 저장을 지원하지 않아요', 'GIF이나 PNG로 저장해 주세요');
+      return;
+    }
+    var mimes = ['video/webm;codecs=vp9', 'video/webm;codecs=vp8', 'video/webm'];
+    var mime = '';
+    for (var i = 0; i < mimes.length; i++) {
+      try { if (MediaRecorder.isTypeSupported(mimes[i])) { mime = mimes[i]; break; } } catch (e) {}
+    }
+    if (!mime) {
+      toast('이 브라우저는 WebM 저장을 지원하지 않아요', '아이폰은 GIF나 PNG로 저장해 주세요');
+      return;
+    }
+    var cnv = document.createElement('canvas');
+    cnv.width = W; cnv.height = H;
+    var cx = cnv.getContext('2d');
+    var stream;
+    try { stream = cnv.captureStream(30); } catch (e) {
+      toast('영상 녹화를 시작하지 못했어요', 'GIF나 PNG로 저장해 주세요');
+      return;
+    }
+    var rec;
+    try { rec = new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: 6000000 }); }
+    catch (e) { toast('영상 녹화를 시작하지 못했어요'); return; }
+
+    exporting = true;
+    var chunks = [];
+    var total = duration() * 2;
+    rec.ondataavailable = function (e) { if (e.data && e.data.size) chunks.push(e.data); };
+    rec.onstop = function () {
+      try { stream.getTracks().forEach(function (tr) { tr.stop(); }); } catch (e) {}
+      var blob = new Blob(chunks, { type: 'video/webm' });
+      hideBusy();
+      exporting = false;
+      if (!blob.size) { toast('영상이 비어 있어요', 'GIF로 저장해 보세요'); return; }
+      saveBlob(blob, 'motion_' + tpl.slug + '_' + nowStamp() + '.webm');
+      toast('영상 저장 완료 · ' + kbText(blob.size), (total / 1000).toFixed(1) + '초 · ' + W + '×' + H);
+    };
+    showBusy('영상 녹화 중', '2바퀴를 그대로 담아요');
+    rec.start(120);
+    var t0 = performance.now();
+    function loop() {
+      var el = performance.now() - t0;
+      var t = (el % duration()) / duration();
+      paint(cx, W, H, t, 1);
+      setBusy(el / total, '녹화 ' + Math.min(total, el).toFixed(0) + ' / ' + total + 'ms');
+      if (el < total) requestAnimationFrame(loop);
+      else { try { rec.stop(); } catch (e) { hideBusy(); exporting = false; } }
+    }
+    requestAnimationFrame(loop);
+  }
+
+  document.getElementById('btnGif').addEventListener('click', exportGif);
+  document.getElementById('btnPng').addEventListener('click', exportPng);
+  document.getElementById('btnWebm').addEventListener('click', exportWebm);
+
+  /* ---------- deed.page 배지 감지 ---------- */
+  var badgeTries = 0;
+  function detectBadge() {
+    badgeTries++;
+    var els = document.querySelectorAll('body > a, body > div');
+    for (var i = 0; i < els.length; i++) {
+      var st = getComputedStyle(els[i]);
+      if (st.position === 'fixed' && parseFloat(st.bottom) < 8 && /deed/i.test(els[i].textContent || '')) {
+        document.body.classList.add('deed-badge');
+        return;
+      }
+    }
+    if (badgeTries < 10) setTimeout(detectBadge, 900);
+  }
+
+  /* ---------- 시작 ---------- */
+  if ('serviceWorker' in navigator) {
+    addEventListener('load', function () {
+      navigator.serviceWorker.register('./sw.js').catch(function () {});
+    });
+  }
+
+  fieldBadge.textContent = shortName();
+  buildTemplates();
+  buildFields();
+  applyColorUI();
+  drawNow();
+  requestAnimationFrame(tick);
+  detectBadge();
+
+  window.__motion = {
+    state: S,
+    tpl: TPL,
+    seek: function (t) { pos = clamp(t, 0, 0.999) * duration(); drawNow(); },
+    frame: function (t) { paint(ctx, cv.width, cv.height, t, 1); },
+    paint: paint,
+    gifBytes: function (frames, opts) {
+      // 검수용: 지정 프레임 수로 GIF 바이트를 돌려준다.
+      var o = opts || {};
+      var tpl = TPL[S.tpl];
+      var W = tpl.w, H = tpl.h;
+      var n = frames || 8;
+      var transparent = (S.bg === 'trans' && S.trans === 'alpha');
+      var cnv = document.createElement('canvas');
+      cnv.width = W; cnv.height = H;
+      var cx = cnv.getContext('2d', { willReadFrequently: true });
+      var hist = new Int32Array(32768);
+      var step = Math.max(1, Math.floor(W * H / 5200));
+      var i, p, d, o2;
+      for (i = 0; i < n; i++) {
+        paint(cx, W, H, i / n, 1);
+        d = cx.getImageData(0, 0, W, H).data;
+        for (p = 0; p < W * H; p += step) {
+          if (d[p * 4 + 3] < 128) continue;
+          o2 = p * 4;
+          hist[((d[o2] >> 3) << 10) | ((d[o2 + 1] >> 3) << 5) | (d[o2 + 2] >> 3)]++;
+        }
+      }
+      var colors = medianCut(hist, transparent ? 255 : 256);
+      var startIdx = transparent ? 1 : 0;
+      var table = new Array(256);
+      for (i = 0; i < 256; i++) table[i] = (i < startIdx) ? { r: 0, g: 0, b: 0 } : (colors[i - startIdx] || { r: 0, g: 0, b: 0 });
+      var cache = new Int16Array(32768);
+      for (i = 0; i < cache.length; i++) cache[i] = -1;
+      var buf = new ByteBuf(W * H * n / 2 + 65536);
+      gifHeader(buf, W, H, table, transparent);
+      var idx = new Uint8Array(W * H);
+      for (i = 0; i < n; i++) {
+        paint(cx, W, H, i / n, 1);
+        d = cx.getImageData(0, 0, W, H).data;
+        for (p = 0; p < W * H; p++) {
+          o2 = p * 4;
+          if (transparent && d[o2 + 3] < 128) { idx[p] = 0; continue; }
+          var r = d[o2], g = d[o2 + 1], b = d[o2 + 2];
+          var key = ((r >> 3) << 10) | ((g >> 3) << 5) | (b >> 3);
+          var v = cache[key];
+          if (v < 0) { v = nearest(colors, r, g, b) + startIdx; cache[key] = v; }
+          idx[p] = v;
+        }
+        gifFrame(buf, W, H, idx, 8, transparent);
+      }
+      buf.b(0x3B);
+      return buf.get();
+    },
+    frameDataUrl: function (t) {
+      var tpl = TPL[S.tpl];
+      var cnv = document.createElement('canvas');
+      cnv.width = tpl.w; cnv.height = tpl.h;
+      paint(cnv.getContext('2d'), tpl.w, tpl.h, t, 1);
+      return cnv.toDataURL('image/png');
+    }
+  };
+})();
+
+</script>
+</body>
+</html>

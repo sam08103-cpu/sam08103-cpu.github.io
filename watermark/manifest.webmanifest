@@ -1,0 +1,38 @@
+{
+  "name": "워터마크 도장 — 사진에 내 아이디·로고 한 번에",
+  "short_name": "워터마크 도장",
+  "description": "사진 여러 장에 내 아이디나 로고를 한 번에 찍어 저장합니다. 9방향 배치·대각선 도배·텍스트/로고 모드·40장 ZIP. 모든 처리는 기기 안에서만.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0B0C0F",
+  "theme_color": "#0B0C0F",
+  "lang": "ko",
+  "dir": "ltr",
+  "categories": [
+    "photo",
+    "utilities",
+    "productivity"
+  ],
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

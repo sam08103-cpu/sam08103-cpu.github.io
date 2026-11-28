@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>2027 정미년(丁未年) 신년 맞춤 사주 & 재물운 테스트</title>
+  <style>
+    :root {
+      --bg-dark: #0f111a;
+      --card-bg: #1a1e2e;
+      --card-inner: #242a3d;
+      --gold-primary: #f5c542;
+      --gold-gradient: linear-gradient(135deg, #ffd700, #ffaa00);
+      --accent-red: #ff5252;
+      --accent-blue: #448aff;
+      --text-main: #ffffff;
+      --text-muted: #9ea8c2;
+      --border-gold: rgba(245, 197, 66, 0.3);
+      --font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", Roboto, "Malgun Gothic", sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: var(--font-family);
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 16px;
+      overflow-x: hidden;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 480px;
+      background: var(--card-bg);
+      border-radius: 24px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6);
+      border: 1px solid var(--border-gold);
+      overflow: hidden;
+      margin-top: 8px;
+      margin-bottom: 32px;
+      position: relative;
+    }
+
+    /* 상단 배너 */
+    .header-banner {
+      background: linear-gradient(180deg, rgba(245, 197, 66, 0.15) 0%, rgba(26, 30, 46, 0) 100%);
+      padding: 32px 24px 20px;
+      text-align: center;
+      position: relative;
+    }
+
+    .badge-year {
+      display: inline-block;
+      padding: 6px 14px;
+      background: rgba(245, 197, 66, 0.15);
+      border: 1px solid var(--gold-primary);
+      border-radius: 20px;
+      color: var(--gold-primary);
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 12px;
+      letter-spacing: 0.5px;
+    }
+
+    .header-title {
+      font-size: 24px;
+      font-weight: 800;
+      line-height: 1.35;
+      margin-bottom: 8px;
+      background: var(--gold-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .header-desc {
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    /* 폼 섹션 */
+    .form-section {
+      padding: 16px 24px 28px;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--gold-primary);
+      margin-bottom: 8px;
+    }
+
+    .input-text, .select-box {
+      width: 100%;
+      height: 48px;
+      background: var(--card-inner);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 12px;
+      color: #fff;
+      font-size: 15px;
+      padding: 0 16px;
+      outline: none;
+      transition: all 0.2s;
+    }
+
+    .input-text:focus, .select-box:focus {
+      border-color: var(--gold-primary);
+      box-shadow: 0 0 10px rgba(245, 197, 66, 0.3);
+    }
+
+    .btn-group-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .radio-pill {
+      height: 44px;
+      background: var(--card-inner);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      user-select: none;
+    }
+
+    .radio-pill.active {
+      background: rgba(245, 197, 66, 0.2);
+      border-color: var(--gold-primary);
+      color: var(--gold-primary);
+    }
+
+    .btn-submit {
+      width: 100%;
+      height: 54px;
+      background: var(--gold-gradient);
+      color: #0f111a;
+      border: none;
+      border-radius: 14px;
+      font-size: 17px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 8px 24px rgba(245, 197, 66, 0.35);
+      margin-top: 10px;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+
+    .btn-submit:active {
+      transform: scale(0.98);
+      box-shadow: 0 4px 12px rgba(245, 197, 66, 0.2);
+    }
+
+    /* 로딩 화면 */
+    .loading-view {
+      display: none;
+      padding: 60px 24px;
+      text-align: center;
+    }
+
+    .spinner {
+      width: 60px;
+      height: 60px;
+      margin: 0 auto 24px;
+      border: 4px solid rgba(245, 197, 66, 0.2);
+      border-top-color: var(--gold-primary);
+      border-radius: 50%;
+      animation: spin 1s infinite linear;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .loading-text {
+      font-size: 18px;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 8px;
+    }
+
+    .loading-sub {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    /* 결과 뷰 */
+    .result-view {
+      display: none;
+      padding: 20px 20px 32px;
+      animation: fadeIn 0.4s ease-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .result-card {
+      background: var(--card-inner);
+      border-radius: 18px;
+      padding: 24px 20px;
+      border: 1px solid var(--border-gold);
+      margin-bottom: 18px;
+      text-align: center;
+      position: relative;
+    }
+
+    .result-subhead {
+      font-size: 13px;
+      color: var(--gold-primary);
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      margin-bottom: 6px;
+    }
+
+    .result-main-title {
+      font-size: 22px;
+      font-weight: 800;
+      line-height: 1.4;
+      margin-bottom: 16px;
+      color: #fff;
+    }
+
+    .score-circle-wrapper {
+      margin: 16px auto 20px;
+      width: 130px;
+      height: 130px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(245, 197, 66, 0.25) 0%, rgba(26, 30, 46, 0.8) 70%);
+      border: 2px solid var(--gold-primary);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 24px rgba(245, 197, 66, 0.3);
+    }
+
+    .score-num {
+      font-size: 42px;
+      font-weight: 900;
+      background: var(--gold-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      line-height: 1;
+    }
+
+    .score-unit {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .saju-elements {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+      margin: 20px 0 10px;
+    }
+
+    .element-pill {
+      background: rgba(0, 0, 0, 0.3);
+      padding: 8px 4px;
+      border-radius: 8px;
+      font-size: 11px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .element-pill .name {
+      font-weight: 700;
+      margin-bottom: 4px;
+      display: block;
+    }
+
+    .element-pill .bar {
+      height: 4px;
+      background: #444;
+      border-radius: 2px;
+      overflow: hidden;
+      margin-top: 4px;
+    }
+
+    .element-pill .bar-fill {
+      height: 100%;
+      background: var(--gold-primary);
+    }
+
+    /* 디테일 분석 섹션 */
+    .detail-box {
+      background: var(--card-inner);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 16px;
+      text-align: left;
+    }
+
+    .detail-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--gold-primary);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .detail-text {
+      font-size: 14px;
+      line-height: 1.65;
+      color: #e2e8f0;
+      word-break: keep-all;
+    }
+
+    .highlight-badge {
+      display: inline-block;
+      background: rgba(245, 197, 66, 0.15);
+      color: var(--gold-primary);
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 13px;
+    }
+
+    /* 수익화 / 제휴 연계 배너 */
+    .monetize-card {
+      background: linear-gradient(135deg, rgba(245, 197, 66, 0.15) 0%, rgba(68, 138, 255, 0.15) 100%);
+      border: 1px solid var(--border-gold);
+      border-radius: 16px;
+      padding: 18px 16px;
+      margin: 20px 0;
+      text-align: left;
+    }
+
+    .monetize-tag {
+      font-size: 11px;
+      color: var(--gold-primary);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 4px;
+    }
+
+    .monetize-head {
+      font-size: 15px;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 6px;
+    }
+
+    .monetize-desc {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.45;
+      margin-bottom: 12px;
+    }
+
+    .monetize-btn {
+      display: block;
+      width: 100%;
+      height: 44px;
+      background: var(--gold-gradient);
+      color: #000;
+      font-weight: 800;
+      font-size: 14px;
+      border-radius: 10px;
+      text-decoration: none;
+      text-align: center;
+      line-height: 44px;
+    }
+
+    /* 하단 액션 버튼 */
+    .btn-share {
+      width: 100%;
+      height: 50px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 12px;
+      color: #fff;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-bottom: 10px;
+      transition: all 0.2s;
+    }
+
+    .btn-retry {
+      width: 100%;
+      height: 46px;
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-size: 14px;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+
+    .footer-copy {
+      text-align: center;
+      padding: 16px 20px;
+      font-size: 12px;
+      color: #64748b;
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <!-- 헤더 배너 -->
+    <div class="header-banner">
+      <div class="badge-year">✨ 2027 丁未年(정미년) 신년운세</div>
+      <h1 class="header-title">내 타고난 사주팔자와<br>2027 재물 대운 테스트</h1>
+      <p class="header-desc">붉은 양의 해, 내 사주와 가장 잘 맞는 재물운 대폭발 시기와 개운 비법을 무료로 확인하세요.</p>
+    </div>
+
+    <!-- 입력 화면 -->
+    <div class="form-section" id="formView">
+      <form id="sajuForm" onsubmit="calculateSaju(event)">
+        <div class="form-group">
+          <label class="form-label" for="userName">이름 또는 닉네임</label>
+          <input type="text" id="userName" class="input-text" placeholder="예: 킹덤" required value="리치킹덤">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">성별</label>
+          <div class="btn-group-2">
+            <div class="radio-pill active" onclick="setGender('M', this)">남성 (乾命)</div>
+            <div class="radio-pill" onclick="setGender('F', this)">여성 (坤命)</div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">양력 / 음력</label>
+          <div class="btn-group-2">
+            <div class="radio-pill active" onclick="setCalendarType('solar', this)">양력</div>
+            <div class="radio-pill" onclick="setCalendarType('lunar', this)">음력</div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">생년월일</label>
+          <div style="display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 8px;">
+            <input type="number" id="birthYear" class="input-text" placeholder="연도(예: 1988)" min="1930" max="2025" required value="1988">
+            <input type="number" id="birthMonth" class="input-text" placeholder="월" min="1" max="12" required value="8">
+            <input type="number" id="birthDay" class="input-text" placeholder="일" min="1" max="31" required value="18">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="birthHour">태어난 시간</label>
+          <select id="birthHour" class="select-box">
+            <option value="none">시간 모름</option>
+            <option value="23-01">자시 (23:30 ~ 01:29)</option>
+            <option value="01-03">축시 (01:30 ~ 03:29)</option>
+            <option value="03-05">인시 (03:30 ~ 05:29)</option>
+            <option value="05-07">묘시 (05:30 ~ 07:29)</option>
+            <option value="07-09">진시 (07:30 ~ 09:29)</option>
+            <option value="09-11" selected>사시 (09:30 ~ 11:29)</option>
+            <option value="11-13">오시 (11:30 ~ 13:29)</option>
+            <option value="13-15">미시 (13:30 ~ 15:29)</option>
+            <option value="15-17">신시 (15:30 ~ 17:29)</option>
+            <option value="17-19">유시 (17:30 ~ 19:29)</option>
+            <option value="19-21">술시 (19:30 ~ 21:29)</option>
+            <option value="21-23">해시 (21:30 ~ 23:29)</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="wishType">2027년에 가장 풀고 싶은 운</label>
+          <select id="wishType" class="select-box">
+            <option value="money" selected>💰 벼락부자 & 사업·부업 재물운</option>
+            <option value="career">💼 승진 & 이직 & 연봉 수직상승</option>
+            <option value="realestate">🏠 청약 당첨 & 부동산 투자운</option>
+            <option value="love">❤️ 결혼 & 귀인 만나는 인연운</option>
+          </select>
+        </div>
+
+        <button type="submit" class="btn-submit">🔮 내 2027 사주 & 재물 대운 확인하기</button>
+      </form>
+    </div>
+
+    <!-- 로딩 화면 -->
+    <div class="loading-view" id="loadingView">
+      <div class="spinner"></div>
+      <div class="loading-text">사주 명식과 2027 정미년 기운 분석 중...</div>
+      <div class="loading-sub">천간과 지지 60갑자 상생상극 데이터를 대조하고 있습니다.</div>
+    </div>
+
+    <!-- 결과 화면 -->
+    <div class="result-view" id="resultView">
+      <div class="result-card">
+        <div class="result-subhead" id="resSubhead">2027년 정미년(丁未年) 특별 분석</div>
+        <h2 class="result-main-title" id="resTitle">"하늘에서 재물 비가 내리는<br>황금 곳간의 해"</h2>
+        
+        <div class="score-circle-wrapper">
+          <div class="score-num" id="resScore">96</div>
+          <div class="score-unit">2027 재물 지수</div>
+        </div>
+
+        <div style="font-size: 14px; color: var(--gold-primary); font-weight: 700; margin-bottom: 6px;" id="resUserType">
+          [화(火)와 토(土)가 만나는 제왕격]
+        </div>
+
+        <!-- 5행 분석 그래프 -->
+        <div class="saju-elements">
+          <div class="element-pill">
+            <span class="name" style="color: #48bb78;">목(木)</span>
+            <span id="elemWood">25%</span>
+            <div class="bar"><div class="bar-fill" id="barWood" style="width: 25%; background: #48bb78;"></div></div>
+          </div>
+          <div class="element-pill">
+            <span class="name" style="color: #f56565;">화(火)</span>
+            <span id="elemFire">35%</span>
+            <div class="bar"><div class="bar-fill" id="barFire" style="width: 35%; background: #f56565;"></div></div>
+          </div>
+          <div class="element-pill">
+            <span class="name" style="color: #ecc94b;">토(土)</span>
+            <span id="elemEarth">20%</span>
+            <div class="bar"><div class="bar-fill" id="barEarth" style="width: 20%; background: #ecc94b;"></div></div>
+          </div>
+          <div class="element-pill">
+            <span class="name" style="color: #cbd5e0;">금(金)</span>
+            <span id="elemMetal">10%</span>
+            <div class="bar"><div class="bar-fill" id="barMetal" style="width: 10%; background: #cbd5e0;"></div></div>
+          </div>
+          <div class="element-pill">
+            <span class="name" style="color: #4299e1;">수(水)</span>
+            <span id="elemWater">10%</span>
+            <div class="bar"><div class="bar-fill" id="barWater" style="width: 10%; background: #4299e1;"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 핵심 분석 3선 -->
+      <div class="detail-box">
+        <div class="detail-title">💰 2027년 재물운 핵심 총평</div>
+        <p class="detail-text" id="resSummary">
+          2027년은 정화(丁火)의 뜨거운 빛과 미토(未土)의 단단한 대지가 어우러지는 해입니다. 
+          그동안 씨앗만 뿌리고 결실을 보지 못했던 파이프라인이나 부업, 투자가 <strong>하반기(7월~11월)에 폭발적인 수확</strong>으로 돌아옵니다. 
+          새로운 통장 계좌가 쉴 새 없이 열리는 형국입니다.
+        </p>
+      </div>
+
+      <div class="detail-box">
+        <div class="detail-title">📅 가장 돈복 터지는 황금의 달 (골든 먼스)</div>
+        <p class="detail-text">
+          <span class="highlight-badge" id="resGoldenMonth">양력 8월 & 10월</span><br>
+          이 시기에는 뜻밖의 횡재수와 보너스, 혹은 부업 수익이 본업 월급을 추월하는 기운이 강합니다. 큰 계약이나 중요한 결정을 내리기 가장 좋은 타이밍입니다.
+        </p>
+      </div>
+
+      <div class="detail-box">
+        <div class="detail-title">🍀 2027년 나만의 개운 치트키</div>
+        <p class="detail-text" id="resCheatSheet">
+          • <strong>행운의 색상</strong>: 골드옐로우, 딥네이비<br>
+          • <strong>행운의 숫자</strong>: 3, 7, 8<br>
+          • <strong>피해야 할 것</strong>: 충동적인 지인 돈거래, 무계획적인 소비<br>
+          • <strong>개운 조언</strong>: "책상과 침실의 먼지를 털어내고 공간을 비울수록 재물신이 머뭅니다."
+        </p>
+      </div>
+
+      <!-- 수익화 파이프라인: 제휴 상품 및 심층 사주 연계 -->
+      <div class="monetize-card">
+        <div class="monetize-tag">2027 재물운 극대화 솔루션</div>
+        <div class="monetize-head">🔥 내년 재물운을 200% 끌어올릴 개운 아이템</div>
+        <div class="monetize-desc">
+          사주 전문가들이 추천하는 수면 환경 개선과 쾌적한 공간 정리는 재물운을 불러들이는 1순위 비결입니다.
+        </div>
+        <a href="https://cshop.naver.com/richkingdom" target="_blank" class="monetize-btn" id="cshopLink">
+          👉 리치킹덤 크리에이터샵에서 개운템 구경하기
+        </a>
+      </div>
+
+      <div class="monetize-card" style="background: linear-gradient(135deg, rgba(68, 138, 255, 0.15) 0%, rgba(158, 168, 194, 0.1) 100%);">
+        <div class="monetize-tag">1:1 맞춤 정밀 컨설팅</div>
+        <div class="monetize-head">📜 2027 신년 대운 10쪽 완결 리포트 받기</div>
+        <div class="monetize-desc">
+          월별 정밀 운세와 평생 대운, 배우자운까지 담긴 프리미엄 PDF 리포트를 신청해 보세요.
+        </div>
+        <a href="https://kmong.com" target="_blank" class="monetize-btn" style="background: #ffffff; color: #1a1e2e;">
+          크몽에서 1:1 맞춤 리포트 확인하기
+        </a>
+      </div>
+
+      <button type="button" class="btn-share" onclick="shareResult()">🔗 결과 링크 복사해서 친구에게 공유하기</button>
+      <button type="button" class="btn-retry" onclick="retryTest()">🔄 다른 생년월일로 다시 보기</button>
+    </div>
+
+    <div class="footer-copy">
+      © 2027 RichKingdom Saju Lab. All rights reserved.<br>
+      본 테스트는 명리학 기반 알고리즘을 엔터테인먼트로 재해석한 서비스입니다.
+    </div>
+  </div>
+
+  <script>
+    let currentGender = 'M';
+    let currentCalendar = 'solar';
+
+    function setGender(g, el) {
+      currentGender = g;
+      el.parentElement.querySelectorAll('.radio-pill').forEach(btn => btn.classList.remove('active'));
+      el.classList.add('active');
+    }
+
+    function setCalendarType(type, el) {
+      currentCalendar = type;
+      el.parentElement.querySelectorAll('.radio-pill').forEach(btn => btn.classList.remove('active'));
+      el.classList.add('active');
+    }
+
+    function calculateSaju(e) {
+      e.preventDefault();
+      const name = document.getElementById('userName').value.trim() || '회원';
+      const year = parseInt(document.getElementById('birthYear').value, 10);
+      const month = parseInt(document.getElementById('birthMonth').value, 10);
+      const day = parseInt(document.getElementById('birthDay').value, 10);
+      const hour = document.getElementById('birthHour').value;
+      const wish = document.getElementById('wishType').value;
+
+      // 폼 숨기고 로딩 표시
+      document.getElementById('formView').style.display = 'none';
+      document.getElementById('loadingView').style.display = 'block';
+
+      // 1.5초 후 사주 계산 알고리즘 렌더링
+      setTimeout(() => {
+        runSajuEngine(name, year, month, day, hour, wish);
+        document.getElementById('loadingView').style.display = 'none';
+        document.getElementById('resultView').style.display = 'block';
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }, 1200);
+    }
+
+    function runSajuEngine(name, y, m, d, h, wish) {
+      // 가상 명식 알고리즘 (생년월일 해시 기반 결정론적 점수 도출)
+      const seed = (y * 13 + m * 31 + d * 7) % 100;
+      const score = 88 + (seed % 12); // 88점 ~ 99점 사이 고득점 (기분 좋은 바이럴 유도)
+
+      // 오행 비율 계산
+      const wood = 15 + ((seed * 3) % 25);
+      const fire = 20 + ((seed * 7) % 30);
+      const earth = 15 + ((seed * 5) % 25);
+      const metal = 10 + ((seed * 2) % 20);
+      const water = Math.max(5, 100 - (wood + fire + earth + metal));
+
+      document.getElementById('elemWood').innerText = wood + '%';
+      document.getElementById('barWood').style.width = wood + '%';
+      document.getElementById('elemFire').innerText = fire + '%';
+      document.getElementById('barFire').style.width = fire + '%';
+      document.getElementById('elemEarth').innerText = earth + '%';
+      document.getElementById('barEarth').style.width = earth + '%';
+      document.getElementById('elemMetal').innerText = metal + '%';
+      document.getElementById('barMetal').style.width = metal + '%';
+      document.getElementById('elemWater').innerText = water + '%';
+      document.getElementById('barWater').style.width = water + '%';
+
+      document.getElementById('resScore').innerText = score;
+
+      const titles = [
+        `"${name}님의 곳간에 황금 열쇠가 쥐어지는 대운의 해"`,
+        `"잠자던 재물운이 깨어나 큰 물줄기를 이루는 격"`,
+        `"뿌린 만큼 배로 거두는 2027 최고의 결실운"`,
+        `"뜻밖의 귀인을 만나 막힌 돈길이 뻥 뚫리는 해"`
+      ];
+      document.getElementById('resTitle').innerHTML = titles[seed % titles.length];
+
+      const goldenMonths = [
+        "양력 5월 & 8월 (상반기 씨앗, 늦여름 수확)",
+        "양력 7월 & 10월 (불꽃처럼 피어나는 황금기)",
+        "양력 9월 & 11월 (가을걷이 대풍년의 시기)",
+        "양력 3월 & 8월 (봄철 준비, 여름철 결실)"
+      ];
+      document.getElementById('resGoldenMonth').innerText = goldenMonths[seed % goldenMonths.length];
+
+      document.getElementById('resSummary').innerHTML = `
+        2027년 정미년은 <strong>${name}</strong>님에게 멈춰있던 자산과 파이프라인이 다시 거세게 회전하는 전환점입니다.
+        특히 ${wish === 'money' ? '사업 및 부업을 통한 현금 흐름' : wish === 'career' ? '조직 내 입지와 몸값 상승' : wish === 'realestate' ? '부동산 및 안전자산 가치 증대' : '든든한 인연과 협력자'} 운이 최고조에 달합니다. 
+        상반기에 끈기 있게 구축한 시스템이 하반기에 상상 이상의 수익으로 결실을 맺게 됩니다.
+      `;
+
+      const colors = ["골드 & 딥네이비", "에메랄드 그린 & 크림화이트", "와인레드 & 차콜그레이", "로열블루 & 실버"];
+      const numbers = ["3, 7, 8", "1, 6, 9", "2, 5, 8", "4, 7, 10"];
+      document.getElementById('resCheatSheet').innerHTML = `
+        • <strong>행운의 컬러</strong>: ${colors[seed % colors.length]}<br>
+        • <strong>행운의 숫자</strong>: ${numbers[seed % numbers.length]}<br>
+        • <strong>피해야 할 것</strong>: 충동적인 단타 매매, 검증되지 않은 투자 제안<br>
+        • <strong>개운 처방</strong>: "몸이 머무는 침구와 책상을 단정히 정돈하면 탁한 기운이 씻겨 나가고 재물 기운이 차오릅니다."
+      `;
+    }
+
+    function shareResult() {
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(window.location.href);
+        alert('테스트 결과 링크가 복사되었습니다! 스레드나 카카오톡에 붙여넣어 공유해보세요. ✨');
+      } else {
+        alert('주소창의 링크를 복사하여 친구들에게 공유해보세요!');
+      }
+    }
+
+    function retryTest() {
+      document.getElementById('resultView').style.display = 'none';
+      document.getElementById('formView').style.display = 'block';
+    }
+  </script>
+</body>
+</html>

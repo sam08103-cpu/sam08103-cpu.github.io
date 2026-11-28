@@ -1,0 +1,37 @@
+{
+  "name": "이미지 다이어트 — 사진 압축 · 포맷 변환기",
+  "short_name": "이미지 다이어트",
+  "description": "사진 여러 장을 한 번에 가볍게. JPG·PNG·WebP로 바꾸고 ZIP으로 저장합니다. 모든 처리는 기기 안에서만.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0B0C0F",
+  "theme_color": "#0B0C0F",
+  "lang": "ko",
+  "dir": "ltr",
+  "categories": [
+    "utilities",
+    "photo"
+  ],
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

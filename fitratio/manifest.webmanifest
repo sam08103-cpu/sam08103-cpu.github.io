@@ -1,0 +1,37 @@
+{
+  "name": "비율 리사이즈 — 스레드·인스타 비율 맞춤",
+  "short_name": "비율 리사이즈",
+  "description": "사진을 1:1, 4:5, 3:4, 16:9, 9:16 비율로 잘리지 않게 다시 담고 남는 자리는 블러·여백으로 채웁니다. 모든 처리는 기기 안에서만.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0B0C0F",
+  "theme_color": "#0B0C0F",
+  "lang": "ko",
+  "dir": "ltr",
+  "categories": [
+    "utilities",
+    "photo"
+  ],
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

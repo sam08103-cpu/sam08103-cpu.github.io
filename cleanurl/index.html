@@ -1,0 +1,1092 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no">
+<title>링크청소 — URL 추적 꼬리표 제거</title>
+<meta name="description" content="인스타·스레드·쿠팡·유튜브 링크를 붙여넣으면 utm·igsh·lptag 같은 추적 꼬리표만 잘라내고 깔끔한 원본 주소를 복사해 주는 리치킹덤 웹앱입니다.">
+<meta name="theme-color" content="#0B0C0F">
+<meta name="color-scheme" content="dark">
+<meta name="format-detection" content="telephone=no">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="링크청소">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<style>
+:root{
+  --bg:#0B0C0F; --bg2:#0F1116; --card:#15171E; --card2:#1B1E27; --card3:#22252F;
+  --line:rgba(255,255,255,.085); --line2:rgba(255,255,255,.055);
+  --ink:#F5F3ED; --ink2:#B7B4AB; --muted:#7C7A73;
+  --gold:#E7B54A; --gold2:#F8DE9C; --goldsoft:rgba(231,181,74,.13); --goldline:rgba(231,181,74,.34);
+  --good:#5FDF95; --danger:#F87171;
+  --sans:'Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR','Noto Sans CJK KR',system-ui,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;height:100%}
+html{-webkit-text-size-adjust:100%}
+body{
+  background:var(--bg); color:var(--ink); font-family:var(--sans);
+  -webkit-font-smoothing:antialiased; overscroll-behavior:none;
+  -webkit-user-select:none; user-select:none;
+  background-image:radial-gradient(120% 40% at 50% -8%,rgba(231,181,74,.14),transparent 62%);
+  background-repeat:no-repeat;
+}
+[hidden]{display:none!important}
+button{font-family:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer}
+textarea{font-family:inherit}
+p{margin:0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+.app{height:100dvh;display:flex;flex-direction:column;max-width:460px;margin:0 auto;position:relative;overflow:hidden}
+@supports not (height:100dvh){.app{height:100vh}}
+
+/* ---------- header ---------- */
+.hdr{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:calc(env(safe-area-inset-top,0px) + 13px) 16px 11px}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.mark{width:35px;height:35px;border-radius:11px;flex:0 0 auto;display:grid;place-items:center;
+  background:linear-gradient(155deg,#F8DE9C,#D2A03A);box-shadow:0 4px 14px rgba(231,181,74,.24)}
+.mark svg{width:19px;height:19px;color:#241B05}
+.bt{display:flex;flex-direction:column;gap:1px;min-width:0}
+.bt b{font-size:15.5px;font-weight:800;letter-spacing:-.015em;white-space:nowrap;line-height:1.25}
+.bt i{font-style:normal;font-size:10px;letter-spacing:.06em;color:var(--muted);white-space:nowrap}
+.pill{flex:0 0 auto;font-size:9.5px;font-weight:700;letter-spacing:.01em;padding:5px 9px;border-radius:999px;
+  color:#8BF0BB;background:rgba(95,223,149,.09);border:1px solid rgba(95,223,149,.26);white-space:nowrap}
+
+/* ---------- segmented ---------- */
+.seg{flex:0 0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:4px;
+  margin:0 14px 9px;padding:4px;border-radius:13px;background:var(--card);border:1px solid var(--line)}
+.seg button{display:flex;align-items:center;justify-content:center;gap:5px;height:36px;border-radius:9px;
+  font-size:12.5px;font-weight:700;color:var(--ink2);transition:background .15s,color .15s}
+.seg button.on{background:linear-gradient(160deg,#F9E3AE,#E3B34B);color:#241B05;box-shadow:0 3px 12px rgba(231,181,74,.2)}
+.seg em{font-style:normal;font-size:9.5px;font-weight:800;padding:1px 5px;border-radius:6px;
+  background:rgba(255,255,255,.09);color:var(--ink2);font-variant-numeric:tabular-nums}
+.seg button.on em{background:rgba(36,27,5,.16);color:#241B05}
+
+/* ---------- views ---------- */
+.views{flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;
+  padding:0 14px calc(env(safe-area-inset-bottom,0px) + 14px);display:flex;flex-direction:column;gap:9px}
+.view{display:flex;flex-direction:column;gap:9px;margin-top:auto;margin-bottom:auto}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px}
+.cardhead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:9px}
+.cardhead b{font-size:12px;font-weight:800;letter-spacing:-.01em}
+.badge{flex:0 0 auto;font-size:9.5px;font-weight:800;letter-spacing:.01em;padding:3.5px 8px;border-radius:999px;
+  border:1px solid var(--line);color:var(--muted);background:var(--card2)}
+.badge.bad{color:#FFC29A;background:rgba(231,181,74,.11);border-color:rgba(231,181,74,.32)}
+.badge.ok{color:#8BF0BB;background:rgba(95,223,149,.1);border-color:rgba(95,223,149,.3)}
+
+.inwrap{position:relative;background:var(--bg2);border:1px solid var(--line2);border-radius:12px;padding:9px 10px;transition:border-color .15s,box-shadow .15s}
+.inwrap:after{content:'';position:absolute;left:1px;right:1px;bottom:1px;height:22px;border-radius:0 0 11px 11px;
+  background:linear-gradient(180deg,rgba(15,17,22,0),rgba(15,17,22,.82) 55%,rgba(15,17,22,1));pointer-events:none}
+.inwrap:focus-within{border-color:var(--goldline);box-shadow:0 0 0 3px rgba(231,181,74,.09)}
+textarea{width:100%;border:0;background:transparent;color:var(--ink);font-size:13.5px;line-height:1.55;
+  resize:none;outline:none;display:block;min-height:63px;-webkit-user-select:text;user-select:text;word-break:break-all}
+textarea::placeholder{color:#6B6962}
+.rowbtns{display:flex;align-items:center;gap:6px;margin-top:9px}
+.grow{flex:1 1 auto}
+.hintmini{font-size:10px;color:var(--muted);white-space:nowrap}
+.mini{display:inline-flex;align-items:center;gap:5px;height:34px;padding:0 11px;border-radius:9px;
+  font-size:11.5px;font-weight:700;color:var(--ink2);background:var(--card2);border:1px solid var(--line)}
+.mini:active{background:var(--card3)}
+.mini svg{width:14px;height:14px;flex:0 0 auto}
+.mini.danger{color:#FFB4A8;background:rgba(248,113,113,.09);border-color:rgba(248,113,113,.3);height:30px;font-size:11px;padding:0 9px}
+
+.outbox{margin-top:1px;padding:11px 12px;border-radius:12px;background:var(--bg2);border:1px solid var(--goldline)}
+.outurl{margin:0;font-family:var(--mono);font-size:12.5px;line-height:1.6;word-break:break-all;
+  color:#FBF3DF;-webkit-user-select:text;user-select:text}
+.resmeta{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:8px 1px 7px}
+.resmeta span{font-size:10px;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:4px}
+.chip{display:inline-flex;align-items:center;gap:4px;max-width:100%;padding:5px 8px;border-radius:8px;
+  font-size:10.5px;line-height:1.15;font-family:var(--mono);color:#FFC29A;
+  background:rgba(231,181,74,.1);border:1px solid rgba(231,181,74,.28);white-space:nowrap}
+.chip u{text-decoration:none;font-family:var(--sans);font-size:9px;font-weight:800;color:#8E7A4A}
+.chip em{font-style:normal;font-size:9px;font-weight:800;color:#B79246;font-family:var(--sans)}
+.chip.off{color:var(--muted);background:var(--card2);border-color:var(--line);text-decoration:line-through;text-decoration-color:rgba(255,255,255,.25)}
+.chip.ok{color:#8BF0BB;background:rgba(95,223,149,.07);border-color:rgba(95,223,149,.26)}
+.chipnote{margin:8px 1px 0;font-size:9.5px;line-height:1.55;color:var(--muted)}
+.chipnote b{color:#D9B36B;font-weight:700}
+
+/* ---------- legend ---------- */
+.lrow{display:flex;align-items:center;gap:8px;padding:6px 0;border-top:1px solid var(--line2);min-width:0}
+.lrow:first-of-type{border-top:0}
+.lrow code{flex:0 0 auto;font-family:var(--mono);font-size:10px;color:#FFC29A;background:rgba(231,181,74,.1);
+  border:1px solid rgba(231,181,74,.24);padding:3px 6px;border-radius:5px;white-space:nowrap}
+.lrow span{flex:1 1 auto;min-width:0;font-size:10.5px;color:var(--muted);text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+.actions{display:grid;grid-template-columns:1.45fr 1fr 1fr;gap:6px;margin-top:10px}
+.actions.two{grid-template-columns:1fr 1fr}
+.btn{height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;gap:6px;
+  font-size:13px;font-weight:700;color:var(--ink2);background:var(--card2);border:1px solid var(--line)}
+.btn svg{width:16px;height:16px;flex:0 0 auto}
+.btn:active{transform:translateY(1px)}
+.btn.primary{background:linear-gradient(160deg,#F9E3AE,#E3B34B);color:#241B05;border:0;
+  box-shadow:0 5px 16px rgba(231,181,74,.24);font-weight:800}
+.btn:disabled{opacity:.4}
+
+/* ---------- empty ---------- */
+.empty{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 16px 18px;
+  display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px}
+.eicon{width:58px;height:58px;border-radius:18px;display:grid;place-items:center;margin-bottom:3px;
+  background:radial-gradient(120% 120% at 32% 20%,rgba(231,181,74,.24),rgba(231,181,74,.05));
+  border:1px solid var(--goldline);box-shadow:0 8px 24px rgba(0,0,0,.3)}
+.eicon svg{width:28px;height:28px;color:var(--gold2)}
+.empty b{font-size:14.5px;font-weight:800;letter-spacing:-.01em}
+.empty p{font-size:11.5px;line-height:1.62;color:var(--ink2);max-width:272px}
+.samples{display:flex;flex-wrap:wrap;gap:5px;justify-content:center;margin-top:5px}
+.samples .mini{height:31px;font-size:11px;padding:0 10px}
+.ebadges{display:flex;gap:5px;flex-wrap:wrap;justify-content:center;margin-top:7px}
+.ebadges span{font-size:9px;color:var(--muted);padding:4px 7px;border-radius:7px;background:rgba(255,255,255,.04);border:1px solid var(--line2)}
+.footnote{font-size:9.5px;line-height:1.55;color:var(--muted);margin:1px 3px 0}
+.emptytxt{font-size:11px;line-height:1.6;color:var(--muted);text-align:center;padding:16px 8px 6px}
+
+/* ---------- list rows ---------- */
+.list{display:flex;flex-direction:column}
+.hrow{display:flex;align-items:center;gap:9px;width:100%;text-align:left;padding:9px 0;
+  border-top:1px solid var(--line2);min-width:0}
+.hrow:first-child{border-top:0}
+.hrow:active{background:rgba(255,255,255,.03)}
+.hmain{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:3px}
+.htop{display:flex;align-items:center;gap:6px;min-width:0}
+.host{font-size:9.5px;font-weight:800;padding:2px 6px;border-radius:5px;color:#D9B36B;
+  background:rgba(231,181,74,.1);border:1px solid rgba(231,181,74,.22);white-space:nowrap;max-width:150px;overflow:hidden;text-overflow:ellipsis}
+.htime{font-size:9px;color:var(--muted);white-space:nowrap}
+.hdel{font-size:9px;font-weight:800;color:#8E8B83;white-space:nowrap;margin-left:auto}
+.hurl{font-family:var(--mono);font-size:11px;line-height:1.5;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hcopy{flex:0 0 auto;width:32px;height:32px;border-radius:9px;display:grid;place-items:center;
+  color:var(--ink2);background:var(--card2);border:1px solid var(--line)}
+.hcopy svg{width:14px;height:14px}
+.idx{flex:0 0 auto;width:19px;font-size:9.5px;font-weight:800;color:var(--muted);font-variant-numeric:tabular-nums}
+.badrow .hurl{color:#FFB4A8;font-family:var(--sans)}
+
+/* ---------- toast ---------- */
+.toast{position:fixed;left:12px;right:12px;margin:0 auto;max-width:436px;
+  bottom:calc(env(safe-area-inset-bottom,0px) + 16px);z-index:70;
+  display:flex;align-items:center;gap:10px;background:#1D2029;border:1px solid rgba(255,255,255,.11);
+  border-radius:14px;padding:10px 12px;box-shadow:0 14px 34px rgba(0,0,0,.55);animation:tin .18s ease}
+@keyframes tin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+#toastText{flex:1 1 auto;min-width:0;font-size:11.5px;font-weight:700;line-height:1.45}
+#toastText i{display:block;font-style:normal;font-size:9.5px;font-weight:500;color:var(--muted);margin-top:2px;
+  word-break:break-all}
+#toastAct{flex:0 0 auto;font-size:11px;font-weight:800;color:#241B05;padding:8px 11px;border-radius:9px;
+  background:linear-gradient(160deg,#F9E3AE,#E3B34B)}
+body.deed-badge .views{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 64px)}
+body.deed-badge .toast{bottom:calc(env(safe-area-inset-bottom,0px) + 60px)}
+
+@media (max-height:700px){
+  .hdr{padding-top:calc(env(safe-area-inset-top,0px) + 9px);padding-bottom:8px}
+  .seg{margin-bottom:7px}
+  .empty{padding:15px 14px 14px;gap:6px}
+  .eicon{width:50px;height:50px;border-radius:16px}
+  .btn{height:41px}
+  .card{padding:11px}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="hdr">
+    <div class="brand">
+      <span class="mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4L8.12 15.88"/><path d="M14.47 14.48L20 20"/><path d="M8.12 8.12L12 12"/></svg>
+      </span>
+      <span class="bt"><b>링크청소</b><i>URL 추적 꼬리표 제거</i></span>
+    </div>
+    <span class="pill">기기 안에서만</span>
+  </header>
+
+  <nav class="seg" id="seg" role="tablist" aria-label="모드 선택">
+    <button class="on" data-view="one" role="tab" aria-selected="true">한 개</button>
+    <button data-view="many" role="tab" aria-selected="false">여러 개</button>
+    <button data-view="recent" role="tab" aria-selected="false">최근 <em id="hcount">0</em></button>
+  </nav>
+
+  <div class="views" id="views">
+
+    <section class="view" id="viewOne">
+      <div class="card">
+        <div class="cardhead"><b>링크 넣기</b><span class="badge" id="liveBadge">붙이면 자동 정리</span></div>
+        <div class="inwrap">
+          <textarea id="inp" rows="2" placeholder="인스타·스레드·쿠팡 링크를 붙여넣으세요" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" aria-label="정리할 링크"></textarea>
+        </div>
+        <div class="rowbtns">
+          <button class="mini" id="btnPaste">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="4.5" width="12" height="16" rx="2.5"/><path d="M9.5 4.5V3.4A1.4 1.4 0 0 1 10.9 2h2.2a1.4 1.4 0 0 1 1.4 1.4v1.1"/><path d="M9 11h6M9 15h4"/></svg>
+            붙여넣기
+          </button>
+          <button class="mini" id="btnClearIn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7h14M10 7V5.5A1.5 1.5 0 0 1 11.5 4h1A1.5 1.5 0 0 1 14 5.5V7"/><path d="M6.5 7l.8 11.2A1.8 1.8 0 0 0 9.1 20h5.8a1.8 1.8 0 0 0 1.8-1.8L17.5 7"/></svg>
+            지우기
+          </button>
+          <span class="grow"></span>
+          <span class="hintmini" id="inHint">링크 1개</span>
+        </div>
+      </div>
+
+      <div class="card" id="resCard" hidden>
+        <div class="cardhead"><b>깔끔한 주소</b><span class="badge bad" id="resBadge">꼬리표 제거</span></div>
+        <div class="outbox"><p class="outurl" id="outUrl"></p></div>
+        <div class="resmeta">
+          <span id="lenNote"></span>
+          <span id="srcHost"></span>
+        </div>
+        <div class="chips" id="chips"></div>
+        <p class="chipnote" id="chipNote">칩을 누르면 그 꼬리표만 되살아나요. 내 제휴·수익 코드라면 되살려 두세요.</p>
+        <div class="actions" id="acts">
+          <button class="btn primary" id="btnCopy">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2.4"/><path d="M15 5.4A2.4 2.4 0 0 0 12.6 3H6.4A2.4 2.4 0 0 0 4 5.4v6.2A2.4 2.4 0 0 0 6.4 14"/></svg>
+            복사
+          </button>
+          <button class="btn" id="btnOpen">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6"/><path d="M20 4l-8.5 8.5"/><path d="M18 14.5V18a2.5 2.5 0 0 1-2.5 2.5H6A2.5 2.5 0 0 1 3.5 18V8.5A2.5 2.5 0 0 1 6 6h3.5"/></svg>
+            열기
+          </button>
+          <button class="btn" id="btnShare">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="17.5" cy="6" r="2.6"/><circle cx="6.5" cy="12" r="2.6"/><circle cx="17.5" cy="18" r="2.6"/><path d="M9 10.7l6-3.4M9 13.3l6 3.4"/></svg>
+            공유
+          </button>
+        </div>
+      </div>
+
+      <div class="empty" id="empty">
+        <div class="eicon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10.6 13.4a3.6 3.6 0 0 0 5.1 0l2.4-2.4a3.6 3.6 0 0 0-5.1-5.1l-1.2 1.2"/><path d="M13.4 10.6a3.6 3.6 0 0 0-5.1 0l-2.4 2.4a3.6 3.6 0 0 0 5.1 5.1l1.2-1.2"/><path d="M19.4 3.4l-3 3"/></svg>
+        </div>
+        <b>붙여넣으면 바로 잘라 드려요</b>
+        <p>주소 뒤에 따라붙는 utm·igsh·lptag 같은 꼬리표만 지웁니다. 상품 번호와 검색어는 그대로 둬서 페이지가 깨지지 않아요.</p>
+        <div class="samples" id="samples">
+          <button class="mini" data-sample="insta">인스타 예시</button>
+          <button class="mini" data-sample="threads">스레드 예시</button>
+          <button class="mini" data-sample="coupang">쿠팡 예시</button>
+          <button class="mini" data-sample="youtube">유튜브 예시</button>
+        </div>
+        <div class="ebadges"><span>서버 전송 없음</span><span>가입 없음</span><span>광고 없음</span></div>
+      </div>
+
+      <div class="card" id="legend">
+        <div class="cardhead"><b>어떤 꼬리표를 지우나요</b><span class="badge">자동 판단</span></div>
+        <div class="lrow"><code>utm_*</code><span>광고·캠페인 유입 표시</span></div>
+        <div class="lrow"><code>igsh · xmt · si</code><span>공유할 때 붙는 값</span></div>
+        <div class="lrow"><code>lptag · subid · NaPm</code><span>제휴·수수료 코드</span></div>
+        <p class="chipnote">q·itemId·vendorItemId·t 같은 값은 페이지가 깨지지 않게 그대로 둡니다.</p>
+      </div>
+    </section>
+
+    <section class="view" id="viewMany" hidden>
+      <div class="card">
+        <div class="cardhead"><b>여러 링크 한 번에</b><span class="badge" id="batchBadge">한 줄에 하나씩</span></div>
+        <div class="inwrap">
+          <textarea id="inpMany" rows="5" placeholder="한 줄에 링크 하나씩 붙여넣으세요" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" aria-label="정리할 링크 여러 개"></textarea>
+        </div>
+        <div class="actions two">
+          <button class="btn primary" id="btnBatch">정리하기</button>
+          <button class="btn" id="btnBatchClear">지우기</button>
+        </div>
+      </div>
+
+      <div class="card" id="batchCard" hidden>
+        <div class="cardhead"><b>정리 결과</b><span class="badge ok" id="batchSum">0개</span></div>
+        <div class="list" id="batchList"></div>
+        <div class="actions two">
+          <button class="btn primary" id="btnCopyAll">전체 복사</button>
+          <button class="btn" id="btnBatchAgain">다시 정리</button>
+        </div>
+      </div>
+      <p class="footnote">링크가 아닌 줄은 지우지 않고 그대로 표시합니다.</p>
+    </section>
+
+    <section class="view" id="viewRecent" hidden>
+      <div class="card">
+        <div class="cardhead"><b>최근 정리한 링크</b><button class="mini danger" id="btnClearHist">전체 지우기</button></div>
+        <div class="list" id="histList"></div>
+        <p class="emptytxt" id="histEmpty">아직 비어 있어요. 복사하거나 열면 여기에 쌓입니다. 최대 20개.</p>
+      </div>
+      <p class="footnote">이 브라우저에만 저장되고 서버로 보내지 않아요.</p>
+    </section>
+
+  </div>
+</div>
+
+<div class="toast" id="toast" hidden role="status" aria-live="polite">
+  <span id="toastText"></span>
+  <button id="toastAct" hidden>보기</button>
+</div>
+
+<script>
+(function(){
+'use strict';
+
+var $ = function(sel, root){ return (root || document).querySelector(sel); };
+var $$ = function(sel, root){ return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
+
+var KEY = 'rk_cleanurl_v1';
+var MAX_HIST = 20;
+
+/* =========================================================
+   1. 추적 꼬리표 규칙
+   ========================================================= */
+
+/* 지우는 이름 (소문자 비교) */
+var STRIP = {};
+('fbclid gclid gclsrc dclid gbraid wbraid msclkid yclid twclid ttclid li_fat_id ' +
+ 'igshid igsh xmt si ref ref_src ref_url referrer referral src source ' +
+ 'traceid pagetype lptag subid subid1 subid2 subid3 wtime mcid na_source napm ' +
+ 'n_media n_rank n_ad_group n_ad n_keyword n_keyword_id n_campaign n_gl n_site n_ts ' +
+ 'nl-query nl-ts-pid sm frm trtypecd slof trackingcode ' +
+ 'ocid spm scm aff_fcid aff_fc_uid aff_trace_key aff_short_key aff_platform aff_trace ' +
+ 'terminal_id btsid ws_ab_test algo_pvid algo_exp_id pdp_npi gatewayadapt curpageid ' +
+ 'is_from_webapp sender_device web_id enter_from share_app_id share_link_id share_token checksum ' +
+ 'sourcetype searchid clickeventid requestid impressionid ctag ' +
+ 'mkt_tok _hsenc _hsmi hsctatracking vero_id vero_conv oly_anon_id oly_enc_id rb_clickid s_cid ' +
+ 'elqtrackid elqat elqaid elqcampaignid assettype assetid ' +
+ 'srsltid gad_source gad_campaignid _gl _ga _gac ' +
+ 'mibextid rdid sfnsn paipv eav ' +
+ '_trkparms _trksid amdata mkcid mkrid campid toolid customid mkevt sspagename ' +
+ 'linkcode linkid creativeasin feature'
+).split(' ').forEach(function(k){ if(k) STRIP[k] = 1; });
+
+/* 접두어로 지우는 이름 */
+var PREFIX = ['utm_', 'pd_rd_', 'pf_rd_', 'mtm_', 'pk_', 'sc_', 'aff_', 'hsa_', 'elq', 'ref_'];
+
+/* 이름이 겹쳐도 절대 지우지 않는 값 (페이지가 깨지면 안 되는 것) */
+var KEEP = {};
+('q query keyword keywords k search search_query searchword ' +
+ 'itemid vendoritemid productid product_id item_id goodsid goodscode sku sku_id ' +
+ 'v list index t start end time_continue hl img_index where page p id cat_id category ' +
+ 'th psc var size color sort nvmid tag'
+).split(' ').forEach(function(k){ if(k) KEEP[k] = 1; });
+
+/* 수익·제휴 코드: 지우되 칩에 표시해서 되살릴 수 있게 안내 */
+var AFF = { lptag:1, subid:1, subid1:1, subid2:1, subid3:1, mcid:1, napm:1, spm:1, ocid:1, ctag:1, aff_fcid:1, aff_platform:1, tag:1 };
+
+function hostRule(host, name){
+  var h = host.toLowerCase().replace(/^www\./, '');
+  if(h === 'x.com' || h === 'twitter.com' || h === 'mobile.twitter.com' || h === 'mobile.x.com'){
+    return (name === 's' || name === 't');
+  }
+  return false;
+}
+
+function isTracking(name, host){
+  if(hostRule(host, name)) return true;
+  if(KEEP[name]) return false;
+  if(STRIP[name]) return true;
+  for(var i = 0; i < PREFIX.length; i++){
+    if(name.indexOf(PREFIX[i]) === 0) return true;
+  }
+  return hostRule(host, name);
+}
+
+/* =========================================================
+   2. 링크 뽑아내기
+   ========================================================= */
+
+var TLDS = {};
+('com net org co kr io me app dev shop store link page ly be tv cc ai xyz site online info biz ' +
+ 'jp cn us uk de fr ru in id vn th tw hk sg my ph au ca es it nl se no fi dk pl tr br mx ar cl pe ' +
+ 'ch at cz gr pt ro hu il sa ae eg za gl gg to fm tv ws blog wiki news media design art'
+).split(' ').forEach(function(t){ if(t) TLDS[t] = 1; });
+
+var FULL_RE = /https?:\/\/[^\s<>"'()\[\]{}]+/i;
+var BARE_RE = /(?:www\.|m\.|link\.|search\.|smartstore\.|smartstore\.naver\.)?[a-z0-9][a-z0-9-]*(?:\.[a-z0-9][a-z0-9-]*)+(?::[0-9]+)?(?:\/[^\s<>"'()\[\]{}]*)?/i;
+
+function trimPunct(s){
+  var out = s.replace(/^[<"'(\[]+/, '');
+  out = out.replace(/[.,;:!?'")\]\}>,]+$/, '');
+  return out;
+}
+
+function extractUrl(text){
+  if(!text) return '';
+  var t = String(text).trim();
+  if(!t) return '';
+  var m = t.match(FULL_RE);
+  if(m) return trimPunct(m[0]);
+  m = t.match(BARE_RE);
+  if(m){
+    var cand = trimPunct(m[0]);
+    var hostPart = cand.split('/')[0].split(':')[0].toLowerCase();
+    var tld = hostPart.split('.').pop();
+    if(TLDS[tld]) return 'https://' + cand;
+  }
+  return '';
+}
+
+function urlCount(text){
+  if(!text) return 0;
+  var m = String(text).match(/https?:\/\/[^\s<>"']+/gi);
+  return m ? m.length : 0;
+}
+
+function safeDecode(s){
+  try{ return decodeURIComponent(String(s).replace(/\+/g, ' ')); }
+  catch(e){ return String(s); }
+}
+
+/* =========================================================
+   3. 정리하기
+   ========================================================= */
+
+function analyze(text){
+  var raw = extractUrl(text);
+  if(!raw) return null;
+  var u;
+  try{ u = new URL(raw); }catch(e){ return null; }
+  if(u.protocol !== 'http:' && u.protocol !== 'https:') return null;
+  if(!u.hostname || u.hostname.indexOf('.') < 0) return null;
+
+  var qs = u.search ? u.search.slice(1) : '';
+  var items = [];
+  if(qs){
+    qs.split('&').forEach(function(seg){
+      if(!seg) return;
+      var name = safeDecode(seg.split('=')[0]).toLowerCase();
+      items.push({ raw: seg, name: name, drop: isTracking(name, u.hostname) });
+    });
+  }
+  return {
+    raw: raw,
+    host: u.hostname.replace(/^www\./, ''),
+    origin: u.origin,
+    path: u.pathname,
+    hash: (u.hash && u.hash !== '#') ? u.hash : '',
+    items: items
+  };
+}
+
+function compose(A, restored){
+  var kept = [], order = [], count = {}, total = 0;
+  A.items.forEach(function(it){
+    if(it.drop){
+      if(!count[it.name]){ count[it.name] = 0; order.push(it.name); }
+      count[it.name] += 1;
+      if(restored[it.name]) kept.push(it.raw);
+      else total += 1;
+    } else {
+      kept.push(it.raw);
+    }
+  });
+  var url = A.origin + A.path + (kept.length ? ('?' + kept.join('&')) : '') + A.hash;
+  return {
+    url: url,
+    total: total,
+    kept: kept.length,
+    groups: order.map(function(n){ return { name: n, count: count[n] }; })
+  };
+}
+
+/* =========================================================
+   4. 상태 · 저장
+   ========================================================= */
+
+var S = { view: 'one', A: null, res: null, restored: {}, many: [], hist: [], armClear: 0 };
+
+function loadHist(){
+  try{
+    var j = JSON.parse(localStorage.getItem(KEY) || '{}');
+    if(j && Array.isArray(j.hist)){
+      return j.hist.filter(function(e){ return e && typeof e.u === 'string' && e.u; }).slice(0, MAX_HIST);
+    }
+  }catch(e){}
+  return [];
+}
+
+function saveHist(){
+  try{ localStorage.setItem(KEY, JSON.stringify({ hist: S.hist })); }catch(e){}
+}
+
+function record(res, host){
+  if(!res || !res.url) return;
+  S.hist = S.hist.filter(function(e){ return e.u !== res.url; });
+  S.hist.unshift({ u: res.url, r: res.total, h: host || '', t: Date.now() });
+  if(S.hist.length > MAX_HIST) S.hist.length = MAX_HIST;
+  saveHist();
+  renderHist();
+  updateCount();
+}
+
+function commitResult(){
+  if(!S.A || !S.res) return;
+  record(S.res, S.A.host);
+}
+
+/* =========================================================
+   5. 복사 · 토스트
+   ========================================================= */
+
+function fallbackCopy(text){
+  var ta = document.createElement('textarea');
+  ta.value = text;
+  ta.setAttribute('readonly', '');
+  ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
+  document.body.appendChild(ta);
+  ta.select();
+  ta.setSelectionRange(0, text.length);
+  var ok = false;
+  try{ ok = document.execCommand('copy'); }catch(e){ ok = false; }
+  document.body.removeChild(ta);
+  return ok;
+}
+
+function copyText(text, cb){
+  var done = function(ok){ if(cb) cb(!!ok); };
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(function(){ done(true); }, function(){ done(fallbackCopy(text)); });
+  } else {
+    done(fallbackCopy(text));
+  }
+}
+
+var toastTimer = null;
+function toast(msg, sub, actLabel, onAct){
+  var box = $('#toast');
+  var txt = $('#toastText');
+  txt.textContent = msg;
+  if(sub){
+    var i = document.createElement('i');
+    i.textContent = sub;
+    txt.appendChild(i);
+  }
+  var act = $('#toastAct');
+  if(actLabel && onAct){
+    act.textContent = actLabel;
+    act.hidden = false;
+    act.onclick = function(){ hideToast(); onAct(); };
+  } else {
+    act.hidden = true;
+    act.onclick = null;
+  }
+  box.hidden = false;
+  if(toastTimer) clearTimeout(toastTimer);
+  toastTimer = setTimeout(hideToast, actLabel ? 3600 : 2200);
+}
+function hideToast(){
+  $('#toast').hidden = true;
+  if(toastTimer){ clearTimeout(toastTimer); toastTimer = null; }
+}
+
+/* =========================================================
+   6. 한 개 화면
+   ========================================================= */
+
+var COPY_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2.4"/><path d="M15 5.4A2.4 2.4 0 0 0 12.6 3H6.4A2.4 2.4 0 0 0 4 5.4v6.2A2.4 2.4 0 0 0 6.4 14"/></svg>';
+
+function paintSingle(){
+  var A = S.A;
+  if(!A){ return; }
+  var res = compose(A, S.restored);
+  S.res = res;
+
+  $('#outUrl').textContent = res.url;
+
+  var badge = $('#resBadge');
+  if(res.total > 0){
+    badge.className = 'badge bad';
+    badge.textContent = '꼬리표 ' + res.total + '개 제거';
+  } else {
+    badge.className = 'badge ok';
+    badge.textContent = '이미 깨끗해요';
+  }
+
+  var diff = A.raw.length - res.url.length;
+  $('#lenNote').textContent = diff > 0 ? ('원본보다 ' + diff + '자 짧아짐') : '길이 그대로';
+  $('#srcHost').textContent = A.host;
+
+  var box = $('#chips');
+  box.textContent = '';
+  if(!res.groups.length){
+    var none = document.createElement('span');
+    none.className = 'chip ok';
+    none.textContent = '지울 꼬리표 없음';
+    box.appendChild(none);
+  } else {
+    res.groups.forEach(function(g){
+      var on = !!S.restored[g.name];
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'chip' + (on ? ' off' : '');
+      b.setAttribute('data-name', g.name);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      b.title = on ? '다시 지우기' : '이 꼬리표만 되살리기';
+      var t = document.createElement('span');
+      t.textContent = g.name + (g.count > 1 ? (' x' + g.count) : '');
+      b.appendChild(t);
+      if(AFF[g.name]){
+        var tag = document.createElement('em');
+        tag.textContent = '제휴';
+        b.appendChild(tag);
+      }
+      box.appendChild(b);
+    });
+  }
+
+  var note = $('#chipNote');
+  if(!res.groups.length){
+    note.textContent = '이 주소에는 추적 꼬리표가 없었어요. 그대로 복사해도 됩니다.';
+  } else if(res.total === 0){
+    note.textContent = '모든 꼬리표를 되살렸어요. 칩을 다시 누르면 지워집니다.';
+  } else {
+    note.textContent = '칩을 누르면 그 꼬리표만 되살아나요. 내 제휴·수익 코드라면 되살려 두세요.';
+  }
+
+  $('#chipNote').hidden = false;
+  $('#btnCopy').disabled = false;
+  $('#btnOpen').disabled = false;
+  $('#btnShare').disabled = false;
+}
+
+function renderSingle(){
+  var txt = $('#inp').value;
+  S.A = analyze(txt);
+  S.restored = {};
+
+  if(!S.A){
+    S.res = null;
+    $('#resCard').hidden = true;
+    $('#empty').hidden = false;
+    $('#legend').hidden = false;
+    $('#liveBadge').className = 'badge';
+    $('#liveBadge').textContent = '붙이면 자동 정리';
+    $('#inHint').textContent = txt.trim() ? '주소를 찾지 못했어요' : '링크 1개';
+    return;
+  }
+
+  $('#empty').hidden = true;
+  $('#legend').hidden = true;
+  $('#resCard').hidden = false;
+  $('#liveBadge').className = 'badge ok';
+  $('#liveBadge').textContent = '자동 정리됨';
+
+  var n = urlCount(txt);
+  $('#inHint').textContent = n > 1 ? ('링크 ' + n + '개 중 1개') : '링크 1개';
+
+  paintSingle();
+}
+
+function setInput(text){
+  var el = $('#inp');
+  el.value = text;
+  grow(el);
+  renderSingle();
+  commitResult();
+  $('#views').scrollTop = 0;
+  el.focus();
+  try{ el.setSelectionRange(el.value.length, el.value.length); }catch(e){}
+}
+
+/* =========================================================
+   7. 여러 개 화면
+   ========================================================= */
+
+function runBatch(){
+  var lines = $('#inpMany').value.split(/\r?\n/);
+  var rows = [];
+  lines.forEach(function(line){
+    var t = line.trim();
+    if(!t) return;
+    var A = analyze(t);
+    if(!A){ rows.push({ bad: true, raw: t }); return; }
+    rows.push({ bad: false, res: compose(A, {}), host: A.host });
+  });
+  S.many = rows;
+  renderBatch();
+  if(!rows.length){
+    toast('정리할 링크가 없어요', '링크를 한 줄에 하나씩 넣어 주세요');
+    return;
+  }
+  var ok = rows.filter(function(r){ return !r.bad; });
+  var removed = 0;
+  ok.forEach(function(r){ removed += r.res.total; r.bad = false; });
+  if(ok.length) record(ok[0].res, ok[0].host);
+}
+
+function renderBatch(){
+  var list = $('#batchList');
+  list.textContent = '';
+  var rows = S.many;
+  var ok = rows.filter(function(r){ return !r.bad; });
+  var bad = rows.length - ok.length;
+  var removed = 0;
+  ok.forEach(function(r){ removed += r.res.total; });
+
+  $('#batchCard').hidden = rows.length === 0;
+  var sum = $('#batchSum');
+  if(rows.length){
+    sum.className = 'badge ' + (removed > 0 ? 'bad' : 'ok');
+    var txt = ok.length + '개 정리 · 꼬리표 ' + removed + '개 제거';
+    if(bad) txt += ' · 링크 아님 ' + bad;
+    sum.textContent = txt;
+  }
+
+  rows.forEach(function(r, i){
+    var row = document.createElement('div');
+    row.className = 'hrow' + (r.bad ? ' badrow' : '');
+
+    var idx = document.createElement('span');
+    idx.className = 'idx';
+    idx.textContent = String(i + 1);
+    row.appendChild(idx);
+
+    var main = document.createElement('div');
+    main.className = 'hmain';
+
+    var top = document.createElement('div');
+    top.className = 'htop';
+    var host = document.createElement('span');
+    host.className = 'host';
+    host.textContent = r.bad ? '링크 아님' : r.host;
+    top.appendChild(host);
+    var del = document.createElement('span');
+    del.className = 'hdel';
+    del.textContent = r.bad ? '그대로 둠' : (r.res.total ? ('꼬리표 ' + r.res.total) : '깨끗');
+    top.appendChild(del);
+    main.appendChild(top);
+
+    var url = document.createElement('div');
+    url.className = 'hurl';
+    url.textContent = r.bad ? r.raw : r.res.url;
+    main.appendChild(url);
+    row.appendChild(main);
+
+    if(!r.bad){
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'hcopy';
+      btn.setAttribute('aria-label', '이 링크 복사');
+      btn.innerHTML = COPY_SVG;
+      btn.addEventListener('click', function(ev){
+        ev.stopPropagation();
+        copyText(r.res.url, function(okCopy){
+          if(okCopy){
+            record(r.res, r.host);
+            toast('복사했어요', r.host);
+          } else {
+            toast('복사가 막혔어요', '주소를 길게 눌러 직접 복사해 주세요');
+          }
+        });
+      });
+      row.appendChild(btn);
+      row.addEventListener('click', function(){
+        copyText(r.res.url, function(okCopy){
+          if(okCopy){ record(r.res, r.host); toast('복사했어요', r.host); }
+          else toast('복사가 막혔어요', '주소를 길게 눌러 직접 복사해 주세요');
+        });
+      });
+    }
+    list.appendChild(row);
+  });
+}
+
+/* =========================================================
+   8. 최근 화면
+   ========================================================= */
+
+function ago(t){
+  var d = Date.now() - t;
+  if(d < 60000) return '방금';
+  if(d < 3600000) return Math.floor(d / 60000) + '분 전';
+  if(d < 86400000) return Math.floor(d / 3600000) + '시간 전';
+  if(d < 604800000) return Math.floor(d / 86400000) + '일 전';
+  var dt = new Date(t);
+  return (dt.getMonth() + 1) + '월 ' + dt.getDate() + '일';
+}
+
+function renderHist(){
+  var list = $('#histList');
+  if(!list) return;
+  list.textContent = '';
+  var empty = $('#histEmpty');
+  var clearBtn = $('#btnClearHist');
+
+  if(!S.hist.length){
+    empty.hidden = false;
+    empty.textContent = '아직 비어 있어요. 복사하거나 열면 여기에 쌓입니다. 최대 20개.';
+    clearBtn.hidden = true;
+    return;
+  }
+  empty.hidden = true;
+  clearBtn.hidden = false;
+  if(!S.armClear) clearBtn.textContent = '전체 지우기';
+
+  S.hist.forEach(function(e){
+    var row = document.createElement('div');
+    row.className = 'hrow';
+
+    var main = document.createElement('div');
+    main.className = 'hmain';
+
+    var top = document.createElement('div');
+    top.className = 'htop';
+    var host = document.createElement('span');
+    host.className = 'host';
+    host.textContent = e.h || 'link';
+    top.appendChild(host);
+    var time = document.createElement('span');
+    time.className = 'htime';
+    time.textContent = ago(e.t);
+    top.appendChild(time);
+    var del = document.createElement('span');
+    del.className = 'hdel';
+    del.textContent = e.r ? ('꼬리표 ' + e.r) : '깨끗';
+    top.appendChild(del);
+    main.appendChild(top);
+
+    var url = document.createElement('div');
+    url.className = 'hurl';
+    url.textContent = e.u;
+    main.appendChild(url);
+    row.appendChild(main);
+
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'hcopy';
+    btn.setAttribute('aria-label', '복사');
+    btn.innerHTML = COPY_SVG;
+    btn.addEventListener('click', function(ev){
+      ev.stopPropagation();
+      copyText(e.u, function(ok){
+        if(ok) toast('복사했어요', e.h || '');
+        else toast('복사가 막혔어요', '주소를 길게 눌러 직접 복사해 주세요');
+      });
+    });
+    row.appendChild(btn);
+    row.addEventListener('click', function(){
+      copyText(e.u, function(ok){
+        if(ok) toast('복사했어요', e.h || '');
+        else toast('복사가 막혔어요', '주소를 길게 눌러 직접 복사해 주세요');
+      });
+    });
+    list.appendChild(row);
+  });
+}
+
+function updateCount(){
+  $('#hcount').textContent = String(S.hist.length);
+}
+
+/* =========================================================
+   9. 화면 전환 · 입력
+   ========================================================= */
+
+function setView(v){
+  S.view = v;
+  $$('#seg button').forEach(function(b){
+    var on = b.getAttribute('data-view') === v;
+    b.classList.toggle('on', on);
+    b.setAttribute('aria-selected', on ? 'true' : 'false');
+  });
+  $('#viewOne').hidden = v !== 'one';
+  $('#viewMany').hidden = v !== 'many';
+  $('#viewRecent').hidden = v !== 'recent';
+  $('#views').scrollTop = 0;
+  if(v === 'recent') renderHist();
+}
+
+function grow(el){
+  el.style.height = 'auto';
+  var max = el.id === 'inpMany' ? 168 : 63;
+  el.style.height = Math.min(el.scrollHeight, max) + 'px';
+}
+
+var SAMPLES = {
+  insta: 'https://www.instagram.com/reel/C9xK2mPvQ1a/?igsh=MWZ1bG93c2R5bXE0bw%3D%3D&utm_source=ig_web_copy_link',
+  threads: 'https://www.threads.com/@richkingdom8/post/C9xK2mPvQ1a?xmt=AQG1b2c3d4e5f6g7h8&slof=1',
+  coupang: 'https://www.coupang.com/vp/products/8123456789?itemId=12345678901&vendorItemId=98765432101&q=%EB%B0%94%EB%94%94%ED%95%84%EB%9F%AC%EC%8A%A4&searchId=8f3c1a2b&sourceType=search&lptag=AF1234567&traceId=V0-1234&pageType=SEARCH&wTime=202611210912&subid=richkingdom&mcid=987654',
+  youtube: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ&list=PL9tY0BWXOZFs&index=3&t=42s&si=AbC123xyz&feature=share'
+};
+
+/* =========================================================
+   10. 이벤트
+   ========================================================= */
+
+$('#seg').addEventListener('click', function(e){
+  var b = e.target.closest ? e.target.closest('button[data-view]') : null;
+  if(b) setView(b.getAttribute('data-view'));
+});
+
+var inputTimer = null;
+$('#inp').addEventListener('input', function(){
+  grow($('#inp'));
+  if(inputTimer) clearTimeout(inputTimer);
+  inputTimer = setTimeout(renderSingle, 110);
+});
+
+$('#inp').addEventListener('paste', function(){
+  setTimeout(function(){ grow($('#inp')); renderSingle(); commitResult(); $('#views').scrollTop = 0; }, 30);
+});
+
+$('#btnClearIn').addEventListener('click', function(){
+  $('#inp').value = '';
+  grow($('#inp'));
+  renderSingle();
+  $('#views').scrollTop = 0;
+  $('#inp').focus();
+});
+
+$('#btnPaste').addEventListener('click', function(){
+  if(navigator.clipboard && navigator.clipboard.readText){
+    navigator.clipboard.readText().then(function(t){
+      if(t && t.trim()) setInput(t);
+      else {
+        $('#inp').focus();
+        toast('클립보드가 비어 있어요', '링크를 복사한 뒤 다시 눌러 주세요');
+      }
+    }).catch(function(){
+      $('#inp').focus();
+      toast('붙여넣기는 길게 눌러 주세요', '입력창을 길게 누르면 붙여넣기가 떠요');
+    });
+  } else {
+    $('#inp').focus();
+    toast('붙여넣기는 길게 눌러 주세요', '입력창을 길게 누르면 붙여넣기가 떠요');
+  }
+});
+
+$('#samples').addEventListener('click', function(e){
+  var b = e.target.closest ? e.target.closest('button[data-sample]') : null;
+  if(!b) return;
+  var key = b.getAttribute('data-sample');
+  if(!SAMPLES[key]) return;
+  var el = $('#inp');
+  el.value = SAMPLES[key];
+  grow(el);
+  renderSingle();
+  $('#views').scrollTop = 0;
+});
+
+$('#chips').addEventListener('click', function(e){
+  var b = e.target.closest ? e.target.closest('button[data-name]') : null;
+  if(!b) return;
+  var n = b.getAttribute('data-name');
+  if(S.restored[n]) delete S.restored[n];
+  else S.restored[n] = 1;
+  paintSingle();
+});
+
+$('#btnCopy').addEventListener('click', function(){
+  if(!S.res) return;
+  copyText(S.res.url, function(ok){
+    if(ok){
+      record(S.res, S.A ? S.A.host : '');
+      toast('복사했어요', (S.A ? S.A.host : '') + ' · 꼬리표 ' + S.res.total + '개 제거');
+    } else {
+      toast('복사가 막혔어요', '위 주소를 길게 눌러 직접 복사해 주세요');
+    }
+  });
+});
+
+$('#btnOpen').addEventListener('click', function(){
+  if(!S.res) return;
+  record(S.res, S.A ? S.A.host : '');
+  window.open(S.res.url, '_blank', 'noopener');
+});
+
+$('#btnShare').addEventListener('click', function(){
+  if(!S.res) return;
+  if(navigator.share){
+    navigator.share({ title: '깔끔한 링크', text: S.res.url }).then(function(){
+      record(S.res, S.A ? S.A.host : '');
+    }).catch(function(){});
+  }
+});
+
+$('#inpMany').addEventListener('input', function(){ grow($('#inpMany')); });
+
+$('#btnBatch').addEventListener('click', runBatch);
+
+$('#btnBatchClear').addEventListener('click', function(){
+  $('#inpMany').value = '';
+  grow($('#inpMany'));
+  S.many = [];
+  renderBatch();
+});
+
+$('#btnBatchAgain').addEventListener('click', function(){
+  setView('many');
+  $('#inpMany').focus();
+});
+
+$('#btnCopyAll').addEventListener('click', function(){
+  var urls = S.many.filter(function(r){ return !r.bad; }).map(function(r){ return r.res.url; });
+  if(!urls.length) return;
+  copyText(urls.join('\n'), function(ok){
+    if(ok){
+      S.many.forEach(function(r){ if(!r.bad) record(r.res, r.host); });
+      toast(urls.length + '개 복사했어요', '한 줄에 하나씩 붙여넣을 수 있어요');
+    } else {
+      toast('복사가 막혔어요', '링크를 길게 눌러 직접 복사해 주세요');
+    }
+  });
+});
+
+$('#btnClearHist').addEventListener('click', function(){
+  var btn = $('#btnClearHist');
+  if(!S.armClear){
+    S.armClear = setTimeout(function(){
+      S.armClear = 0;
+      btn.textContent = '전체 지우기';
+    }, 3000);
+    btn.textContent = '한 번 더 누르면 삭제';
+    return;
+  }
+  clearTimeout(S.armClear);
+  S.armClear = 0;
+  btn.textContent = '전체 지우기';
+  S.hist = [];
+  saveHist();
+  renderHist();
+  updateCount();
+  toast('최근 기록을 지웠어요');
+});
+
+/* 호스팅 배지가 하단 버튼을 가리면 자리를 비켜준다 */
+function checkHostBadge(){
+  var hit = false;
+  for(var i = 0; i < document.body.children.length; i++){
+    var el = document.body.children[i];
+    if(el.tagName !== 'A') continue;
+    var cs = getComputedStyle(el);
+    if(cs.position !== 'fixed') continue;
+    var r = el.getBoundingClientRect();
+    if(r.height > 0 && r.bottom > window.innerHeight - 90 && r.left > window.innerWidth * 0.45) hit = true;
+  }
+  document.body.classList.toggle('deed-badge', hit);
+}
+
+/* =========================================================
+   11. 시작
+   ========================================================= */
+
+S.hist = loadHist();
+renderHist();
+updateCount();
+renderSingle();
+grow($('#inp'));
+if(!navigator.share){
+  $('#btnShare').hidden = true;
+  $('#acts').style.gridTemplateColumns = '1.6fr 1fr';
+}
+setView('one');
+
+checkHostBadge();
+setTimeout(checkHostBadge, 700);
+setTimeout(checkHostBadge, 2000);
+window.addEventListener('load', checkHostBadge);
+if(window.MutationObserver){
+  new MutationObserver(checkHostBadge).observe(document.body, { childList: true });
+}
+
+if('serviceWorker' in navigator){
+  window.addEventListener('load', function(){
+    navigator.serviceWorker.register('sw.js').catch(function(){});
+  });
+}
+})();
+
+</script>
+</body>
+</html>

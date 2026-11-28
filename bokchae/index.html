@@ -1,0 +1,2238 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no">
+<title>부업·대박 복채방 — 목탁·소원지·오늘의 황금 부적</title>
+<meta name="description" content="고즈넉한 한옥 신당에서 목탁을 두드리고 염주를 돌리고 소원지를 걸어 보세요. 공덕이 쌓이면 오늘의 황금 부적과 재물운 처방전이 열립니다. 모든 기록은 기기 안에만 저장됩니다.">
+<meta name="theme-color" content="#080A11">
+<meta name="color-scheme" content="dark">
+<meta name="format-detection" content="telephone=no">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="복채방">
+<meta property="og:type" content="website">
+<meta property="og:title" content="부업·대박 복채방">
+<meta property="og:description" content="목탁 한 번, 소원지 한 장. 오늘의 재물운과 황금 부적을 받아 보세요.">
+<meta property="og:image" content="https://bokchae-richkingdom.deed.page/icon-512.png">
+<meta property="og:url" content="https://bokchae-richkingdom.deed.page/">
+<meta property="og:locale" content="ko_KR">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<style>
+:root{
+  --bg:#080A11; --bg2:#0C0F18; --card:#12151F; --card2:#181C28; --card3:#1F2331;
+  --line:rgba(234,203,140,.16); --line2:rgba(255,255,255,.065);
+  --ink:#F5EFE3; --ink2:#C7BFB1; --muted:#8E887C; --dim:#6A655C;
+  --gold:#EACB8C; --gold2:#C79A4E; --gold3:#F8E9C4;
+  --flame:#FFB55C; --red:#C0483B; --paper:#F3E8D0; --inkDeep:#2A2016;
+  --grad:linear-gradient(135deg,#F8E7BE,#DCB068 55%,#A9762F);
+  --sans:'Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR','Noto Sans CJK KR',system-ui,sans-serif;
+  --serif:'Noto Serif KR','Noto Serif CJK KR','Apple SD Gothic Neo',serif;
+  --badge:0px;
+  color-scheme:dark;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;min-height:100%}
+html{-webkit-text-size-adjust:100%}
+body{
+  background:var(--bg);color:var(--ink);font-family:var(--sans);
+  -webkit-font-smoothing:antialiased;overscroll-behavior-y:none;
+  -webkit-user-select:none;user-select:none;
+  background-image:
+    radial-gradient(120% 34% at 50% -8%,rgba(234,203,140,.10),transparent 60%),
+    radial-gradient(80% 30% at 100% 40%,rgba(120,80,160,.06),transparent 70%);
+  background-repeat:no-repeat;
+}
+[hidden]{display:none!important}
+button{font-family:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer}
+input{font-family:inherit}
+p{margin:0}
+svg{display:block}
+:focus-visible{outline:2px solid rgba(234,203,140,.7);outline-offset:2px;border-radius:10px}
+
+.app{max-width:460px;margin:0 auto;min-height:100dvh;display:flex;flex-direction:column;position:relative}
+@supports not (min-height:100dvh){.app{min-height:100vh}}
+
+/* ── header ─────────────────────────────────────────── */
+.hdr{
+  position:sticky;top:0;z-index:30;flex:0 0 auto;
+  display:flex;align-items:center;gap:9px;
+  padding:calc(env(safe-area-inset-top,0px) + 10px) 14px 10px;
+  background:rgba(8,10,17,.80);
+  -webkit-backdrop-filter:blur(16px) saturate(130%);backdrop-filter:blur(16px) saturate(130%);
+  border-bottom:1px solid rgba(255,255,255,.055);
+}
+.mark{width:36px;height:36px;border-radius:12px;flex:0 0 auto;display:grid;place-items:center;
+  background:var(--grad);box-shadow:0 4px 14px rgba(199,154,78,.28)}
+.mark svg{width:20px;height:20px;color:#241708}
+.bt{display:flex;flex-direction:column;gap:1px;min-width:0}
+.bt b{font-size:15px;font-weight:800;letter-spacing:-.03em;line-height:1.25;white-space:nowrap}
+.bt i{font-style:normal;font-size:9.5px;color:var(--muted);letter-spacing:.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hsp{flex:1 1 auto}
+.ibtn{width:36px;height:36px;border-radius:11px;flex:0 0 auto;display:grid;place-items:center;
+  border:1px solid var(--line2);background:rgba(255,255,255,.035);color:var(--ink2)}
+.ibtn svg{width:18px;height:18px}
+.ibtn--gold{color:#F0DCB0;border-color:rgba(234,203,140,.3);background:rgba(234,203,140,.08)}
+.ibtn[aria-pressed="true"]{color:var(--gold3)}
+
+/* ── scroll area ────────────────────────────────────── */
+.views{
+  flex:1 1 auto;min-height:0;display:flex;flex-direction:column;gap:11px;
+  padding:12px 12px calc(env(safe-area-inset-bottom,0px) + var(--badge,0px) + 30px);
+}
+
+/* ── stage ──────────────────────────────────────────── */
+.stage{
+  position:relative;height:clamp(300px,42vh,352px);border-radius:20px;overflow:hidden;
+  border:1px solid rgba(234,203,140,.24);background:#0A0C14;
+  box-shadow:0 16px 44px rgba(0,0,0,.55),inset 0 0 0 1px rgba(0,0,0,.5),inset 0 0 40px rgba(0,0,0,.5);
+}
+#stage{position:absolute;inset:0;width:100%;height:100%;display:block}
+.stageTop{position:absolute;left:12px;right:11px;top:11px;display:flex;align-items:center;justify-content:space-between;gap:8px;pointer-events:none}
+.stageDate{font-size:10px;font-weight:600;letter-spacing:.02em;color:rgba(245,239,227,.74);
+  background:rgba(6,8,14,.46);border:1px solid rgba(255,255,255,.09);padding:5px 9px;border-radius:999px;
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);white-space:nowrap}
+.stageBtns{display:flex;gap:6px;pointer-events:auto}
+.sbtn{width:33px;height:33px;border-radius:50%;display:grid;place-items:center;
+  border:1px solid rgba(234,203,140,.3);background:rgba(8,10,18,.52);color:rgba(234,203,140,.7);
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);transition:background .2s,color .2s,box-shadow .2s}
+.sbtn svg{width:16px;height:16px}
+.sbtn[aria-pressed="true"]{background:var(--grad);color:#241708;border-color:transparent;box-shadow:0 0 15px rgba(234,203,140,.5)}
+.stageHead{position:absolute;left:15px;top:52px;max-width:240px;pointer-events:none}
+.stageHead .big{font-size:20px;line-height:1.38;font-weight:800;letter-spacing:-.035em;color:#FAF2E2;text-shadow:0 2px 16px rgba(0,0,0,.85)}
+.stageHead .big em{font-style:normal;color:#F4D493}
+.stageHead .sub{margin-top:7px;font-size:10px;line-height:1.6;color:rgba(232,222,207,.66);text-shadow:0 1px 8px rgba(0,0,0,.9)}
+.stageGlow{position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 70px rgba(0,0,0,.55);border-radius:20px}
+
+/* ── merit ──────────────────────────────────────────── */
+.merit{background:var(--card);border:1px solid var(--line2);border-radius:16px;padding:11px 13px 12px;
+  background-image:linear-gradient(180deg,rgba(234,203,140,.045),transparent 60%)}
+.mrow{display:flex;align-items:baseline;gap:16px}
+.mstat{display:flex;align-items:baseline;gap:5px}
+.mstat i{font-style:normal;font-size:10px;color:var(--muted);font-weight:600}
+.mstat b{font-size:16px;font-weight:800;letter-spacing:-.02em;color:var(--gold3);font-variant-numeric:tabular-nums}
+.mstat--right{margin-left:auto}
+.mstat--right b{font-size:12px;color:var(--gold)}
+.gauge{height:6px;border-radius:99px;background:rgba(255,255,255,.07);overflow:hidden;margin-top:9px}
+.gauge i{display:block;height:100%;width:0;border-radius:99px;background:var(--grad);transition:width .45s cubic-bezier(.22,.9,.3,1);box-shadow:0 0 10px rgba(234,203,140,.45)}
+.mhint{margin-top:7px;font-size:9.5px;line-height:1.55;color:var(--muted)}
+.mhint b{color:#F0DCB0;font-weight:700}
+
+/* ── tabs ───────────────────────────────────────────── */
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:4px;border-radius:14px;
+  background:rgba(255,255,255,.028);border:1px solid var(--line2)}
+.tab{height:40px;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  font-size:10px;font-weight:700;color:var(--muted);letter-spacing:-.01em;transition:background .18s,color .18s}
+.tab svg{width:15px;height:15px}
+.tab[aria-selected="true"]{color:#F7E6C1;background:linear-gradient(160deg,rgba(234,203,140,.2),rgba(199,154,78,.09));
+  box-shadow:inset 0 0 0 1px rgba(234,203,140,.3),0 2px 10px rgba(0,0,0,.3)}
+
+/* ── card ───────────────────────────────────────────── */
+.card{background:var(--card);border:1px solid var(--line2);border-radius:18px;padding:13px;
+  background-image:linear-gradient(180deg,rgba(255,255,255,.028),transparent 40%)}
+.chead{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.chead b{font-size:13.5px;font-weight:800;letter-spacing:-.02em;display:flex;align-items:center;gap:7px;min-width:0}
+.chead b em{font-style:normal;width:18px;height:18px;border-radius:6px;display:grid;place-items:center;flex:0 0 auto;
+  background:rgba(234,203,140,.16);color:#F2DCAF;font-size:10px;font-weight:800}
+.cnt{flex:0 0 auto;font-size:9.5px;font-weight:700;color:var(--gold);background:rgba(234,203,140,.1);
+  border:1px solid rgba(234,203,140,.22);padding:3px 8px;border-radius:999px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.csub{margin-top:5px;font-size:10.5px;line-height:1.62;color:var(--muted);word-break:keep-all}
+.cvbox{position:relative;margin-top:10px;border-radius:14px;overflow:hidden;
+  background:radial-gradient(85% 95% at 50% 105%,rgba(234,203,140,.10),rgba(10,12,20,.45) 70%);
+  border:1px solid rgba(255,255,255,.05)}
+.cvbox canvas{display:block;width:100%;height:212px;touch-action:none}
+.cvbox--beads canvas{height:242px}
+.cvhint{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);font-size:9px;font-weight:600;
+  color:rgba(255,255,255,.58);background:rgba(6,8,14,.52);padding:3px 9px;border-radius:999px;
+  pointer-events:none;white-space:nowrap;transition:opacity .45s}
+.cvhint.off{opacity:0}
+.tip{margin-top:9px;font-size:9px;line-height:1.6;color:var(--dim);word-break:keep-all}
+.tip b{color:var(--ink2);font-weight:700}
+
+/* ── beads ring ─────────────────────────────────────── */
+.ringrow{display:flex;align-items:center;gap:9px;margin-top:10px}
+.rbar{flex:1 1 auto;height:5px;border-radius:99px;background:rgba(255,255,255,.07);overflow:hidden}
+.rbar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#C79A4E,#F4D493);transition:width .18s linear}
+.rtxt{flex:0 0 auto;font-size:9.5px;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums;min-width:82px;text-align:right}
+
+/* ── incense / candle ───────────────────────────────── */
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:11px}
+.tgc{position:relative;border-radius:14px;padding:11px 10px 10px;border:1px solid var(--line2);
+  background:linear-gradient(180deg,rgba(255,255,255,.03),rgba(0,0,0,.16));text-align:center;overflow:hidden;
+  transition:border-color .2s,background .2s}
+.tgc b{display:block;font-size:11.5px;font-weight:800;letter-spacing:-.01em;margin-top:7px}
+.tgc .st{display:block;font-size:9px;font-weight:700;color:var(--dim);margin-top:2px}
+.tgc[aria-pressed="true"]{border-color:rgba(234,203,140,.42);background:linear-gradient(180deg,rgba(234,203,140,.14),rgba(0,0,0,.2))}
+.tgc[aria-pressed="true"] b{color:#F8E9C4}
+.tgc[aria-pressed="true"] .st{color:var(--gold)}
+.art{position:relative;display:block;width:100%;height:76px;margin:0 auto}
+.art--incense .bowl{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);width:42px;height:15px;
+  border-radius:0 0 20px 20px;background:linear-gradient(180deg,#6B4A2A,#2E1F13);box-shadow:0 2px 6px rgba(0,0,0,.5)}
+.art--incense .bowl:before{content:'';position:absolute;left:-4px;right:-4px;top:-3px;height:6px;border-radius:99px;
+  background:linear-gradient(180deg,#8B6438,#4A3220)}
+.art--incense .stick{position:absolute;left:50%;bottom:20px;width:1.6px;height:26px;margin-left:-0.8px;
+  background:linear-gradient(180deg,#B98C55,#6B4A2A);transform-origin:bottom center}
+.art--incense .ember{position:absolute;left:50%;bottom:44px;width:4px;height:4px;margin-left:-2px;border-radius:50%;
+  background:#FF8A3C;box-shadow:0 0 8px #FF8A3C;opacity:0;transition:opacity .3s}
+.art--incense .smoke{position:absolute;left:50%;bottom:46px;width:1.6px;height:26px;margin-left:-0.8px;border-radius:99px;
+  background:linear-gradient(180deg,rgba(255,255,255,0),rgba(232,225,214,.42));opacity:0;
+  filter:blur(.4px);transform-origin:bottom center}
+.art--incense .smoke.s2{height:20px;bottom:54px;margin-left:2px}
+.tgc[aria-pressed="true"] .smoke{opacity:1;animation:smokeUp 4.6s ease-in-out infinite}
+.tgc[aria-pressed="true"] .smoke.s2{animation-delay:-2.2s;animation-duration:5.4s}
+.tgc[aria-pressed="true"] .ember{opacity:1}
+@keyframes smokeUp{
+  0%{transform:translateX(0) scaleY(.55) rotate(0deg);opacity:0}
+  22%{opacity:.55}
+  55%{transform:translateX(4px) scaleY(1) rotate(7deg);opacity:.35}
+  100%{transform:translateX(-5px) scaleY(1.35) rotate(-8deg);opacity:0}
+}
+.art--candle .body{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);width:22px;height:38px;border-radius:4px;
+  background:linear-gradient(100deg,#EFE2C4,#FFF8E6 45%,#D9C7A2);box-shadow:0 3px 8px rgba(0,0,0,.45)}
+.art--candle .holder{position:absolute;left:50%;bottom:2px;transform:translateX(-50%);width:40px;height:9px;border-radius:99px;
+  background:linear-gradient(180deg,#8B6438,#3A2716)}
+.art--candle .wick{position:absolute;left:50%;bottom:45px;width:1.5px;height:5px;margin-left:-0.75px;background:#2A2016}
+.art--candle .flame{position:absolute;left:50%;bottom:47px;width:11px;height:19px;margin-left:-5.5px;
+  border-radius:50% 50% 46% 46%/62% 62% 38% 38%;
+  background:radial-gradient(60% 55% at 50% 72%,#FFF6D8,#FFC061 55%,#F2802F 85%,rgba(242,128,47,0) 100%);
+  box-shadow:0 0 16px rgba(255,176,88,.8),0 0 34px rgba(255,150,60,.35);opacity:0;transition:opacity .3s;transform-origin:bottom center}
+.tgc[aria-pressed="true"] .flame{opacity:1;animation:flicker 1.9s ease-in-out infinite}
+.tgc[aria-pressed="false"] .flame{opacity:0}
+@keyframes flicker{
+  0%,100%{transform:scale(1) rotate(-1deg)}
+  25%{transform:scale(.94,1.05) rotate(1.6deg)}
+  50%{transform:scale(1.05,.95) rotate(-1.8deg)}
+  75%{transform:scale(.97,1.02) rotate(.8deg)}
+}
+
+/* ── wishes ─────────────────────────────────────────── */
+.wishline{position:relative;margin-top:11px;border-radius:14px;padding:16px 0 6px;
+  background:linear-gradient(180deg,rgba(30,20,16,.75),rgba(12,10,14,.5));border:1px solid rgba(255,255,255,.05)}
+.wishline:before{content:'';position:absolute;left:10px;right:10px;top:15px;height:2px;border-radius:99px;
+  background:linear-gradient(90deg,rgba(234,203,140,0),rgba(234,203,140,.65) 12%,rgba(199,154,78,.75) 50%,rgba(234,203,140,.65) 88%,rgba(234,203,140,0));
+  box-shadow:0 0 8px rgba(234,203,140,.25)}
+.wishpapers{display:flex;gap:10px;padding:0 12px 4px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;min-height:196px;align-items:flex-start}
+.wishpapers::-webkit-scrollbar{display:none}
+.wp{position:relative;flex:0 0 auto;width:64px;transform-origin:50% -12px;animation:sway 5.5s ease-in-out infinite}
+.wp:nth-child(2n){animation-duration:6.4s;animation-delay:-1.4s}
+.wp:nth-child(3n){animation-duration:5.1s;animation-delay:-2.6s}
+@keyframes sway{0%,100%{transform:rotate(-1.7deg)}50%{transform:rotate(1.7deg)}}
+.wp .str{width:1px;height:12px;margin:0 auto;background:rgba(234,203,140,.55)}
+.wp .tag{position:relative;width:100%;height:168px;padding:8px 6px 24px;border-radius:3px;
+  background:linear-gradient(170deg,#F6EDD8,#E8D8B6 65%,#DECBA4);color:#3A2C1C;
+  box-shadow:0 6px 14px rgba(0,0,0,.42),inset 0 0 0 1px rgba(255,255,255,.5);
+  writing-mode:vertical-rl;font-size:10px;line-height:1.45;font-weight:600;letter-spacing:0;
+  overflow:hidden;word-break:break-all}
+.wp .tag:before{content:'';position:absolute;left:0;right:0;top:0;height:3px;background:rgba(192,72,59,.55)}
+.wp .tag .seal{position:absolute;left:50%;bottom:5px;transform:translateX(-50%);width:16px;height:16px;border-radius:3px;
+  border:1px solid rgba(192,72,59,.7);color:#C0483B;font-size:7.5px;font-weight:800;display:grid;place-items:center;
+  writing-mode:horizontal-tb;background:rgba(192,72,59,.06)}
+.wp .del{position:absolute;right:-7px;top:-4px;width:18px;height:18px;border-radius:50%;display:grid;place-items:center;
+  background:rgba(12,10,16,.86);border:1px solid rgba(234,203,140,.3);color:#E9D9B6;z-index:2}
+.wp .del svg{width:10px;height:10px}
+.wishEmpty{padding:46px 10px 50px;text-align:center;font-size:10.5px;color:var(--dim);line-height:1.7}
+.wishEmpty b{display:block;font-size:11.5px;color:var(--ink2);font-weight:700;margin-bottom:3px}
+.wishform{display:flex;gap:6px;margin-top:9px}
+.wishform input{flex:1 1 auto;min-width:0;height:42px;border-radius:11px;border:1px solid var(--line2);background:var(--bg2);
+  color:var(--ink);font-size:12.5px;padding:0 11px;outline:none;-webkit-user-select:text;user-select:text}
+.wishform input:focus{border-color:rgba(234,203,140,.5);box-shadow:0 0 0 3px rgba(234,203,140,.08)}
+.wishform input::placeholder{color:#6C675D}
+.wishform button{flex:0 0 auto;height:42px;padding:0 16px;border-radius:11px;background:var(--grad);color:#241708;
+  font-size:12.5px;font-weight:800;box-shadow:0 5px 14px rgba(199,154,78,.24)}
+.wishform button:active{transform:translateY(1px)}
+.presets{display:flex;gap:5px;margin-top:8px;overflow-x:auto;scrollbar-width:none}
+.presets::-webkit-scrollbar{display:none}
+.preset{flex:0 0 auto;font-size:9.5px;font-weight:700;color:var(--ink2);border:1px solid var(--line2);
+  background:rgba(255,255,255,.035);padding:5px 9px;border-radius:999px;white-space:nowrap}
+
+/* ── talisman teaser ────────────────────────────────── */
+.talis{position:relative;border-radius:20px;padding:17px 16px 15px;overflow:hidden;
+  border:1px solid rgba(234,203,140,.32);
+  background:linear-gradient(165deg,#1B1622 0%,#251A17 52%,#150F12 100%)}
+.talis:before{content:'';position:absolute;left:-20%;right:-20%;top:-55%;height:110%;pointer-events:none;
+  background:radial-gradient(50% 50% at 50% 50%,rgba(234,203,140,.20),transparent 70%)}
+.talis:after{content:'';position:absolute;inset:5px;border-radius:15px;border:1px solid rgba(234,203,140,.13);pointer-events:none}
+.talisTop{display:flex;align-items:center;gap:11px;position:relative}
+.sealBig{width:54px;height:54px;border-radius:12px;flex:0 0 auto;display:grid;place-items:center;
+  background:linear-gradient(160deg,#D9564A,#A32E26);color:#FFF1E4;font-family:var(--serif);font-size:25px;font-weight:700;
+  box-shadow:0 6px 16px rgba(160,45,35,.35),inset 0 0 0 1px rgba(255,220,200,.35);transform:rotate(-3deg)}
+.talisTop .tt{min-width:0}
+.talisTop .k{font-size:9px;font-weight:700;letter-spacing:.18em;color:#C9A96C;text-transform:uppercase}
+.talisTop h2{font-size:16px;font-weight:800;letter-spacing:-.03em;margin-top:3px;color:#FBF2DF}
+.talisTop p{font-size:10px;line-height:1.6;color:#A99C88;margin-top:3px}
+.talisGauge{margin-top:13px;position:relative}
+.talisGauge .lb{display:flex;justify-content:space-between;font-size:9px;color:#A99C88;margin-bottom:5px}
+.talisGauge .lb b{color:#F0DCB0;font-weight:800}
+.btnGold{position:relative;width:100%;height:48px;border-radius:14px;background:var(--grad);color:#241708;
+  font-size:14px;font-weight:800;letter-spacing:-.01em;display:flex;align-items:center;justify-content:center;gap:7px;
+  box-shadow:0 10px 26px rgba(199,154,78,.3),inset 0 1px 0 rgba(255,255,255,.5)}
+.btnGold svg{width:17px;height:17px}
+.btnGold:active{transform:translateY(1px)}
+.talisNote{margin-top:8px;text-align:center;font-size:9px;color:#8C8071;line-height:1.55}
+.talisDone{display:flex;align-items:center;gap:10px;margin-top:13px}
+.talisDone .mini{flex:1 1 auto;min-width:0;border-radius:12px;padding:9px 11px;background:rgba(255,255,255,.045);
+  border:1px solid rgba(255,255,255,.07)}
+.talisDone .mini i{font-style:normal;display:block;font-size:8.5px;color:#9C9080;letter-spacing:.06em}
+.talisDone .mini b{display:block;font-size:14px;font-weight:800;color:#F6E4BE;margin-top:2px;font-variant-numeric:tabular-nums}
+.talisDone .mini b span{font-size:9.5px;font-weight:600;color:#B3A48C}
+.btnLine{flex:0 0 auto;height:40px;padding:0 13px;border-radius:11px;font-size:11.5px;font-weight:800;
+  border:1px solid rgba(234,203,140,.34);color:#F0DCB0;background:rgba(234,203,140,.07)}
+
+/* ── footer ─────────────────────────────────────────── */
+.foot{padding:4px 6px 8px;text-align:center}
+.foot .fb{font-size:10px;font-weight:800;color:#8B8272;letter-spacing:.02em}
+.foot p{font-size:8.5px;line-height:1.7;color:#5F5A51;margin-top:4px;word-break:keep-all}
+.foot p b{color:#8B8272;font-weight:700}
+
+/* ── toast ──────────────────────────────────────────── */
+.toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + var(--badge,0px) + 20px);
+  transform:translate(-50%,14px);z-index:70;max-width:min(320px,86vw);
+  display:flex;align-items:center;gap:7px;padding:10px 14px;border-radius:12px;
+  background:rgba(26,22,20,.96);border:1px solid rgba(234,203,140,.28);color:#F6EBCD;font-size:11.5px;font-weight:600;
+  box-shadow:0 10px 30px rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:opacity .24s,transform .24s}
+.toast svg{width:14px;height:14px;flex:0 0 auto;color:#F2C15C}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* ── rite modal ─────────────────────────────────────── */
+.rite{position:fixed;inset:0;z-index:80;display:flex;align-items:center;justify-content:center;padding:18px;
+  background:rgba(4,5,9,.88);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);overflow-y:auto}
+.rite__box{width:100%;max-width:350px;margin:auto}
+.pray{text-align:center;padding:16px 8px}
+.flameWrap{position:relative;width:132px;height:132px;margin:0 auto 18px;display:grid;place-items:center}
+.flameWrap .halo{position:absolute;inset:12px;border-radius:50%;
+  background:radial-gradient(48% 50% at 50% 58%,rgba(255,176,86,.17),rgba(255,140,60,.06) 55%,transparent 74%);
+  animation:halo 2.6s ease-in-out infinite}
+.flameWrap .ring{position:absolute;inset:6px;border-radius:50%;border:1px solid rgba(234,203,140,.28)}
+.flameWrap .ring:after{content:'';position:absolute;inset:-1px;border-radius:50%;
+  border:1px solid transparent;border-top-color:rgba(248,233,196,.9);
+  animation:spin 3s linear infinite}
+.flameWrap .fire{display:block;width:34px;height:66px;border-radius:50% 50% 46% 46%/64% 64% 36% 36%;
+  background:radial-gradient(56% 52% at 50% 78%,#FFFDF4,#FFC768 48%,#F2802F 84%,rgba(242,128,47,0) 100%);
+  box-shadow:0 0 26px rgba(255,180,90,.6),0 0 60px rgba(255,150,60,.28);
+  animation:fireFlick 1.5s ease-in-out infinite;transform-origin:bottom center}
+@keyframes fireFlick{0%,100%{transform:scale(1) rotate(-1deg)}30%{transform:scale(.95,1.07) rotate(1.4deg)}60%{transform:scale(1.06,.95) rotate(-1.6deg)}}
+@keyframes halo{0%,100%{opacity:.8;transform:scale(1)}50%{opacity:1;transform:scale(1.06)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+.pray h2{font-size:19px;font-weight:800;letter-spacing:-.03em;color:#FBF2E0}
+.pray p{font-size:11px;line-height:1.7;color:#A79C8B;margin-top:7px}
+.pray .cd{margin-top:18px;font-size:11px;font-weight:700;color:#E5D2A8;letter-spacing:.08em}
+.pray .cd b{font-size:24px;font-weight:800;color:#F6E3B8;font-variant-numeric:tabular-nums;vertical-align:-2px}
+.pbar{width:150px;height:3px;border-radius:99px;background:rgba(255,255,255,.1);margin:12px auto 0;overflow:hidden}
+.pbar i{display:block;height:100%;width:0;background:var(--grad);border-radius:99px;transition:width 1s linear}
+
+/* ── result card (hanji) ────────────────────────────── */
+.res{position:relative;border-radius:18px;padding:16px 16px 12px;color:var(--inkDeep);
+  background:
+    radial-gradient(120% 80% at 20% 0%,rgba(255,255,255,.55),transparent 55%),
+    linear-gradient(168deg,#F8EFDA 0%,#F1E3C5 55%,#E9D6B0 100%);
+  box-shadow:0 26px 70px rgba(0,0,0,.62),inset 0 0 60px rgba(160,120,60,.10);overflow:hidden}
+.res:before{content:'';position:absolute;inset:6px;border-radius:13px;border:1px solid rgba(150,105,45,.32);pointer-events:none}
+.res:after{content:'';position:absolute;inset:9px;border-radius:10px;border:1px solid rgba(150,105,45,.14);pointer-events:none}
+.resTop{display:flex;align-items:center;justify-content:space-between;gap:8px;position:relative;z-index:1}
+.resTop .k{font-size:8.5px;font-weight:800;letter-spacing:.16em;color:#8A5A24}
+.resTop .d{font-size:9px;font-weight:700;color:#8A7350;font-variant-numeric:tabular-nums}
+.resMain{display:flex;align-items:center;gap:14px;margin-top:12px;position:relative;z-index:1}
+.resSeal{width:62px;height:88px;flex:0 0 auto;border-radius:4px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  background:linear-gradient(180deg,#D9564A,#A82F26);color:#FFF2E6;box-shadow:0 5px 14px rgba(140,40,30,.32),inset 0 0 0 1px rgba(255,225,205,.4);
+  transform:rotate(-2deg)}
+.resSeal b{font-family:var(--serif);font-size:29px;font-weight:700;line-height:1}
+.resSeal i{font-style:normal;font-size:7.5px;letter-spacing:.1em;opacity:.9}
+.resScore{flex:1 1 auto;min-width:0}
+.res .ring{--p:86;width:86px;height:86px;border-radius:50%;display:grid;place-items:center;position:relative;
+  background:conic-gradient(#B07A16 calc(var(--p) * 1%),rgba(130,95,45,.16) 0)}
+.res .ring:before{content:'';position:absolute;inset:7px;border-radius:50%;background:#F4E6CA;box-shadow:inset 0 0 10px rgba(150,110,50,.18)}
+.res .ring b{position:relative;display:flex;flex-direction:column;align-items:center;font-size:27px;font-weight:800;letter-spacing:-.05em;color:#5A3A12;font-variant-numeric:tabular-nums;line-height:1}
+.res .ring b span{font-size:9px;font-weight:700;color:#9A7C4E;margin-top:3px;letter-spacing:0}
+.resScore .lbl{font-size:9px;font-weight:700;color:#8A7350;letter-spacing:.04em;margin-top:6px}
+.resGrade{margin-top:5px;font-size:13px;font-weight:800;letter-spacing:-.02em;color:#4A3110;line-height:1.35}
+.resRows{margin-top:13px;position:relative;z-index:1;border-top:1px dashed rgba(150,105,45,.28);padding-top:9px}
+.rrow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:5px 0;font-size:10.5px}
+.rrow + .rrow{border-top:1px solid rgba(150,105,45,.12)}
+.rrow > span{color:#8A7350;font-weight:600}
+.rrow > b{color:#3E2C12;font-weight:800;font-variant-numeric:tabular-nums;display:flex;align-items:center;gap:5px;text-align:right}
+.sw{display:inline-block;width:11px;height:11px;border-radius:50%;background:#E8B93C;box-shadow:0 0 0 1px rgba(80,50,10,.25),inset 0 1px 0 rgba(255,255,255,.6)}
+.resRx{margin-top:11px;position:relative;z-index:1;padding:10px 11px;border-radius:9px;
+  background:rgba(160,90,40,.09);border:1px solid rgba(160,90,40,.18)}
+.resRx span{display:block;font-size:8px;font-weight:800;letter-spacing:.1em;color:#A8622A}
+.resRx p{margin-top:4px;font-size:11.5px;line-height:1.72;font-weight:600;color:#3B2A14;word-break:keep-all}
+.resBonus{margin-top:8px;font-size:9px;font-weight:700;color:#8A6A2A;text-align:right;position:relative;z-index:1}
+.resFoot{margin-top:11px;padding-top:8px;border-top:1px solid rgba(150,105,45,.2);display:flex;align-items:center;justify-content:space-between;gap:8px;
+  font-size:8px;color:#8A7350;position:relative;z-index:1}
+.resFoot b{font-weight:800;color:#6B4E22;letter-spacing:.02em}
+.resActs{display:flex;gap:7px;margin-top:11px}
+.resActs .save{flex:1 1 auto;height:44px;border-radius:12px;background:#2C2016;color:#F8E9C4;font-size:12.5px;font-weight:800;
+  display:flex;align-items:center;justify-content:center;gap:6px}
+.resActs .save svg{width:15px;height:15px}
+.resActs .close{flex:0 0 auto;height:44px;padding:0 16px;border-radius:12px;border:1px solid rgba(234,203,140,.3);
+  color:#D8C8A6;font-size:12px;font-weight:700;background:rgba(255,255,255,.04)}
+.resNote{margin-top:7px;text-align:center;font-size:8px;line-height:1.6;color:#77705F}
+
+@media (prefers-reduced-motion:reduce){
+  *{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}
+}
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true" focusable="false">
+  <symbol id="i-mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M20.2 14.4A8.1 8.1 0 0 1 9.6 3.8 8.5 8.5 0 1 0 20.2 14.4Z"/>
+    <path d="M12 6.6l.6 1.6 1.6.6-1.6.6-.6 1.6-.6-1.6-1.6-.6 1.6-.6z" fill="currentColor" stroke="none"/>
+  </symbol>
+  <symbol id="i-sound" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4 9.6h3.2L12 5.6v12.8L7.2 14.4H4z"/>
+    <path d="M15.4 9.2a4 4 0 0 1 0 5.6M17.9 6.6a7.6 7.6 0 0 1 0 10.8"/>
+  </symbol>
+  <symbol id="i-mute" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4 9.6h3.2L12 5.6v12.8L7.2 14.4H4z"/>
+    <path d="M16 9.6l4.4 4.8M20.4 9.6L16 14.4"/>
+  </symbol>
+  <symbol id="i-talis" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M8.4 2.6h7.2v18.8l-3.6-2.2-3.6 2.2z"/>
+    <path d="M10.6 7.4h2.8M10.6 11h2.8M10.6 14.6h2.8"/>
+  </symbol>
+  <symbol id="i-moktak" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4.2 15.6c0-3.4 2.6-6 6-6h3.4c2.6 0 4.6 1.9 4.6 4.4 0 2.6-2 4.4-4.6 4.4H8.8c-2.5 0-4.6-1.2-4.6-2.8z"/>
+    <path d="M9.4 11.6c.8 1.4 2.6 2.4 4.6 2.4"/>
+    <path d="M16.6 3.6l2.6 8.2" stroke-width="2"/>
+  </symbol>
+  <symbol id="i-beads" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+    <circle cx="12" cy="5.2" r="1.5" fill="currentColor" stroke="none"/>
+    <circle cx="16.9" cy="6.5" r="1.5" fill="currentColor" stroke="none"/>
+    <circle cx="20" cy="10.6" r="1.5" fill="currentColor" stroke="none"/>
+    <circle cx="20" cy="15.2" r="1.5" fill="currentColor" stroke="none"/>
+    <circle cx="16.9" cy="19" r="1.5" fill="currentColor" stroke="none"/>
+    <circle cx="12" cy="20.2" r="1.5" fill="currentColor" stroke="none"/>
+    <circle cx="7.1" cy="19" r="1.5" fill="currentColor" stroke="none"/>
+    <circle cx="4" cy="15.2" r="1.5" fill="currentColor" stroke="none"/>
+    <circle cx="4" cy="10.6" r="1.5" fill="currentColor" stroke="none"/>
+    <circle cx="7.1" cy="6.5" r="1.5" fill="currentColor" stroke="none"/>
+    <path d="M12 15.4v4.6" stroke-width="1.2"/>
+  </symbol>
+  <symbol id="i-incense" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4.6 18.2h14.8"/>
+    <path d="M6.6 18.2c0 1.5 1.1 2.6 2.6 2.6h5.6c1.5 0 2.6-1.1 2.6-2.6"/>
+    <path d="M6.4 18.2h11.2"/>
+    <path d="M12 15.6V8.4"/>
+    <path d="M9.6 8.4V3.4M14.4 8.4V5"/>
+    <path d="M9.6 3.4c1.4 1 .2 2 0 2.6M14.4 5c1.2.8.2 1.8 0 2.4" stroke-width="1.3"/>
+  </symbol>
+  <symbol id="i-paper" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M6 3.4h8.4L18.6 7.6v13H6z"/>
+    <path d="M14.2 3.6v4.2h4.2"/>
+    <path d="M9 12.2h6M9 15.4h6M9 18h3.6"/>
+  </symbol>
+  <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4.5 12.5l5 5 10-11"/>
+  </symbol>
+  <symbol id="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+    <path d="M6 6l12 12M18 6L6 18"/>
+  </symbol>
+  <symbol id="i-save" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 3.6v11.2M7.6 10.6l4.4 4.4 4.4-4.4"/>
+    <path d="M4.6 17.6v1.2A2.2 2.2 0 0 0 6.8 21h10.4a2.2 2.2 0 0 0 2.2-2.2v-1.2"/>
+  </symbol>
+</svg>
+
+<div class="app">
+  <header class="hdr">
+    <span class="mark"><svg><use href="#i-mark"/></svg></span>
+    <div class="bt">
+      <b>부업·대박 복채방</b>
+      <i id="hdrSub">병오년 · 달빛 아래 신당</i>
+    </div>
+    <span class="hsp"></span>
+    <button class="ibtn" id="muteBtn" type="button" aria-pressed="false" aria-label="소리 끄기">
+      <svg><use href="#i-sound"/></svg>
+    </button>
+    <button class="ibtn ibtn--gold" id="jumpTalis" type="button" aria-label="오늘의 황금 부적으로 이동">
+      <svg><use href="#i-talis"/></svg>
+    </button>
+  </header>
+
+  <div class="views" id="views">
+    <section class="stage" id="stageBox">
+      <canvas id="stage" aria-label="달빛 아래 한옥 신당"></canvas>
+      <div class="stageTop">
+        <span class="stageDate" id="stageDate">2026.11.25 수요일</span>
+        <div class="stageBtns">
+          <button class="sbtn" id="incenseTg" type="button" aria-pressed="false" aria-label="향 피우기">
+            <svg><use href="#i-incense"/></svg>
+          </button>
+          <button class="sbtn" id="candleTg" type="button" aria-pressed="true" aria-label="촛불 켜기">
+            <svg><use href="#i-talis"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="stageHead">
+        <p class="big">오늘도 복채가<br><em>한 숟갈</em> 더 모이길</p>
+        <p class="sub" id="stageSub">목탁을 두드리고 소원지를 걸어 보세요</p>
+      </div>
+      <div class="stageGlow"></div>
+    </section>
+
+    <section class="merit" aria-label="공덕과 복채">
+      <div class="mrow">
+        <span class="mstat"><i>공덕</i><b id="meritVal">0</b></span>
+        <span class="mstat"><i>복채</i><b id="bokVal">0</b></span>
+        <span class="mstat mstat--right"><i>기운</i><b id="gaugeVal">0%</b></span>
+      </div>
+      <div class="gauge"><i id="gaugeBar"></i></div>
+      <p class="mhint" id="mhint">공덕 <b>30</b>을 채우면 오늘 부적에 <b>+3 보정</b>이 붙어요</p>
+    </section>
+
+    <nav class="tabs" role="tablist" aria-label="의식 고르기">
+      <button class="tab" role="tab" type="button" data-tab="moktak" aria-selected="true" aria-controls="pane-moktak">
+        <svg><use href="#i-moktak"/></svg>목탁
+      </button>
+      <button class="tab" role="tab" type="button" data-tab="beads" aria-selected="false" aria-controls="pane-beads">
+        <svg><use href="#i-beads"/></svg>염주
+      </button>
+      <button class="tab" role="tab" type="button" data-tab="fire" aria-selected="false" aria-controls="pane-fire">
+        <svg><use href="#i-incense"/></svg>향·촛불
+      </button>
+      <button class="tab" role="tab" type="button" data-tab="wish" aria-selected="false" aria-controls="pane-wish">
+        <svg><use href="#i-paper"/></svg>소원지
+      </button>
+    </nav>
+
+    <section class="card" id="pane-moktak" role="tabpanel" aria-label="목탁 두드리기">
+      <div class="chead">
+        <b><em>1</em>목탁 두드리기</b>
+        <span class="cnt" id="tapCnt">오늘 0번</span>
+      </div>
+      <p class="csub">한 번 두드릴 때마다 공덕과 복채가 하나씩 쌓여요. 소리는 이 기기 안에서 직접 만들어 냅니다.</p>
+      <div class="cvbox">
+        <canvas id="moktak" aria-label="목탁"></canvas>
+        <span class="cvhint" id="moktakHint">목탁을 톡, 두드려 보세요</span>
+      </div>
+      <p class="tip"><b>천천히 스무 번</b> 두드리면 마음이 조금 가라앉아요 · 소리는 상단 스피커 버튼으로 끌 수 있어요</p>
+    </section>
+
+    <section class="card" id="pane-beads" role="tabpanel" aria-label="염주 돌리기" hidden>
+      <div class="chead">
+        <b><em>2</em>염주 돌리기</b>
+        <span class="cnt" id="spinCnt">0바퀴</span>
+      </div>
+      <p class="csub">염주알을 손가락으로 빙글빙글 돌려 보세요. 한 바퀴마다 공덕 3, 복채 1이 따라옵니다.</p>
+      <div class="cvbox cvbox--beads">
+        <canvas id="beads" aria-label="염주"></canvas>
+        <span class="cvhint" id="beadHint">잡고 돌리거나 살짝 튕겨 보세요</span>
+      </div>
+      <div class="ringrow">
+        <div class="rbar"><i id="ringBar"></i></div>
+        <span class="rtxt" id="ringTxt">한 바퀴까지 0%</span>
+      </div>
+    </section>
+
+    <section class="card" id="pane-fire" role="tabpanel" aria-label="향 피우기와 촛불 켜기" hidden>
+      <div class="chead">
+        <b><em>3</em>향 피우기 · 촛불 켜기</b>
+        <span class="cnt" id="fireCnt">0 / 2</span>
+      </div>
+      <p class="csub">향을 올리고 촛불을 밝히면 하루 한 번씩 공덕 2가 더 쌓여요. 무대 위 향로와 촛대에도 그대로 비칩니다.</p>
+      <div class="duo">
+        <button class="tgc" id="incenseCard" type="button" aria-pressed="false">
+          <span class="art art--incense">
+            <i class="bowl"></i><i class="stick"></i><i class="ember"></i>
+            <i class="smoke"></i><i class="smoke s2"></i>
+          </span>
+          <b>향 피우기</b>
+          <span class="st" id="incenseState">꺼짐</span>
+        </button>
+        <button class="tgc" id="candleCard" type="button" aria-pressed="true">
+          <span class="art art--candle">
+            <i class="holder"></i><i class="body"></i><i class="wick"></i><i class="flame"></i>
+          </span>
+          <b>촛불 켜기</b>
+          <span class="st" id="candleState">켜짐</span>
+        </button>
+      </div>
+      <p class="tip">향과 촛불은 화면을 새로 열어도 이 기기에 그대로 남아 있어요.</p>
+    </section>
+
+    <section class="card" id="pane-wish" role="tabpanel" aria-label="한지 소원지 걸기" hidden>
+      <div class="chead">
+        <b><em>4</em>한지 소원지 걸기</b>
+        <span class="cnt" id="wishCnt">0장</span>
+      </div>
+      <p class="csub">부업·사업·일상의 소원을 한 줄로 적어 소원줄에 걸어 두세요. 최대 8장까지 걸립니다.</p>
+      <div class="wishline">
+        <div class="wishpapers" id="wishPapers"></div>
+        <p class="wishEmpty" id="wishEmpty"><b>아직 소원줄이 비어 있어요</b>첫 소원지를 걸면 공덕 5가 쌓입니다</p>
+      </div>
+      <div class="wishform">
+        <input id="wishInput" type="text" maxlength="40" placeholder="예: 이번 달 견적 세 건이 모두 성사되길" enterkeyhint="done" aria-label="소원 한 줄">
+        <button id="wishAdd" type="button">걸기</button>
+      </div>
+      <div class="presets">
+        <button class="preset" type="button" data-wish="이번 달 견적 세 건이 모두 성사되길">견적 성사</button>
+        <button class="preset" type="button" data-wish="새로 낸 전자책이 꾸준히 팔리길">전자책 판매</button>
+        <button class="preset" type="button" data-wish="부업에 쓰는 밤 시간이 헛되지 않길">밤 시간</button>
+        <button class="preset" type="button" data-wish="가족 모두 탈 없이 지내길">가족 건강</button>
+      </div>
+    </section>
+
+    <section class="talis" id="talisSec" aria-label="오늘의 황금 부적">
+      <div class="talisTop">
+        <span class="sealBig">財</span>
+        <div class="tt">
+          <span class="k">Today's Golden Talisman</span>
+          <h2>오늘의 황금 부적</h2>
+          <p>3초 기원 후 금전운 점수와 부업 처방전이 열립니다.</p>
+        </div>
+      </div>
+      <div class="talisGauge">
+        <div class="lb"><span>오늘의 기운</span><b id="talisGaugeTxt">0 / 30</b></div>
+        <div class="gauge"><i id="talisGaugeBar"></i></div>
+      </div>
+      <div id="talisIdle" style="margin-top:13px">
+        <button class="btnGold" id="openTalis" type="button">
+          <svg><use href="#i-talis"/></svg>오늘의 황금 부적 열기
+        </button>
+        <p class="talisNote" id="talisNote">3초 기원 후 열려요 · 하루 한 장, 다시 보기는 언제든</p>
+      </div>
+      <div class="talisDone" id="talisDone" hidden>
+        <div class="mini">
+          <i>오늘의 재물운</i>
+          <b id="talisMiniScore">87<span> / 100</span></b>
+        </div>
+        <button class="btnLine" id="reopenTalis" type="button">부적 다시 보기</button>
+      </div>
+    </section>
+
+    <footer class="foot">
+      <p class="fb">부업·대박 복채방 · 리치킹덤</p>
+      <p>재미로 보는 오락용 콘텐츠이며 실제 수익이나 결과를 보장하지 않습니다.<br>공덕·복채·소원지는 <b>이 기기 안에만</b> 저장되고 어디에도 전송되지 않아요.</p>
+    </footer>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <svg><use href="#i-check"/></svg><span id="toastText"></span>
+  </div>
+</div>
+
+<div class="rite" id="rite" hidden role="dialog" aria-modal="true" aria-labelledby="riteTitle">
+  <div class="rite__box">
+    <div class="pray" id="pray">
+      <div class="flameWrap"><span class="halo"></span><span class="ring"></span><span class="fire"></span></div>
+      <h2 id="riteTitle">촛불에 마음을 담는 중</h2>
+      <p>눈을 감고 오늘 이루고 싶은 일을 떠올려 보세요.<br>기도가 끝나면 오늘의 황금 부적이 열립니다.</p>
+      <div class="cd"><b id="riteNum">3</b>초</div>
+      <div class="pbar"><i id="riteBar"></i></div>
+    </div>
+
+    <div id="resultWrap" hidden>
+      <div class="res" id="resCard">
+        <div class="resTop">
+          <span class="k">오늘의 황금 부적</span>
+          <span class="d" id="resDate">2026.11.25</span>
+        </div>
+        <div class="resMain">
+          <div class="resSeal"><b>財</b><i>복채</i></div>
+          <div class="resScore">
+            <div class="ring" id="resRing"><b id="resScore">87<span>/100</span></b></div>
+            <p class="lbl">오늘의 재물운</p>
+            <p class="resGrade" id="resGrade">기운이 트이는 날</p>
+          </div>
+        </div>
+        <div class="resRows">
+          <div class="rrow"><span>행운의 시간</span><b id="resTime">오후 3시 ~ 5시</b></div>
+          <div class="rrow"><span>행운의 색</span><b><i class="sw" id="resSw"></i><span id="resColor">금빛 노랑</span></b></div>
+          <div class="rrow"><span>행운의 숫자</span><b id="resNum">7</b></div>
+        </div>
+        <div class="resRx">
+          <span>부업 처방전</span>
+          <p id="resRx">오늘은 미뤄 둔 견적서 한 장을 먼저 보내 보세요. 답장이 생각보다 빨리 올 수 있는 날입니다.</p>
+        </div>
+        <p class="resBonus" id="resBonus">공덕 보정 +0</p>
+        <div class="resFoot"><b>부업·대박 복채방</b><span>리치킹덤 · 재미로 보는 오락용</span></div>
+      </div>
+      <div class="resActs">
+        <button class="save" id="savePng" type="button"><svg><use href="#i-save"/></svg>부적 PNG로 저장</button>
+        <button class="close" id="resClose" type="button">닫기</button>
+      </div>
+      <p class="resNote">재미로 보는 오락용 콘텐츠입니다 · 실제 수익을 보장하지 않아요<br>오늘의 부적은 내일 자정에 새로 열립니다</p>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ============================================================
+     부업·대박 복채방 — 단일 파일 웹앱
+     · 모든 연출은 Canvas + Web Audio 합성음 (외부 요청 0건)
+     · 공덕·복채·소원지·부적은 localStorage 에만 저장
+     · 리워드 광고 훅은 RewardAd 한 곳에 분리 (토스 미니앱 이식 지점)
+     ============================================================ */
+
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  function clamp(v, a, b) { return v < a ? a : (v > b ? b : v); }
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+
+  function todayKey(d) {
+    d = d || new Date();
+    return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
+  }
+  var WEEK = ['일', '월', '화', '수', '목', '금', '토'];
+  function fmtKo(d) {
+    return d.getFullYear() + '.' + pad2(d.getMonth() + 1) + '.' + pad2(d.getDate()) + ' ' + WEEK[d.getDay()] + '요일';
+  }
+  function fmtDot(day) { return String(day || '').replace(/-/g, '.'); }
+  function ganji(year) {
+    var gan = ['갑', '을', '병', '정', '무', '기', '경', '신', '임', '계'];
+    var ji = ['자', '축', '인', '묘', '진', '사', '오', '미', '신', '유', '술', '해'];
+    return gan[((year - 4) % 10 + 10) % 10] + ji[((year - 4) % 12 + 12) % 12] + '년';
+  }
+
+  /* ── 상태 ─────────────────────────────────────────────── */
+  var KEY = 'bokchae.v1';
+  function randSeed() { return Math.random().toString(36).slice(2, 10); }
+  function defState() {
+    return {
+      v: 1, day: todayKey(), merit: 0, meritTotal: 0, bok: 0, taps: 0,
+      spinDeg: 0, spins: 0,
+      incense: false, candle: true, incenseDay: '', candleDay: '',
+      wishes: [], muted: false, seed: randSeed(), talis: null
+    };
+  }
+  var S = defState();
+  try {
+    var raw = localStorage.getItem(KEY);
+    if (raw) {
+      var saved = JSON.parse(raw);
+      if (saved && typeof saved === 'object') {
+        for (var k in S) { if (saved[k] !== undefined) S[k] = saved[k]; }
+      }
+    }
+  } catch (e) { /* 저장소를 못 쓰면 메모리로만 동작 */ }
+  if (!S.seed) S.seed = randSeed();
+  if (!Array.isArray(S.wishes)) S.wishes = [];
+  if (typeof S.merit !== 'number' || !isFinite(S.merit)) S.merit = 0;
+  if (typeof S.bok !== 'number' || !isFinite(S.bok)) S.bok = 0;
+  if (typeof S.spinDeg !== 'number' || !isFinite(S.spinDeg)) S.spinDeg = 0;
+  if (typeof S.spins !== 'number' || !isFinite(S.spins)) S.spins = 0;
+
+  var saveTimer = 0;
+  function save(now) {
+    if (now) {
+      try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {}
+      return;
+    }
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(function () {
+      try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {}
+    }, 120);
+  }
+
+  function rollDay() {
+    var t = todayKey();
+    if (S.day !== t) {
+      S.day = t;
+      S.merit = 0;
+      S.taps = 0;
+      S.spinDeg = 0;
+      S.spins = 0;
+      save(true);
+    }
+  }
+
+  /* ── 사운드 (Web Audio 합성) ───────────────────────────── */
+  var Snd = (function () {
+    var ctx = null, master = null, muted = false;
+
+    function ensure() {
+      if (!ctx) {
+        var AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return null;
+        try {
+          ctx = new AC();
+          master = ctx.createGain();
+          master.gain.value = muted ? 0 : 0.5;
+          master.connect(ctx.destination);
+        } catch (e) { ctx = null; return null; }
+      }
+      if (ctx.state === 'suspended') { try { ctx.resume(); } catch (e) {} }
+      return ctx;
+    }
+    function noise(dur) {
+      var c = ensure();
+      if (!c) return null;
+      var len = Math.max(1, Math.floor(c.sampleRate * dur));
+      var b = c.createBuffer(1, len, c.sampleRate);
+      var d = b.getChannelData(0);
+      for (var i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+      return b;
+    }
+    function ok() { return !muted && !!ensure(); }
+
+    function moktak() {
+      if (!ok()) return;
+      var c = ctx, t = c.currentTime + 0.002;
+      var n = noise(0.12);
+      var src = c.createBufferSource(); src.buffer = n;
+      var bp = c.createBiquadFilter(); bp.type = 'bandpass';
+      bp.frequency.value = 1250 + Math.random() * 420; bp.Q.value = 1.15;
+      var ng = c.createGain();
+      ng.gain.setValueAtTime(0.0001, t);
+      ng.gain.exponentialRampToValueAtTime(0.5, t + 0.004);
+      ng.gain.exponentialRampToValueAtTime(0.0008, t + 0.105);
+      src.connect(bp); bp.connect(ng); ng.connect(master);
+      src.start(t); src.stop(t + 0.14);
+
+      var o = c.createOscillator(); o.type = 'triangle';
+      o.frequency.setValueAtTime(520 + Math.random() * 40, t);
+      o.frequency.exponentialRampToValueAtTime(198, t + 0.15);
+      var og = c.createGain();
+      og.gain.setValueAtTime(0.0001, t);
+      og.gain.exponentialRampToValueAtTime(0.33, t + 0.006);
+      og.gain.exponentialRampToValueAtTime(0.0008, t + 0.22);
+      o.connect(og); og.connect(master);
+      o.start(t); o.stop(t + 0.26);
+    }
+
+    function tick() {
+      if (!ok()) return;
+      var c = ctx, t = c.currentTime + 0.001;
+      var o = c.createOscillator(); o.type = 'sine';
+      o.frequency.setValueAtTime(1500 + Math.random() * 300, t);
+      var g = c.createGain();
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(0.05, t + 0.004);
+      g.gain.exponentialRampToValueAtTime(0.0005, t + 0.05);
+      o.connect(g); g.connect(master);
+      o.start(t); o.stop(t + 0.06);
+    }
+
+    function bell(base, vol, dur) {
+      if (!ok()) return;
+      var c = ctx, t = c.currentTime + 0.002;
+      var parts = [[1, 1], [2.01, 0.42], [3.02, 0.18]];
+      for (var i = 0; i < parts.length; i++) {
+        var o = c.createOscillator(); o.type = 'sine';
+        o.frequency.value = base * parts[i][0];
+        var g = c.createGain();
+        g.gain.setValueAtTime(0.0001, t);
+        g.gain.exponentialRampToValueAtTime(vol * parts[i][1], t + 0.012);
+        g.gain.exponentialRampToValueAtTime(0.0004, t + dur);
+        o.connect(g); g.connect(master);
+        o.start(t); o.stop(t + dur + 0.05);
+      }
+    }
+
+    function chime() {
+      if (!ok()) return;
+      var notes = [523.25, 587.33, 783.99, 1046.5, 1318.5];
+      for (var i = 0; i < notes.length; i++) {
+        (function (f, d) {
+          setTimeout(function () { bell(f, 0.13, 1.1); }, d);
+        })(notes[i], i * 95);
+      }
+    }
+
+    function gong() {
+      if (!ok()) return;
+      var c = ctx, t = c.currentTime + 0.002;
+      var freqs = [98, 147, 196];
+      for (var i = 0; i < freqs.length; i++) {
+        var o = c.createOscillator(); o.type = 'sine';
+        o.frequency.value = freqs[i];
+        var g = c.createGain();
+        g.gain.setValueAtTime(0.0001, t);
+        g.gain.exponentialRampToValueAtTime(0.20 / (i + 1), t + 0.03);
+        g.gain.exponentialRampToValueAtTime(0.0004, t + 2.6);
+        o.connect(g); g.connect(master);
+        o.start(t); o.stop(t + 2.8);
+      }
+    }
+
+    function whoosh() {
+      if (!ok()) return;
+      var c = ctx, t = c.currentTime + 0.002;
+      var n = noise(0.8);
+      var src = c.createBufferSource(); src.buffer = n;
+      var bp = c.createBiquadFilter(); bp.type = 'bandpass'; bp.Q.value = 0.8;
+      bp.frequency.setValueAtTime(320, t);
+      bp.frequency.exponentialRampToValueAtTime(1250, t + 0.7);
+      var g = c.createGain();
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(0.16, t + 0.16);
+      g.gain.exponentialRampToValueAtTime(0.0005, t + 0.82);
+      src.connect(bp); bp.connect(g); g.connect(master);
+      src.start(t); src.stop(t + 0.85);
+    }
+
+    function paper() {
+      if (!ok()) return;
+      var c = ctx, t = c.currentTime + 0.002;
+      var n = noise(0.3);
+      var src = c.createBufferSource(); src.buffer = n;
+      var hp = c.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 2200;
+      var g = c.createGain();
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(0.1, t + 0.03);
+      g.gain.exponentialRampToValueAtTime(0.02, t + 0.13);
+      g.gain.exponentialRampToValueAtTime(0.0005, t + 0.28);
+      src.connect(hp); hp.connect(g); g.connect(master);
+      src.start(t); src.stop(t + 0.3);
+    }
+
+    function spark() {
+      if (!ok()) return;
+      bell(1760, 0.05, 0.35);
+    }
+
+    return {
+      ensure: ensure,
+      setMuted: function (m) {
+        muted = !!m;
+        if (master) {
+          var c = ensure();
+          if (c) master.gain.setTargetAtTime(muted ? 0 : 0.5, c.currentTime, 0.02);
+        }
+      },
+      moktak: moktak, tick: tick, bell: bell, chime: chime,
+      gong: gong, whoosh: whoosh, paper: paper, spark: spark
+    };
+  })();
+
+  /* ── 공덕 ─────────────────────────────────────────────── */
+  function addMerit(m, b) {
+    S.merit += m;
+    S.meritTotal = (S.meritTotal || 0) + m;
+    S.bok += (b || 0);
+    save();
+    renderStats();
+  }
+
+  /* ── 무대(한옥 신당) 캔버스 ───────────────────────────── */
+  var Scene = (function () {
+    var cv = $('#stage'), g = cv.getContext('2d');
+    var W = 0, H = 0, DPR = 1, stars = [], motes = [], T = 0, last = 0, built = false;
+    var st = { incense: false, candle: true };
+
+    function resize() {
+      var r = cv.getBoundingClientRect();
+      if (!r.width || !r.height) return;
+      DPR = Math.min(2, window.devicePixelRatio || 1);
+      W = Math.round(r.width); H = Math.round(r.height);
+      cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR);
+      g.setTransform(DPR, 0, 0, DPR, 0, 0);
+      build();
+    }
+    function build() {
+      stars = []; motes = []; var i;
+      for (i = 0; i < 58; i++) {
+        stars.push({
+          x: Math.random() * W, y: Math.random() * H * 0.55,
+          r: 0.4 + Math.random() * 1.05, p: Math.random() * 6.283,
+          s: 0.5 + Math.random() * 1.7, a: 0.22 + Math.random() * 0.5
+        });
+      }
+      for (i = 0; i < 24; i++) {
+        motes.push({
+          x: Math.random() * W, y: H * 0.3 + Math.random() * H * 0.65,
+          r: 0.7 + Math.random() * 1.6, v: 4 + Math.random() * 11,
+          p: Math.random() * 6.283, a: 0.16 + Math.random() * 0.42
+        });
+      }
+      built = true;
+    }
+
+    function roofPath(eaveY, ridgeY) {
+      g.beginPath();
+      g.moveTo(W * 0.035, eaveY + H * 0.004);
+      g.bezierCurveTo(W * 0.13, eaveY - H * 0.020, W * 0.20, ridgeY + H * 0.012, W * 0.305, ridgeY);
+      g.lineTo(W * 0.695, ridgeY);
+      g.bezierCurveTo(W * 0.80, ridgeY + H * 0.012, W * 0.87, eaveY - H * 0.020, W * 0.965, eaveY + H * 0.004);
+    }
+
+    function drawHanok(t) {
+      var eaveY = H * 0.578, ridgeY = H * 0.446;
+      var wx0 = W * 0.14, wx1 = W * 0.86, wy0 = eaveY + 2, wy1 = H * 0.815;
+
+      var wg = g.createLinearGradient(0, wy0, 0, wy1);
+      wg.addColorStop(0, '#1D1519'); wg.addColorStop(1, '#0F0A0F');
+      g.fillStyle = wg; g.fillRect(wx0, wy0, wx1 - wx0, wy1 - wy0);
+
+      var pw = W * 0.108, gap = W * 0.042;
+      var total = pw * 3 + gap * 2, sx = W / 2 - total / 2;
+      for (var i = 0; i < 3; i++) {
+        var px = sx + i * (pw + gap);
+        var glow = st.candle ? 1 : 0.34;
+        var lg = g.createLinearGradient(0, wy0 + 14, 0, wy1 - 12);
+        lg.addColorStop(0, 'rgba(255,198,124,' + (0.30 * glow) + ')');
+        lg.addColorStop(1, 'rgba(255,148,68,' + (0.15 * glow) + ')');
+        g.fillStyle = lg;
+        g.fillRect(px, wy0 + 15, pw, wy1 - wy0 - 34);
+        g.strokeStyle = 'rgba(44,26,15,.6)'; g.lineWidth = 1;
+        for (var kk = 1; kk < 4; kk++) {
+          var lx = px + pw * kk / 4;
+          g.beginPath(); g.moveTo(lx, wy0 + 15); g.lineTo(lx, wy1 - 19); g.stroke();
+        }
+        for (var jj = 1; jj < 3; jj++) {
+          var ly = wy0 + 15 + (wy1 - wy0 - 34) * jj / 3;
+          g.beginPath(); g.moveTo(px, ly); g.lineTo(px + pw, ly); g.stroke();
+        }
+        g.strokeStyle = 'rgba(234,203,140,.20)';
+        g.strokeRect(px + 0.5, wy0 + 15.5, pw, wy1 - wy0 - 34);
+      }
+
+      g.fillStyle = '#241519';
+      var pill = [wx0, W * 0.315, W * 0.494, W * 0.673, wx1 - 6];
+      for (var p = 0; p < pill.length; p++) g.fillRect(pill[p], wy0, 6, wy1 - wy0);
+
+      var rg = g.createLinearGradient(0, ridgeY, 0, eaveY);
+      rg.addColorStop(0, '#28202A'); rg.addColorStop(0.5, '#160F18'); rg.addColorStop(1, '#0A070E');
+      roofPath(eaveY, ridgeY);
+      g.lineTo(W * 0.965, eaveY + H * 0.034);
+      g.lineTo(W * 0.035, eaveY + H * 0.034);
+      g.closePath();
+      g.fillStyle = rg; g.fill();
+
+      g.strokeStyle = 'rgba(126,98,72,.28)'; g.lineWidth = 1;
+      for (var n = 1; n <= 4; n++) {
+        var off = n * 7;
+        g.beginPath();
+        g.moveTo(W * 0.055, eaveY + off * 0.22);
+        g.bezierCurveTo(W * 0.14, eaveY - H * 0.014 + off * 0.5, W * 0.22, ridgeY + off, W * 0.315, ridgeY + off);
+        g.lineTo(W * 0.685, ridgeY + off);
+        g.bezierCurveTo(W * 0.78, ridgeY + off, W * 0.86, eaveY - H * 0.014 + off * 0.5, W * 0.945, eaveY + off * 0.22);
+        g.stroke();
+      }
+
+      g.strokeStyle = 'rgba(234,203,140,.24)'; g.lineWidth = 1.2;
+      g.beginPath(); g.moveTo(W * 0.305, ridgeY); g.lineTo(W * 0.695, ridgeY); g.stroke();
+
+      roofPath(eaveY, ridgeY);
+      g.strokeStyle = 'rgba(234,203,140,.30)'; g.lineWidth = 1.4; g.stroke();
+
+      var fg = g.createLinearGradient(0, eaveY, 0, eaveY + H * 0.036);
+      fg.addColorStop(0, '#241A20'); fg.addColorStop(1, '#0C0810');
+      g.fillStyle = fg; g.fillRect(W * 0.035, eaveY + H * 0.006, W * 0.93, H * 0.028);
+      g.fillStyle = 'rgba(234,203,140,.10)';
+      g.fillRect(W * 0.035, eaveY + H * 0.034, W * 0.93, 1);
+
+      g.strokeStyle = 'rgba(234,203,140,.16)'; g.lineWidth = 1;
+      for (var r2 = 0; r2 < 9; r2++) {
+        var rx2 = W * 0.10 + r2 * W * 0.098;
+        g.beginPath(); g.moveTo(rx2, eaveY + H * 0.011); g.lineTo(rx2 + 2, eaveY + H * 0.030); g.stroke();
+      }
+
+      lantern(W * 0.255, eaveY + H * 0.052, 1, t);
+      lantern(W * 0.752, eaveY + H * 0.052, 1.05, t);
+    }
+
+    function lantern(x, y, sc, t) {
+      var fl = 0.86 + Math.sin(t * 2.2 + x) * 0.07;
+      var glow = g.createRadialGradient(x, y, 1, x, y, 48 * sc);
+      glow.addColorStop(0, 'rgba(255,178,88,' + (0.34 * fl) + ')');
+      glow.addColorStop(0.45, 'rgba(255,150,62,' + (0.13 * fl) + ')');
+      glow.addColorStop(1, 'rgba(255,150,62,0)');
+      g.fillStyle = glow;
+      g.beginPath(); g.arc(x, y, 48 * sc, 0, 6.283); g.fill();
+
+      g.strokeStyle = 'rgba(234,203,140,.34)'; g.lineWidth = 1;
+      g.beginPath(); g.moveTo(x, y - 30 * sc); g.lineTo(x, y - 12 * sc); g.stroke();
+
+      var bg = g.createLinearGradient(x - 9 * sc, 0, x + 9 * sc, 0);
+      bg.addColorStop(0, 'rgba(176,52,36,.9)');
+      bg.addColorStop(0.45, '#F08A4C');
+      bg.addColorStop(1, 'rgba(158,44,32,.88)');
+      g.fillStyle = bg;
+      g.beginPath(); g.ellipse(x, y, 9 * sc, 12 * sc, 0, 0, 6.283); g.fill();
+      g.fillStyle = 'rgba(48,18,12,.6)';
+      g.fillRect(x - 6 * sc, y - 13 * sc, 12 * sc, 2.6 * sc);
+      g.fillRect(x - 6 * sc, y + 10.6 * sc, 12 * sc, 2.6 * sc);
+      g.strokeStyle = 'rgba(255,225,180,.35)'; g.lineWidth = 0.8;
+      g.beginPath(); g.ellipse(x, y, 9 * sc, 12 * sc, 0, 0, 6.283); g.stroke();
+    }
+
+    function mountains() {
+      var y1 = H * 0.60;
+      g.beginPath(); g.moveTo(-10, H);
+      g.lineTo(-10, y1);
+      for (var x = -10; x <= W + 10; x += 12) {
+        var y = y1 - Math.abs(Math.sin((x + 40) * 0.013)) * H * 0.10 - Math.sin((x + 40) * 0.034) * H * 0.016;
+        g.lineTo(x, y);
+      }
+      g.lineTo(W + 10, H); g.closePath();
+      g.fillStyle = 'rgba(12,14,26,.92)'; g.fill();
+
+      var y2 = H * 0.68;
+      g.beginPath(); g.moveTo(-10, H);
+      g.lineTo(-10, y2);
+      for (var x2 = -10; x2 <= W + 10; x2 += 11) {
+        var y3 = y2 - Math.abs(Math.sin((x2 + 160) * 0.019)) * H * 0.055 - Math.sin((x2 + 160) * 0.05) * H * 0.010;
+        g.lineTo(x2, y3);
+      }
+      g.lineTo(W + 10, H); g.closePath();
+      g.fillStyle = 'rgba(8,9,18,.95)'; g.fill();
+    }
+
+    function flame(x, y, sc, t) {
+      var fl = 1 + Math.sin(t * 7.1) * 0.07 + Math.sin(t * 11.3) * 0.035;
+      var glow = g.createRadialGradient(x, y - 12 * sc, 2, x, y - 12 * sc, 56 * sc);
+      glow.addColorStop(0, 'rgba(255,168,84,.26)');
+      glow.addColorStop(1, 'rgba(255,150,60,0)');
+      g.fillStyle = glow;
+      g.beginPath(); g.arc(x, y - 12 * sc, 56 * sc, 0, 6.283); g.fill();
+
+      g.save();
+      g.translate(x, y); g.scale(sc, sc * fl);
+      var fg = g.createRadialGradient(0, -9, 1, 0, -9, 15);
+      fg.addColorStop(0, 'rgba(255,251,232,1)');
+      fg.addColorStop(0.32, 'rgba(255,206,124,.96)');
+      fg.addColorStop(0.68, 'rgba(255,148,58,.62)');
+      fg.addColorStop(1, 'rgba(255,120,40,0)');
+      g.fillStyle = fg;
+      g.beginPath(); g.ellipse(0, -9, 7.4, 13.5, 0, 0, 6.283); g.fill();
+      g.fillStyle = 'rgba(255,255,240,.92)';
+      g.beginPath(); g.ellipse(0, -7, 2.4, 5, 0, 0, 6.283); g.fill();
+      g.restore();
+    }
+
+    function candle(x, baseY, t) {
+      g.fillStyle = 'rgba(0,0,0,.4)';
+      g.beginPath(); g.ellipse(x, baseY + 2, 20, 4, 0, 0, 6.283); g.fill();
+      g.fillStyle = '#3E2A18';
+      g.beginPath(); g.ellipse(x, baseY, 16, 4, 0, 0, 6.283); g.fill();
+      g.fillStyle = '#6B4A2A'; g.fillRect(x - 2, baseY - 5, 4, 5);
+
+      var cw = 15, ch = 25;
+      var bg = g.createLinearGradient(x - cw / 2, 0, x + cw / 2, 0);
+      bg.addColorStop(0, '#C6AE83'); bg.addColorStop(0.35, '#FFF6DE'); bg.addColorStop(1, '#BFA57A');
+      g.fillStyle = bg;
+      g.fillRect(x - cw / 2, baseY - 7 - ch, cw, ch);
+      g.fillStyle = 'rgba(255,255,255,.5)';
+      g.fillRect(x - cw / 2 + 1.5, baseY - 7 - ch, 2, ch);
+
+      g.strokeStyle = '#2A2016'; g.lineWidth = 1.4;
+      g.beginPath(); g.moveTo(x, baseY - 7 - ch); g.lineTo(x, baseY - 11 - ch); g.stroke();
+
+      if (st.candle) flame(x, baseY - 12 - ch, 0.74, t);
+    }
+
+    function incense(x, baseY, t) {
+      g.fillStyle = 'rgba(0,0,0,.4)';
+      g.beginPath(); g.ellipse(x, baseY + 2, 22, 4, 0, 0, 6.283); g.fill();
+
+      var bg = g.createLinearGradient(0, baseY - 16, 0, baseY);
+      bg.addColorStop(0, '#93683A'); bg.addColorStop(1, '#3A2716');
+      g.fillStyle = bg;
+      g.beginPath();
+      g.moveTo(x - 20, baseY - 11);
+      g.quadraticCurveTo(x, baseY + 9, x + 20, baseY - 11);
+      g.closePath(); g.fill();
+      g.strokeStyle = 'rgba(234,203,140,.38)'; g.lineWidth = 1.1;
+      g.beginPath(); g.moveTo(x - 20, baseY - 11); g.lineTo(x + 20, baseY - 11); g.stroke();
+
+      var sx = [-5, 0.5, 5.5];
+      for (var i = 0; i < sx.length; i++) {
+        var tx = x + sx[i], ty = baseY - 33 - i * 2;
+        g.strokeStyle = 'rgba(206,178,138,.72)'; g.lineWidth = 1;
+        g.beginPath(); g.moveTo(tx, baseY - 9); g.lineTo(tx + sx[i] * 0.4, ty); g.stroke();
+        if (st.incense) {
+          g.fillStyle = 'rgba(255,142,62,' + (0.7 + Math.sin(t * 4 + i) * 0.25) + ')';
+          g.beginPath(); g.arc(tx + sx[i] * 0.4, ty, 1.5, 0, 6.283); g.fill();
+        }
+      }
+      if (st.incense) smoke(x, baseY - 35, t);
+    }
+
+    function smoke(x, y, t) {
+      g.save();
+      g.lineCap = 'round';
+      for (var i = 0; i < 3; i++) {
+        var ph = i * 2.1;
+        var pts = [];
+        for (var s = 0; s <= 1.001; s += 0.07) {
+          var yy = y - s * H * 0.26;
+          var xx = x + Math.sin(s * 5.4 + t * 0.85 + ph) * (5 + s * 16) + s * 9;
+          pts.push([xx, yy]);
+        }
+        var grd = g.createLinearGradient(0, y, 0, y - H * 0.34);
+        grd.addColorStop(0, 'rgba(236,230,218,' + (0.115 - i * 0.022) + ')');
+        grd.addColorStop(0.55, 'rgba(236,230,218,' + (0.05 - i * 0.012) + ')');
+        grd.addColorStop(1, 'rgba(236,230,218,0)');
+        g.strokeStyle = grd;
+        g.lineWidth = 1.9 - i * 0.4;
+        g.beginPath();
+        g.moveTo(pts[0][0], pts[0][1]);
+        for (var p = 1; p < pts.length; p++) g.lineTo(pts[p][0], pts[p][1]);
+        g.stroke();
+      }
+      g.restore();
+    }
+
+    function draw(now) {
+      if (!built) resize();
+      if (!W || !H) return;
+      var dt = Math.min(0.05, (now - last) / 1000 || 0.016);
+      last = now; T += dt;
+
+      var sky = g.createLinearGradient(0, 0, 0, H);
+      sky.addColorStop(0, '#05070E');
+      sky.addColorStop(0.42, '#0B0F1F');
+      sky.addColorStop(0.70, '#171129');
+      sky.addColorStop(1, '#1C1219');
+      g.fillStyle = sky; g.fillRect(0, 0, W, H);
+
+      var hz = g.createRadialGradient(W * 0.5, H * 0.80, 10, W * 0.5, H * 0.80, W * 0.95);
+      hz.addColorStop(0, 'rgba(255,158,78,.11)');
+      hz.addColorStop(1, 'rgba(255,158,78,0)');
+      g.fillStyle = hz; g.fillRect(0, 0, W, H);
+
+      for (var i = 0; i < stars.length; i++) {
+        var s = stars[i];
+        var a = s.a * (0.55 + 0.45 * Math.sin(T * s.s + s.p));
+        g.fillStyle = 'rgba(246,240,225,' + a.toFixed(3) + ')';
+        g.beginPath(); g.arc(s.x, s.y, s.r, 0, 6.283); g.fill();
+      }
+
+      var mx = W * 0.795, my = H * 0.205, mr = Math.max(15, W * 0.052);
+      var mg = g.createRadialGradient(mx, my, 1, mx, my, mr * 3.6);
+      mg.addColorStop(0, 'rgba(255,240,200,.30)');
+      mg.addColorStop(0.45, 'rgba(255,232,180,.10)');
+      mg.addColorStop(1, 'rgba(255,230,170,0)');
+      g.fillStyle = mg;
+      g.beginPath(); g.arc(mx, my, mr * 3.6, 0, 6.283); g.fill();
+      var mf = g.createRadialGradient(mx - mr * 0.3, my - mr * 0.3, 1, mx, my, mr);
+      mf.addColorStop(0, '#FBF1D6'); mf.addColorStop(1, '#E7D3A6');
+      g.fillStyle = mf;
+      g.beginPath(); g.arc(mx, my, mr, 0, 6.283); g.fill();
+      g.fillStyle = 'rgba(190,165,120,.16)';
+      g.beginPath(); g.arc(mx - mr * 0.25, my + mr * 0.15, mr * 0.18, 0, 6.283); g.fill();
+      g.beginPath(); g.arc(mx + mr * 0.28, my - mr * 0.22, mr * 0.12, 0, 6.283); g.fill();
+
+      mountains();
+      drawHanok(T);
+
+      g.fillStyle = '#0A070B';
+      g.fillRect(0, H * 0.838, W, H * 0.162);
+      var lgd = g.createLinearGradient(0, H * 0.838, 0, H * 0.872);
+      lgd.addColorStop(0, 'rgba(234,203,140,.18)');
+      lgd.addColorStop(1, 'rgba(234,203,140,0)');
+      g.fillStyle = lgd; g.fillRect(0, H * 0.838, W, H * 0.034);
+      g.strokeStyle = 'rgba(234,203,140,.22)'; g.lineWidth = 1;
+      g.beginPath(); g.moveTo(0, H * 0.838); g.lineTo(W, H * 0.838); g.stroke();
+
+      candle(W * 0.275, H * 0.898, T);
+      incense(W * 0.695, H * 0.905, T);
+
+      for (var m = 0; m < motes.length; m++) {
+        var mo = motes[m];
+        mo.y -= mo.v * dt;
+        if (mo.y < H * 0.28) { mo.y = H * 0.95; mo.x = Math.random() * W; }
+        var xx2 = mo.x + Math.sin(T * 0.5 + mo.p) * 7;
+        var aa = mo.a * (0.45 + 0.55 * Math.sin(T * 1.25 + mo.p));
+        if (aa <= 0.02) continue;
+        g.fillStyle = 'rgba(242,216,160,' + aa.toFixed(3) + ')';
+        g.beginPath(); g.arc(xx2, mo.y, mo.r, 0, 6.283); g.fill();
+        g.fillStyle = 'rgba(255,232,186,' + (aa * 0.18).toFixed(3) + ')';
+        g.beginPath(); g.arc(xx2, mo.y, mo.r * 3.2, 0, 6.283); g.fill();
+      }
+
+      var vg = g.createRadialGradient(W / 2, H * 0.52, H * 0.22, W / 2, H * 0.52, H * 0.86);
+      vg.addColorStop(0, 'rgba(0,0,0,0)');
+      vg.addColorStop(1, 'rgba(0,0,0,.52)');
+      g.fillStyle = vg; g.fillRect(0, 0, W, H);
+    }
+
+    return {
+      resize: resize,
+      draw: draw,
+      set: function (k, v) { st[k] = v; },
+      state: st
+    };
+  })();
+
+  /* ── 목탁 캔버스 ───────────────────────────────────────── */
+  var Moktak = (function () {
+    var cv = $('#moktak'), g = cv.getContext('2d');
+    var W = 0, H = 0, DPR = 1, swing = 0, pulse = 0, rings = [], sparks = [], floats = [], last = 0;
+    var onTap = null;
+
+    function resize() {
+      var r = cv.getBoundingClientRect();
+      if (!r.width || !r.height) return;
+      DPR = Math.min(2, window.devicePixelRatio || 1);
+      W = Math.round(r.width); H = Math.round(r.height);
+      cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR);
+      g.setTransform(DPR, 0, 0, DPR, 0, 0);
+    }
+
+    function hit() {
+      swing = 1; pulse = 1;
+      rings.push({ r: 18, a: 0.75 });
+      if (rings.length > 6) rings.shift();
+      for (var i = 0; i < 7; i++) {
+        sparks.push({
+          x: W * 0.46 + (Math.random() - 0.5) * 40,
+          y: H * 0.42 + (Math.random() - 0.5) * 14,
+          vx: (Math.random() - 0.5) * 46,
+          vy: -30 - Math.random() * 50,
+          life: 0.75
+        });
+      }
+      floats.push({ x: W * 0.46, y: H * 0.30, a: 1, dy: -22 });
+      Snd.moktak();
+      try { if (navigator.vibrate) navigator.vibrate(8); } catch (e) {}
+      if (onTap) onTap();
+    }
+
+    function draw(now) {
+      if (!W) resize();
+      if (!W || !H) return;
+      var dt = Math.min(0.05, (now - last) / 1000 || 0.016);
+      last = now;
+      swing *= Math.pow(0.0016, dt);
+      pulse *= Math.pow(0.0022, dt);
+      if (swing < 0.002) swing = 0;
+      if (pulse < 0.002) pulse = 0;
+
+      g.clearRect(0, 0, W, H);
+      var cx = W * 0.46, cy = H * 0.60, rx = W * 0.26, ry = H * 0.20;
+
+      var gl = g.createRadialGradient(cx, cy + ry * 0.2, 8, cx, cy, W * 0.52);
+      gl.addColorStop(0, 'rgba(234,203,140,' + (0.09 + pulse * 0.22) + ')');
+      gl.addColorStop(1, 'rgba(234,203,140,0)');
+      g.fillStyle = gl;
+      g.fillRect(0, 0, W, H);
+
+      g.fillStyle = 'rgba(0,0,0,.38)';
+      g.beginPath(); g.ellipse(cx, cy + ry * 1.20, rx * 1.04, 12, 0, 0, 6.283); g.fill();
+      var cus = g.createLinearGradient(cx, cy + ry * 0.92, cx, cy + ry * 1.22);
+      cus.addColorStop(0, 'rgba(146,44,38,.72)');
+      cus.addColorStop(1, 'rgba(74,20,20,.72)');
+      g.fillStyle = cus;
+      g.beginPath(); g.ellipse(cx, cy + ry * 1.12, rx * 0.84, 10, 0, 0, 6.283); g.fill();
+
+      for (var i = rings.length - 1; i >= 0; i--) {
+        var rg = rings[i];
+        rg.r += 78 * dt; rg.a -= 0.85 * dt;
+        if (rg.a <= 0) { rings.splice(i, 1); continue; }
+        g.strokeStyle = 'rgba(240,220,176,' + rg.a.toFixed(3) + ')';
+        g.lineWidth = 1.6;
+        g.beginPath(); g.ellipse(cx, cy + ry * 0.35, rg.r, rg.r * 0.45, 0, 0, 6.283); g.stroke();
+      }
+
+      g.save();
+      g.translate(cx, cy);
+      var sc = 1 + pulse * 0.045;
+      g.scale(sc, sc);
+
+      g.beginPath();
+      g.moveTo(-rx, ry * 0.25);
+      g.bezierCurveTo(-rx, -ry * 0.95, -rx * 0.25, -ry * 1.16, rx * 0.38, -ry * 0.78);
+      g.bezierCurveTo(rx * 1.02, -ry * 0.45, rx * 1.0, ry * 0.72, rx * 0.12, ry * 1.0);
+      g.bezierCurveTo(-rx * 0.6, ry * 1.2, -rx, ry * 0.85, -rx, ry * 0.25);
+      g.closePath();
+      var bg = g.createLinearGradient(-rx, -ry, rx * 0.8, ry);
+      bg.addColorStop(0, '#986336');
+      bg.addColorStop(0.42, '#613C1F');
+      bg.addColorStop(1, '#301D0E');
+      g.fillStyle = bg; g.fill();
+      g.strokeStyle = 'rgba(234,203,140,.24)'; g.lineWidth = 1.2; g.stroke();
+
+      g.beginPath();
+      g.ellipse(-rx * 0.34, -ry * 0.44, rx * 0.35, ry * 0.17, -0.5, 0, 6.283);
+      g.fillStyle = 'rgba(255,232,192,.13)'; g.fill();
+
+      g.beginPath();
+      g.moveTo(-rx * 0.64, -ry * 0.52);
+      g.bezierCurveTo(-rx * 0.24, -ry * 1.04, rx * 0.40, -ry * 0.98, rx * 0.74, -ry * 0.40);
+      g.bezierCurveTo(rx * 0.34, -ry * 0.74, -rx * 0.20, -ry * 0.80, -rx * 0.64, -ry * 0.52);
+      g.closePath();
+      g.fillStyle = '#130A04'; g.fill();
+      g.strokeStyle = 'rgba(255,214,158,.22)'; g.lineWidth = 1; g.stroke();
+      g.beginPath();
+      g.moveTo(-rx * 0.56, -ry * 0.60);
+      g.bezierCurveTo(-rx * 0.20, -ry * 0.94, rx * 0.34, -ry * 0.90, rx * 0.64, -ry * 0.48);
+      g.strokeStyle = 'rgba(255,226,178,.10)'; g.stroke();
+
+      g.strokeStyle = 'rgba(30,17,8,.45)'; g.lineWidth = 1;
+      g.beginPath(); g.moveTo(-rx * 0.55, ry * 0.15); g.bezierCurveTo(-rx * 0.2, ry * 0.45, rx * 0.3, ry * 0.5, rx * 0.7, ry * 0.2); g.stroke();
+      g.beginPath(); g.moveTo(-rx * 0.62, ry * 0.5); g.bezierCurveTo(-rx * 0.1, ry * 0.8, rx * 0.35, ry * 0.78, rx * 0.72, ry * 0.48); g.stroke();
+      g.restore();
+
+      var px = W * 0.855, py = H * 0.82, len = H * 0.48;
+      var ang = -1.92 - Math.sin(clamp(swing, 0, 1) * Math.PI) * 0.62;
+      var hx = px + Math.cos(ang) * len, hy = py + Math.sin(ang) * len;
+      g.strokeStyle = 'rgba(0,0,0,.35)'; g.lineWidth = 9; g.lineCap = 'round';
+      g.beginPath(); g.moveTo(px + 2, py + 3); g.lineTo(hx + 2, hy + 3); g.stroke();
+      g.strokeStyle = '#8B5A31'; g.lineWidth = 6;
+      g.beginPath(); g.moveTo(px, py); g.lineTo(hx, hy); g.stroke();
+      g.strokeStyle = 'rgba(255,224,178,.2)'; g.lineWidth = 2;
+      g.beginPath(); g.moveTo(px - 1, py - 1); g.lineTo(hx - 1, hy - 1); g.stroke();
+      var hg = g.createRadialGradient(hx - 4, hy - 4, 1, hx, hy, 13);
+      hg.addColorStop(0, '#A8703C'); hg.addColorStop(1, '#5B3618');
+      g.fillStyle = hg;
+      g.beginPath(); g.arc(hx, hy, 11.5, 0, 6.283); g.fill();
+      g.strokeStyle = 'rgba(234,203,140,.28)'; g.lineWidth = 1; g.stroke();
+
+      for (var sp = sparks.length - 1; sp >= 0; sp--) {
+        var q = sparks[sp];
+        q.x += q.vx * dt; q.y += q.vy * dt; q.vy += 90 * dt; q.life -= dt;
+        if (q.life <= 0) { sparks.splice(sp, 1); continue; }
+        g.fillStyle = 'rgba(246,222,170,' + clamp(q.life * 1.4, 0, 1).toFixed(3) + ')';
+        g.beginPath(); g.arc(q.x, q.y, 1.6, 0, 6.283); g.fill();
+      }
+
+      for (var fl = floats.length - 1; fl >= 0; fl--) {
+        var f = floats[fl];
+        f.y += f.dy * dt; f.a -= 1.05 * dt;
+        if (f.a <= 0) { floats.splice(fl, 1); continue; }
+        g.fillStyle = 'rgba(248,228,184,' + f.a.toFixed(3) + ')';
+        g.font = '800 13px ' + '-apple-system,"Noto Sans KR",sans-serif';
+        g.textAlign = 'center';
+        g.fillText('+1 공덕', f.x, f.y);
+      }
+    }
+
+    return { resize: resize, draw: draw, hit: hit, setTap: function (fn) { onTap = fn; } };
+  })();
+
+  /* ── 염주 캔버스 ───────────────────────────────────────── */
+  var Beads = (function () {
+    var cv = $('#beads'), g = cv.getContext('2d');
+    var W = 0, H = 0, DPR = 1;
+    var N = 21, rot = 0, vel = 0, totalDeg = S.spinDeg || 0;
+    var dragging = false, lastAng = 0, downX = 0, downY = 0, moved = 0, pointerId = null;
+    var tickAcc = 0, glow = 0, last = 0, hinted = false;
+    var onRound = null, onTick = null;
+
+    function resize() {
+      var r = cv.getBoundingClientRect();
+      if (!r.width || !r.height) return;
+      DPR = Math.min(2, window.devicePixelRatio || 1);
+      W = Math.round(r.width); H = Math.round(r.height);
+      cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR);
+      g.setTransform(DPR, 0, 0, DPR, 0, 0);
+    }
+    function geom() {
+      return { cx: W / 2, cy: H / 2 + 2, R: Math.min(W, H) * 0.335 };
+    }
+    function addRotation(delta) {
+      rot += delta;
+      var deg = Math.abs(delta) * 57.2958;
+      totalDeg += deg;
+      tickAcc += deg;
+      if (tickAcc > 24) { tickAcc = 0; if (onTick) onTick(); }
+      var done = Math.floor(totalDeg / 360);
+      if (done > S.spins) {
+        var gain = done - S.spins;
+        S.spins = done;
+        glow = 1;
+        if (onRound) onRound(gain);
+      }
+      S.spinDeg = totalDeg;
+      save();
+    }
+    function angleOf(e) {
+      var r = cv.getBoundingClientRect(), gg = geom();
+      return Math.atan2((e.clientY - r.top) - gg.cy, (e.clientX - r.left) - gg.cx);
+    }
+    function norm(a) {
+      while (a > Math.PI) a -= Math.PI * 2;
+      while (a < -Math.PI) a += Math.PI * 2;
+      return a;
+    }
+    function down(e) {
+      if (e.pointerId !== undefined) { pointerId = e.pointerId; try { cv.setPointerCapture(e.pointerId); } catch (er) {} }
+      dragging = true; lastAng = angleOf(e); downX = e.clientX; downY = e.clientY; moved = 0;
+      if (hinted) { var h = $('#beadHint'); if (h) h.classList.add('off'); }
+      hinted = true;
+      e.preventDefault();
+    }
+    function move(e) {
+      if (!dragging) return;
+      var a = angleOf(e);
+      var d = norm(a - lastAng);
+      lastAng = a;
+      moved += Math.abs(e.clientX - downX) + Math.abs(e.clientY - downY);
+      vel = d * 0.85;
+      addRotation(d);
+      e.preventDefault();
+    }
+    function up(e) {
+      if (!dragging) return;
+      dragging = false;
+      if (moved < 6) { vel += 0.09; addRotation(0.35); }
+      if (pointerId !== null) { try { cv.releasePointerCapture(pointerId); } catch (er) {} pointerId = null; }
+      save(true);
+    }
+
+    function draw(now) {
+      if (!W) resize();
+      if (!W || !H) return;
+      var dt = Math.min(0.05, (now - last) / 1000 || 0.016);
+      last = now;
+      if (!dragging && vel) {
+        rot += vel;
+        totalDeg += Math.abs(vel) * 57.2958;
+        var doneSpin = Math.floor(totalDeg / 360);
+        if (doneSpin > S.spins) {
+          var gainSpin = doneSpin - S.spins;
+          S.spins = doneSpin;
+          glow = 1;
+          if (onRound) onRound(gainSpin);
+        }
+        S.spinDeg = totalDeg;
+        vel *= 0.955;
+        if (Math.abs(vel) < 0.0004) vel = 0;
+      }
+      if (glow > 0) glow = Math.max(0, glow - dt * 1.3);
+
+      var gg = geom(), cx = gg.cx, cy = gg.cy, R = gg.R;
+      g.clearRect(0, 0, W, H);
+
+      var halo = g.createRadialGradient(cx, cy, R * 0.5, cx, cy, R * 1.55);
+      halo.addColorStop(0, 'rgba(234,203,140,' + (0.05 + glow * 0.12) + ')');
+      halo.addColorStop(1, 'rgba(234,203,140,0)');
+      g.fillStyle = halo; g.fillRect(0, 0, W, H);
+
+      g.strokeStyle = 'rgba(234,203,140,.10)'; g.lineWidth = 2;
+      g.beginPath(); g.arc(cx, cy, R, 0, 6.283); g.stroke();
+
+      var prog = (totalDeg % 360) / 360;
+      g.strokeStyle = 'rgba(240,215,160,.55)'; g.lineWidth = 2.6; g.lineCap = 'round';
+      g.beginPath(); g.arc(cx, cy, R + 15, -Math.PI / 2, -Math.PI / 2 + prog * 6.283); g.stroke();
+
+      var step = 6.283 / N;
+      for (var i = 0; i < N; i++) {
+        var a = rot + i * step + Math.PI / 2;
+        var bx = cx + Math.cos(a) * R, by = cy + Math.sin(a) * R;
+        var guru = (i === 0);
+        var br = guru ? 10.4 : 7.4;
+        var bg = g.createRadialGradient(bx - br * 0.36, by - br * 0.42, br * 0.12, bx, by, br * 1.15);
+        bg.addColorStop(0, '#CB9660'); bg.addColorStop(0.5, '#7C4B24'); bg.addColorStop(1, '#371F0E');
+        g.fillStyle = bg;
+        g.beginPath(); g.arc(bx, by, br, 0, 6.283); g.fill();
+        if (guru) {
+          g.strokeStyle = 'rgba(242,214,160,.8)'; g.lineWidth = 1.6; g.stroke();
+          g.strokeStyle = '#B23A2E'; g.lineWidth = 2;
+          g.beginPath(); g.moveTo(bx, by + br - 1); g.lineTo(bx, by + br + 17); g.stroke();
+          g.fillStyle = '#B23A2E';
+          g.beginPath();
+          g.moveTo(bx - 4, by + br + 15); g.lineTo(bx + 4, by + br + 15); g.lineTo(bx, by + br + 25);
+          g.closePath(); g.fill();
+        }
+      }
+
+      g.textAlign = 'center';
+      g.fillStyle = 'rgba(248,232,196,.92)';
+      g.font = '800 26px -apple-system,"Noto Sans KR",sans-serif';
+      g.fillText(String(S.spins), cx, cy + 4);
+      g.fillStyle = 'rgba(190,178,158,.8)';
+      g.font = '700 9.5px -apple-system,"Noto Sans KR",sans-serif';
+      g.fillText('바퀴', cx, cy + 20);
+      g.fillStyle = 'rgba(160,150,134,.72)';
+      g.font = '600 8.5px -apple-system,"Noto Sans KR",sans-serif';
+      g.fillText('한 바퀴 = 공덕 3', cx, cy + 36);
+    }
+
+    function init() {
+      cv.addEventListener('pointerdown', down);
+      cv.addEventListener('pointermove', move);
+      cv.addEventListener('pointerup', up);
+      cv.addEventListener('pointercancel', up);
+      cv.addEventListener('touchstart', function (e) { if (e.cancelable) e.preventDefault(); }, { passive: false });
+    }
+    return {
+      resize: resize, draw: draw, init: init,
+      setHandlers: function (round, tick) { onRound = round; onTick = tick; },
+      resetProgress: function () { totalDeg = 0; rot = 0; vel = 0; },
+      pct: function () { return (totalDeg % 360) / 360; }
+    };
+  })();
+
+  /* ── 리워드 광고 훅 (토스 미니앱 이식 지점) ───────────── */
+  /*
+     지금은 웹앱이므로 3초 기원 연출이 곧 게이트입니다.
+     앱인토스로 옮길 때 이 객체만 바꾸면 됩니다.
+
+       import { loadFullScreenAd, showFullScreenAd } from '@apps-in-toss/web-framework';
+       loadFullScreenAd({ options:{ adGroupId }, onEvent, onError });
+       showFullScreenAd({ options:{ adGroupId }, onEvent:{ userEarnedReward, dismissed } });
+
+     웹앱과 동일하게 '리워드 지급 후 부적 생성' 순서를 지키고,
+     광고 로드 실패 시에는 사용자를 막지 않고 시뮬레이션으로 대체합니다.
+  */
+  var RewardAd = {
+    supported: function () {
+      var ext = window.__BOKCHAE_REWARD_AD__;
+      return !!(ext && typeof ext.isSupported === 'function' && ext.isSupported());
+    },
+    open: function () {
+      var ext = window.__BOKCHAE_REWARD_AD__;
+      if (this.supported() && ext && typeof ext.show === 'function') {
+        return Promise.resolve(ext.show());
+      }
+      return Promise.resolve('web');
+    }
+  };
+
+  /* ── 오늘의 부적 생성 ─────────────────────────────────── */
+  function hashSeed(str) {
+    var h = 2166136261 >>> 0;
+    for (var i = 0; i < str.length; i++) {
+      h ^= str.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+    return h >>> 0;
+  }
+  function rng(a) {
+    return function () {
+      a |= 0; a = a + 0x6D2B79F5 | 0;
+      var t = Math.imul(a ^ a >>> 15, 1 | a);
+      t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+      return ((t ^ t >>> 14) >>> 0) / 4294967296;
+    };
+  }
+
+  var TIMES = ['오전 7시 ~ 9시', '오전 9시 ~ 11시', '오후 1시 ~ 3시', '오후 3시 ~ 5시', '저녁 7시 ~ 9시', '밤 9시 ~ 11시'];
+  var COLORS = [
+    { n: '금빛 노랑', c: '#E8B93C' },
+    { n: '쪽빛 남색', c: '#3A5A9A' },
+    { n: '주홍 붉은색', c: '#C4483C' },
+    { n: '한지 미색', c: '#EADFC4' },
+    { n: '솔잎 초록', c: '#4C7A4A' },
+    { n: '복숭아 분홍', c: '#E39A8B' },
+    { n: '먹빛 검정', c: '#31303A' }
+  ];
+  var RX = [
+    '오늘은 미뤄 둔 견적서 한 장을 먼저 보내 보세요. 답장이 생각보다 빨리 올 수 있는 날입니다.',
+    '새로 만든 앱이나 글을 한 곳에만 올려도 좋아요. 첫 반응이 다음 아이디어를 데려옵니다.',
+    '오늘은 단가를 조금 올려 적어 보세요. 부르는 값이 협상의 시작점이 됩니다.',
+    '거절할 일은 오늘 정리해 두세요. 비워 낸 시간이 새 일을 받는 자리가 됩니다.',
+    '오래 미뤄 둔 정산을 확인하기 좋은 날이에요. 들어올 돈부터 챙기면 마음이 가벼워집니다.',
+    '누군가에게 먼저 물어보세요. 혼자 고민하던 일이 한 통의 메시지로 풀릴 수 있습니다.',
+    '오늘 만든 결과물 하나를 그대로 올려 보세요. 완벽보다 공개가 먼저입니다.',
+    '작은 지출 하나를 줄이고 그만큼을 부업 씨앗 자금으로 옮겨 보세요.',
+    '가격표와 소개 문장을 한 번만 다듬어 보세요. 같은 물건도 다르게 보입니다.',
+    '오늘은 새 일을 벌이기보다 하던 일을 끝내는 쪽이 이득이에요. 마무리가 다음 문을 엽니다.',
+    '고마웠던 고객에게 짧은 안부를 보내 보세요. 재구매는 그런 인사에서 시작됩니다.',
+    '장부를 10분만 들여다보세요. 어디서 새는지 보이면 바로 한 칸 줄일 수 있어요.',
+    '오늘 떠오른 아이디어는 메모만 해 두세요. 내일 다시 볼 때 살아 있는 것만 남습니다.',
+    '큰 결정은 하루 미뤄도 괜찮아요. 대신 작은 실행 하나는 오늘 끝내 보세요.',
+    '잘 팔린 이유를 한 줄로 적어 보세요. 그 한 줄이 다음 상품의 설계도가 됩니다.',
+    '오늘은 몸을 먼저 챙기세요. 밤 작업의 효율은 컨디션에서 갈립니다.'
+  ];
+  function gradeFor(n) {
+    if (n >= 92) return '복채가 크게 트이는 날';
+    if (n >= 84) return '기운이 트이는 날';
+    if (n >= 76) return '한 걸음 나아가는 날';
+    return '차분히 쌓아 가는 날';
+  }
+  function buildTalisman() {
+    var day = todayKey();
+    var r = rng(hashSeed(S.seed + '|' + day));
+    var base = 64 + Math.floor(r() * 33);
+    var bonus = S.merit >= 30 ? 3 : 0;
+    var total = Math.min(99, base + bonus);
+    var time = TIMES[Math.floor(r() * TIMES.length)];
+    var color = COLORS[Math.floor(r() * COLORS.length)];
+    var num = 1 + Math.floor(r() * 9);
+    var rx = RX[Math.floor(r() * RX.length)];
+    return {
+      day: day, score: base, bonus: bonus, total: total,
+      time: time, color: color.n, colorHex: color.c, num: num,
+      rx: rx, grade: gradeFor(total)
+    };
+  }
+
+  /* ── 화면 갱신 ────────────────────────────────────────── */
+  function renderStats() {
+    $('#meritVal').textContent = String(S.merit);
+    $('#bokVal').textContent = String(S.bok);
+    var pct = clamp(Math.round(S.merit / 30 * 100), 0, 100);
+    $('#gaugeVal').textContent = pct + '%';
+    $('#gaugeBar').style.width = pct + '%';
+    $('#tapCnt').textContent = '오늘 ' + S.taps + '번';
+    $('#spinCnt').textContent = S.spins + '바퀴';
+    $('#wishCnt').textContent = S.wishes.length + '장';
+    var fb = (S.incenseDay === S.day ? 1 : 0) + (S.candleDay === S.day ? 1 : 0);
+    $('#fireCnt').textContent = fb + ' / 2';
+    $('#talisGaugeTxt').textContent = Math.min(S.merit, 30) + ' / 30';
+    $('#talisGaugeBar').style.width = pct + '%';
+    $('#mhint').innerHTML = pct >= 100
+      ? '기운이 가득 찼어요 · 오늘 부적에 <b>+3 보정</b>이 붙습니다'
+      : '공덕 <b>30</b>을 채우면 오늘 부적에 <b>+3 보정</b>이 붙어요';
+    var sub = $('#stageSub');
+    if (sub) {
+      if (S.taps || S.spins || S.wishes.length) {
+        sub.textContent = '오늘 목탁 ' + S.taps + '번 · 염주 ' + S.spins + '바퀴 · 소원지 ' + S.wishes.length + '장';
+      } else {
+        sub.textContent = '목탁을 두드리고 소원지를 걸어 보세요';
+      }
+    }
+    var rb = $('#ringBar'), rt = $('#ringTxt');
+    if (rb && rt) {
+      var rp = Beads.pct();
+      rb.style.width = Math.round(rp * 100) + '%';
+      rt.textContent = '한 바퀴까지 ' + Math.round(rp * 100) + '%';
+    }
+  }
+
+  function applyFireUI() {
+    $('#incenseTg').setAttribute('aria-pressed', S.incense ? 'true' : 'false');
+    $('#incenseCard').setAttribute('aria-pressed', S.incense ? 'true' : 'false');
+    $('#incenseTg').setAttribute('aria-label', S.incense ? '향 끄기' : '향 피우기');
+    $('#incenseState').textContent = S.incense ? '피우는 중' : '꺼짐';
+    $('#candleTg').setAttribute('aria-pressed', S.candle ? 'true' : 'false');
+    $('#candleCard').setAttribute('aria-pressed', S.candle ? 'true' : 'false');
+    $('#candleTg').setAttribute('aria-label', S.candle ? '촛불 끄기' : '촛불 켜기');
+    $('#candleState').textContent = S.candle ? '켜짐' : '꺼짐';
+    Scene.set('incense', S.incense);
+    Scene.set('candle', S.candle);
+  }
+
+  function updateTalis() {
+    var done = S.talis && S.talis.day === S.day;
+    $('#talisIdle').hidden = !!done;
+    $('#talisDone').hidden = !done;
+    if (done) {
+      $('#talisMiniScore').innerHTML = S.talis.total + '<span> / 100</span>';
+    }
+  }
+
+  /* ── 소원지 ───────────────────────────────────────────── */
+  function renderWishes() {
+    var wrap = $('#wishPapers');
+    wrap.innerHTML = '';
+    S.wishes.forEach(function (w) {
+      var d = document.createElement('div');
+      d.className = 'wp';
+      var str = document.createElement('i');
+      str.className = 'str';
+      var tag = document.createElement('div');
+      tag.className = 'tag';
+      tag.textContent = w.text;
+      var seal = document.createElement('span');
+      seal.className = 'seal';
+      seal.textContent = '願';
+      tag.appendChild(seal);
+      var del = document.createElement('button');
+      del.className = 'del';
+      del.type = 'button';
+      del.setAttribute('aria-label', '소원지 내리기');
+      del.setAttribute('data-id', w.id);
+      del.innerHTML = '<svg><use href="#i-close"/></svg>';
+      d.appendChild(str); d.appendChild(tag); d.appendChild(del);
+      wrap.appendChild(d);
+    });
+    $('#wishEmpty').hidden = S.wishes.length > 0;
+    wrap.hidden = S.wishes.length === 0;
+  }
+
+  function addWish(text) {
+    text = String(text || '').replace(/\s+/g, ' ').trim();
+    if (!text) { toast('소원을 한 줄 적어 주세요'); return; }
+    if (text.length > 40) text = text.slice(0, 40);
+    if (S.wishes.length >= 8) { toast('소원줄은 8장까지 걸 수 있어요'); return; }
+    S.wishes.push({ id: 'w' + Date.now().toString(36), text: text, ts: Date.now() });
+    save(true);
+    renderWishes();
+    renderStats();
+    Snd.paper();
+    addMerit(5, 2);
+    toast('소원지를 걸었어요 · 공덕 +5');
+    var wrap = $('#wishPapers');
+    if (wrap) wrap.scrollLeft = wrap.scrollWidth;
+  }
+
+  function removeWish(id) {
+    var before = S.wishes.length;
+    S.wishes = S.wishes.filter(function (w) { return w.id !== id; });
+    if (S.wishes.length === before) return;
+    save(true);
+    renderWishes();
+    renderStats();
+    toast('소원지를 조용히 내렸어요');
+  }
+
+  /* ── 토스트 ───────────────────────────────────────────── */
+  var toastTimer = 0;
+  function toast(msg) {
+    var el = $('#toast');
+    $('#toastText').textContent = msg;
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.classList.remove('show'); }, 2400);
+  }
+
+  /* ── 의식 동작 ────────────────────────────────────────── */
+  function onMoktakTap() {
+    S.taps += 1;
+    addMerit(1, 1);
+    save();
+  }
+  function onBeadRound(gain) {
+    addMerit(3 * gain, 1 * gain);
+    Snd.bell(660, 0.1, 1.2);
+    toast('한 바퀴 · 공덕 +' + (3 * gain) + ' · 복채 +' + (1 * gain));
+    renderStats();
+  }
+  function toggleIncense() {
+    S.incense = !S.incense;
+    Scene.set('incense', S.incense);
+    if (S.incense) {
+      Snd.whoosh();
+      if (S.incenseDay !== S.day) {
+        S.incenseDay = S.day;
+        addMerit(2, 1);
+        toast('향을 올렸어요 · 공덕 +2');
+      }
+    }
+    applyFireUI(); renderStats(); save(true);
+  }
+  function toggleCandle() {
+    S.candle = !S.candle;
+    Scene.set('candle', S.candle);
+    if (S.candle) {
+      Snd.spark();
+      if (S.candleDay !== S.day) {
+        S.candleDay = S.day;
+        addMerit(2, 1);
+        toast('촛불을 밝혔어요 · 공덕 +2');
+      }
+    }
+    applyFireUI(); renderStats(); save(true);
+  }
+
+  /* ── 부적 열기 / 모달 ─────────────────────────────────── */
+  var riteTimer = 0, riteStep = 0, lastFocus = null;
+
+  function openRite() {
+    if (S.talis && S.talis.day === S.day) { showResult(S.talis, true); return; }
+    lastFocus = document.activeElement;
+    var rite = $('#rite');
+    rite.hidden = false;
+    $('#pray').hidden = false;
+    $('#resultWrap').hidden = true;
+    $('#riteNum').textContent = '3';
+    $('#riteBar').style.width = '0%';
+    Snd.ensure();
+    clearInterval(riteTimer);
+    riteStep = 0;
+    riteTimer = setInterval(function () {
+      riteStep += 1;
+      if (riteStep < 3) {
+        $('#riteNum').textContent = String(3 - riteStep);
+        $('#riteBar').style.width = Math.round(riteStep / 3 * 100) + '%';
+      } else {
+        clearInterval(riteTimer);
+        $('#riteBar').style.width = '100%';
+        finishRite();
+      }
+    }, 1000);
+  }
+
+  function finishRite() {
+    RewardAd.open().then(function (outcome) {
+      if (outcome === 'canceled') {
+        closeRite();
+        toast('기원을 끝까지 마쳐야 부적이 열려요');
+        return;
+      }
+      var tal = buildTalisman();
+      S.talis = tal;
+      save(true);
+      updateTalis();
+      showResult(tal, false);
+      Snd.chime();
+      setTimeout(function () { Snd.gong(); }, 240);
+    }).catch(function () {
+      var tal = buildTalisman();
+      S.talis = tal; save(true); updateTalis(); showResult(tal, false);
+    });
+  }
+
+  function showResult(tal, revisit) {
+    $('#pray').hidden = true;
+    $('#resultWrap').hidden = false;
+    $('#rite').hidden = false;
+    $('#resDate').textContent = fmtDot(tal.day);
+    $('#resScore').innerHTML = tal.total + '<span>/100</span>';
+    $('#resRing').style.setProperty('--p', String(tal.total));
+    $('#resGrade').textContent = tal.grade;
+    $('#resTime').textContent = tal.time;
+    $('#resColor').textContent = tal.color;
+    $('#resSw').style.background = tal.colorHex;
+    $('#resNum').textContent = String(tal.num);
+    $('#resRx').textContent = tal.rx;
+    $('#resBonus').textContent = tal.bonus > 0 ? '공덕 보정 +' + tal.bonus : '공덕 보정 없음 · 공덕 30을 채우면 +3';
+  }
+
+  function closeRite() {
+    clearInterval(riteTimer);
+    $('#rite').hidden = true;
+    if (lastFocus && lastFocus.focus) { try { lastFocus.focus(); } catch (e) {} }
+  }
+
+  /* ── 부적 PNG 저장 ────────────────────────────────────── */
+  function wrapText(g, text, x, y, maxW, lh, maxLines) {
+    var chars = String(text).split('');
+    var line = '', lines = [];
+    for (var i = 0; i < chars.length; i++) {
+      var test = line + chars[i];
+      if (g.measureText(test).width > maxW && line) {
+        lines.push(line);
+        line = chars[i];
+        if (lines.length === maxLines - 1) {
+          line = line + chars.slice(i + 1).join('');
+          break;
+        }
+      } else {
+        line = test;
+      }
+    }
+    if (line) lines.push(line);
+    if (lines.length > maxLines) {
+      lines = lines.slice(0, maxLines);
+      var lastLine = lines[maxLines - 1];
+      while (lastLine.length > 1 && g.measureText(lastLine + '…').width > maxW) lastLine = lastLine.slice(0, -1);
+      lines[maxLines - 1] = lastLine + '…';
+    }
+    for (var k = 0; k < lines.length; k++) g.fillText(lines[k], x, y + k * lh);
+    return lines.length;
+  }
+
+  function savePng() {
+    var tal = S.talis;
+    if (!tal) { toast('먼저 오늘의 부적을 열어 주세요'); return; }
+    var W = 1080, H = 1350;
+    var c = document.createElement('canvas');
+    c.width = W; c.height = H;
+    var g = c.getContext('2d');
+    var F = '"Noto Sans CJK KR","Noto Sans KR","Apple SD Gothic Neo",-apple-system,sans-serif';
+
+    var bg = g.createLinearGradient(0, 0, W * 0.4, H);
+    bg.addColorStop(0, '#FAF2DF');
+    bg.addColorStop(0.55, '#F3E6C8');
+    bg.addColorStop(1, '#E7D3AA');
+    g.fillStyle = bg; g.fillRect(0, 0, W, H);
+
+    var rr = rng(hashSeed('paper' + tal.day));
+    for (var i = 0; i < 900; i++) {
+      var px = rr() * W, py = rr() * H;
+      g.fillStyle = 'rgba(150,110,55,' + (0.02 + rr() * 0.05) + ')';
+      g.fillRect(px, py, 1 + rr() * 2, 1 + rr() * 2);
+    }
+    var glow = g.createRadialGradient(W * 0.5, H * 0.18, 40, W * 0.5, H * 0.18, W * 0.9);
+    glow.addColorStop(0, 'rgba(255,252,240,.75)');
+    glow.addColorStop(1, 'rgba(255,252,240,0)');
+    g.fillStyle = glow; g.fillRect(0, 0, W, H);
+
+    g.strokeStyle = '#B08A4A'; g.lineWidth = 4; g.strokeRect(38, 38, W - 76, H - 76);
+    g.strokeStyle = 'rgba(150,105,45,.32)'; g.lineWidth = 2; g.strokeRect(58, 58, W - 116, H - 116);
+
+    g.textAlign = 'center';
+    g.fillStyle = '#6B4A1E';
+    g.font = '800 46px ' + F;
+    g.fillText('오늘의 황금 부적', W / 2, 148);
+    g.fillStyle = '#8A7350';
+    g.font = '600 26px ' + F;
+    g.fillText(fmtDot(tal.day) + ' · 부업·대박 복채방', W / 2, 192);
+
+    g.fillStyle = '#C4483C';
+    g.fillRect(W / 2 - 46, 214, 92, 3);
+
+    var sealX = 126, sealY = 262, sealW = 158, sealH = 236;
+    var sg = g.createLinearGradient(sealX, sealY, sealX + sealW, sealY + sealH);
+    sg.addColorStop(0, '#D9564A'); sg.addColorStop(1, '#A32E26');
+    g.fillStyle = sg;
+    g.fillRect(sealX, sealY, sealW, sealH);
+    g.strokeStyle = 'rgba(255,228,208,.55)'; g.lineWidth = 3;
+    g.strokeRect(sealX + 6, sealY + 6, sealW - 12, sealH - 12);
+    g.fillStyle = '#FFF3E7';
+    g.font = '700 118px "Noto Serif CJK KR","Noto Serif KR",serif';
+    g.fillText('財', sealX + sealW / 2, sealY + 128);
+    g.font = '700 22px ' + F;
+    g.fillText('복 채', sealX + sealW / 2, sealY + 196);
+
+    var cxp = 742, cyp = 384, rad = 118;
+    g.beginPath(); g.arc(cxp, cyp, rad, 0, 6.283);
+    g.fillStyle = 'rgba(140,100,45,.12)'; g.fill();
+    g.lineWidth = 20; g.strokeStyle = 'rgba(140,100,45,.14)';
+    g.beginPath(); g.arc(cxp, cyp, rad - 10, 0, 6.283); g.stroke();
+    g.strokeStyle = '#B07A16'; g.lineCap = 'round';
+    g.beginPath();
+    g.arc(cxp, cyp, rad - 10, -Math.PI / 2, -Math.PI / 2 + (tal.total / 100) * 6.283);
+    g.stroke();
+    g.fillStyle = '#5A3A12';
+    g.font = '800 100px ' + F;
+    g.fillText(String(tal.total), cxp, cyp + 18);
+    g.fillStyle = '#9A7C4E';
+    g.font = '700 24px ' + F;
+    g.fillText('/ 100', cxp, cyp + 58);
+    g.fillStyle = '#8A7350';
+    g.font = '700 24px ' + F;
+    g.fillText('오늘의 재물운', cxp, cyp + rad + 32);
+    g.fillStyle = '#4A3110';
+    g.font = '800 38px ' + F;
+    g.fillText(tal.grade, cxp, cyp + rad + 84);
+
+    var ry = 678;
+    g.lineWidth = 2;
+    var rows = [
+      ['행운의 시간', tal.time],
+      ['행운의 색', tal.color],
+      ['행운의 숫자', String(tal.num)]
+    ];
+    for (var r = 0; r < rows.length; r++) {
+      var yy = ry + r * 66;
+      g.strokeStyle = 'rgba(150,105,45,.18)';
+      g.beginPath(); g.moveTo(130, yy - 32); g.lineTo(W - 130, yy - 32); g.stroke();
+      g.textAlign = 'left';
+      g.fillStyle = '#8A7350'; g.font = '600 28px ' + F;
+      g.fillText(rows[r][0], 150, yy + 8);
+      g.textAlign = 'right';
+      g.fillStyle = '#3E2C12'; g.font = '800 30px ' + F;
+      if (r === 1) {
+        var tw = g.measureText(rows[r][1]).width;
+        g.beginPath(); g.arc(W - 150 - tw - 20, yy - 2, 9, 0, 6.283);
+        g.fillStyle = tal.colorHex; g.fill();
+        g.strokeStyle = 'rgba(80,50,10,.28)'; g.lineWidth = 1.5; g.stroke();
+        g.fillStyle = '#3E2C12';
+      }
+      g.fillText(rows[r][1], W - 150, yy + 8);
+    }
+    g.strokeStyle = 'rgba(150,105,45,.18)';
+    g.beginPath(); g.moveTo(130, ry + 3 * 66 - 32); g.lineTo(W - 130, ry + 3 * 66 - 32); g.stroke();
+
+    var bx = 96, by = 886, bw = W - 192, bh = 205;
+    g.fillStyle = 'rgba(160,90,40,.09)';
+    g.fillRect(bx, by, bw, bh);
+    g.strokeStyle = 'rgba(160,90,40,.22)'; g.lineWidth = 2;
+    g.strokeRect(bx, by, bw, bh);
+    g.textAlign = 'left';
+    g.fillStyle = '#A8622A'; g.font = '800 22px ' + F;
+    g.fillText('부 업 처 방 전', bx + 30, by + 44);
+    g.fillStyle = '#3B2A14'; g.font = '600 30px ' + F;
+    wrapText(g, tal.rx, bx + 30, by + 100, bw - 60, 46, 3);
+
+    g.textAlign = 'right';
+    g.fillStyle = '#8A6A2A'; g.font = '700 24px ' + F;
+    g.fillText(tal.bonus > 0 ? '공덕 보정 +' + tal.bonus : '공덕 보정 없음', W - 130, 1148);
+
+    g.textAlign = 'center';
+    g.strokeStyle = 'rgba(150,105,45,.25)'; g.lineWidth = 2;
+    g.beginPath(); g.moveTo(150, 1190); g.lineTo(W - 150, 1190); g.stroke();
+    g.fillStyle = '#6B4A1E'; g.font = '800 26px ' + F;
+    g.fillText('부업·대박 복채방 · 리치킹덤', W / 2, 1238);
+    g.fillStyle = '#8A7350'; g.font = '600 20px ' + F;
+    g.fillText('재미로 보는 오락용 콘텐츠이며 실제 수익을 보장하지 않습니다', W / 2, 1278);
+
+    var url = '';
+    try {
+      url = c.toDataURL('image/png');
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = 'bokchae-talisman-' + tal.day + '.png';
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(function () {
+        try { document.body.removeChild(a); } catch (e) {}
+      }, 1200);
+      toast('황금 부적을 PNG로 저장했어요');
+      Snd.spark();
+    } catch (e) {
+      toast('저장이 막혔어요 · 화면을 길게 눌러 저장해 주세요');
+    }
+  }
+
+  /* ── 탭 · 무드 ────────────────────────────────────────── */
+  function selectTab(name) {
+    $$('.tab').forEach(function (b) {
+      var on = b.getAttribute('data-tab') === name;
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    $$('[role="tabpanel"]').forEach(function (p) {
+      p.hidden = p.id !== 'pane-' + name;
+    });
+    if (name === 'moktak') Moktak.resize();
+    if (name === 'beads') Beads.resize();
+  }
+
+  function applyMute() {
+    var btn = $('#muteBtn');
+    btn.setAttribute('aria-pressed', S.muted ? 'true' : 'false');
+    btn.setAttribute('aria-label', S.muted ? '소리 켜기' : '소리 끄기');
+    btn.querySelector('use').setAttribute('href', S.muted ? '#i-mute' : '#i-sound');
+    Snd.setMuted(S.muted);
+  }
+
+  /* ── deed.page 배지 여백 ──────────────────────────────── */
+  /* 무료 플랜 배지는 deed.page가 </body> 앞에 실제 링크 앵커로 넣어 준다.
+     앵커의 aria-label / href 로 감지해 하단 여백과 토스트를 36px 올린다. */
+  function watchBadge() {
+    var apply = function () {
+      var on = !!document.querySelector('a[aria-label="Published with deed.page"],a[href^="https://deed.page/?ref=badge"]');
+      document.body.classList.toggle('deed-badge', on);
+      document.documentElement.style.setProperty('--badge', on ? '36px' : '0px');
+    };
+    apply();
+    try {
+      new MutationObserver(apply).observe(document.body, { childList: true, subtree: true });
+    } catch (e) {}
+    setInterval(apply, 1500);
+  }
+
+  /* ── 초기화 ───────────────────────────────────────────── */
+  function init() {
+    rollDay();
+
+    var now = new Date();
+    $('#stageDate').textContent = fmtKo(now);
+    $('#hdrSub').textContent = ganji(now.getFullYear()) + ' · 달빛 아래 신당';
+
+    Snd.setMuted(S.muted);
+    applyMute();
+    applyFireUI();
+    renderWishes();
+    renderStats();
+    updateTalis();
+
+    Moktak.setTap(onMoktakTap);
+    Beads.setHandlers(onBeadRound, function () { Snd.tick(); });
+    Beads.init();
+
+    Scene.resize();
+    Moktak.resize();
+    Beads.resize();
+    window.addEventListener('resize', function () {
+      Scene.resize(); Moktak.resize(); Beads.resize();
+    });
+    window.addEventListener('orientationchange', function () {
+      setTimeout(function () { Scene.resize(); Moktak.resize(); Beads.resize(); }, 350);
+    });
+
+    function loop(ts) {
+      if (!document.hidden) {
+        Scene.draw(ts);
+        if (!$('#pane-moktak').hidden) Moktak.draw(ts);
+        if (!$('#pane-beads').hidden) Beads.draw(ts);
+      }
+      requestAnimationFrame(loop);
+    }
+    requestAnimationFrame(loop);
+
+    /* 탭 */
+    $$('.tab').forEach(function (b) {
+      b.addEventListener('click', function () {
+        selectTab(b.getAttribute('data-tab'));
+        if (b.getAttribute('data-tab') === 'beads') {
+          var h = $('#beadHint'); if (h) h.classList.remove('off');
+        }
+      });
+    });
+
+    /* 목탁 */
+    var mk = $('#moktak');
+    mk.addEventListener('pointerdown', function (e) { e.preventDefault(); Moktak.hit(); });
+    mk.addEventListener('touchstart', function (e) { if (e.cancelable) e.preventDefault(); }, { passive: false });
+
+    /* 향 · 촛불 */
+    $('#incenseTg').addEventListener('click', toggleIncense);
+    $('#incenseCard').addEventListener('click', toggleIncense);
+    $('#candleTg').addEventListener('click', toggleCandle);
+    $('#candleCard').addEventListener('click', toggleCandle);
+
+    /* 소원지 */
+    $('#wishAdd').addEventListener('click', function () {
+      var v = $('#wishInput').value;
+      addWish(v);
+      if (!S.wishes.length || S.wishes.length < 8) $('#wishInput').value = '';
+    });
+    $('#wishInput').addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') { e.preventDefault(); addWish($('#wishInput').value); $('#wishInput').value = ''; $('#wishInput').blur(); }
+    });
+    $$('.preset').forEach(function (p) {
+      p.addEventListener('click', function () {
+        $('#wishInput').value = p.getAttribute('data-wish');
+        $('#wishInput').focus();
+      });
+    });
+    $('#wishPapers').addEventListener('click', function (e) {
+      var b = e.target.closest('.del');
+      if (b) removeWish(b.getAttribute('data-id'));
+    });
+
+    /* 부적 */
+    $('#openTalis').addEventListener('click', openRite);
+    $('#reopenTalis').addEventListener('click', openRite);
+    $('#jumpTalis').addEventListener('click', function () {
+      $('#talisSec').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+    $('#resClose').addEventListener('click', closeRite);
+    $('#savePng').addEventListener('click', savePng);
+    $('#rite').addEventListener('click', function (e) {
+      if (e.target === $('#rite') && !$('#resultWrap').hidden) closeRite();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !$('#rite').hidden) {
+        if (!$('#resultWrap').hidden) closeRite();
+      }
+    });
+
+    /* 무음 */
+    $('#muteBtn').addEventListener('click', function () {
+      S.muted = !S.muted;
+      if (!S.muted) Snd.ensure();
+      applyMute();
+      save(true);
+      toast(S.muted ? '소리를 껐어요' : '소리를 켰어요');
+    });
+
+    /* 첫 터치에서 오디오 준비 */
+    document.addEventListener('pointerdown', function () { Snd.ensure(); }, { once: true });
+
+    /* 자정 지나면 오늘 값 초기화 */
+    setInterval(function () {
+      var t = todayKey();
+      if (t !== S.day) {
+        rollDay();
+        Beads.resetProgress();
+        renderStats();
+        updateTalis();
+        renderWishes();
+      }
+    }, 60000);
+
+    watchBadge();
+
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', function () {
+        navigator.serviceWorker.register('./sw.js').catch(function () {});
+      });
+    }
+
+    /* 검증·디버그용 (화면에는 영향 없음) */
+    window.__bokchae = {
+      state: function () { return S; },
+      today: todayKey,
+      openTalis: openRite,
+      closeRite: closeRite,
+      showResult: function () { if (S.talis) showResult(S.talis, true); },
+      build: buildTalisman,
+      savePng: savePng
+    };
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
+
+</script>
+</body>
+</html>

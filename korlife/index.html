@@ -1,0 +1,2407 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no">
+<title>대한민국 랜덤 인생 — 태어난 곳도 형편도 내가 고르지 못한다</title>
+<meta name="description" content="1960~2015년 대한민국 어느 하루로 태어나 70여 년을 살아보는 인생 시뮬레이션. 출생 연도·지역·가정 형편·성별은 무작위, IMF와 코로나, AI 파동을 통과하며 네 가지 지표와 선택으로 삶을 만듭니다.">
+<meta name="theme-color" content="#0A0A0C">
+<meta name="color-scheme" content="dark">
+<meta name="format-detection" content="telephone=no">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="랜덤 인생">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<style>
+:root{
+  --bg:#0A0A0C; --bg2:#101014; --card:#141418; --card2:#1A1A20; --card3:#22222A;
+  --line:rgba(255,255,255,.08); --line2:rgba(255,255,255,.05);
+  --ink:#F7F5F0; --ink2:#B9B4AA; --muted:#7E7A73; --dim:#5C5954;
+  --gold:#EACB8C; --gold2:#C79A4E; --gold3:#F8E8C2;
+  --grad:linear-gradient(135deg,#F8E6B8,#DCB068 52%,#B0813A);
+  --health:#8FD3B0; --money:#EACB8C; --know:#BDB6EC; --rel:#E3A79C;
+  --sans:'Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR','Noto Sans CJK KR',system-ui,sans-serif;
+  --serif:'Noto Serif KR','Nanum Myeongjo','Apple SD Gothic Neo',Georgia,'Times New Roman',serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  background:var(--bg);color:var(--ink);font-family:var(--sans);
+  -webkit-font-smoothing:antialiased;overscroll-behavior-y:contain;
+  -webkit-user-select:none;user-select:none;
+  background-image:radial-gradient(130% 32% at 50% -6%,rgba(234,203,140,.14),transparent 64%);
+  background-repeat:no-repeat;background-attachment:fixed;
+}
+[hidden]{display:none!important}
+button{font-family:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer}
+input{font-family:inherit}
+p{margin:0}
+svg{display:block}
+b,strong{font-weight:800}
+
+.app{height:100dvh;display:flex;flex-direction:column;max-width:460px;margin:0 auto;position:relative;overflow:hidden}
+@supports not (height:100dvh){.app{height:100vh}}
+
+/* ---------- header ---------- */
+.hdr{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:calc(env(safe-area-inset-top,0px) + 12px) 16px 8px}
+.brand{display:flex;align-items:center;gap:9px;min-width:0}
+.mark{width:36px;height:36px;border-radius:11px;flex:0 0 auto;display:grid;place-items:center;
+  background:var(--grad);box-shadow:0 5px 16px rgba(199,154,78,.24)}
+.mark svg{width:20px;height:20px;color:#1A1408}
+.bt{display:flex;flex-direction:column;gap:1px;min-width:0}
+.bt b{font-size:14.5px;font-weight:800;letter-spacing:-.02em;white-space:nowrap;line-height:1.25}
+.bt i{font-style:normal;font-size:9.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pill{flex:0 0 auto;font-size:9px;font-weight:800;letter-spacing:.02em;padding:5px 9px;border-radius:999px;
+  color:#F0DDB2;background:rgba(234,203,140,.10);border:1px solid rgba(234,203,140,.26);white-space:nowrap;
+  display:inline-flex;align-items:center;gap:4px;font-variant-numeric:tabular-nums}
+.pill:before{content:'';width:5px;height:5px;border-radius:50%;background:#EACB8C;box-shadow:0 0 6px #EACB8C}
+
+/* ---------- views ---------- */
+.views{flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;
+  display:flex;flex-direction:column;gap:10px;
+  padding:4px 14px calc(env(safe-area-inset-bottom,0px) + 18px);scrollbar-width:none}
+.views::-webkit-scrollbar{display:none}
+.view{display:flex;flex-direction:column;gap:10px;animation:vfade .3s ease}
+@keyframes vfade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:17px;padding:14px}
+.cardhead{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:10px}
+.cardhead b{font-size:11px;font-weight:800;letter-spacing:.02em;color:var(--ink)}
+.cardhead span{font-size:9.5px;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums}
+.rule{height:1px;background:linear-gradient(90deg,rgba(234,203,140,.42),rgba(234,203,140,0));margin:12px 0}
+.rule.soft{background:var(--line2)}
+.kicker{font-size:9px;font-weight:800;letter-spacing:.18em;color:var(--gold);text-transform:uppercase;
+  display:flex;align-items:center;gap:7px}
+.kicker:before{content:'';width:14px;height:1px;background:var(--gold);opacity:.7}
+.kicker.plain:before{display:none}
+
+/* ---------- start ---------- */
+.hero{padding:16px 2px 2px}
+.hero h1{margin:12px 0 0;font-size:37px;line-height:1.14;font-weight:800;letter-spacing:-.045em}
+.hero h1 em{font-style:normal;font-family:var(--serif);font-weight:700;letter-spacing:-.03em;
+  background:linear-gradient(100deg,#F8E8C2,#EACB8C 45%,#C08F45);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{margin:12px 0 0;font-size:12.5px;line-height:1.82;color:var(--ink2);word-break:keep-all}
+.lead b{color:var(--ink);font-weight:700}
+.tickets{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:16px 0 12px}
+.ticket{position:relative;padding:9px 10px;border-radius:12px;background:linear-gradient(180deg,#17171C,#121216);
+  border:1px solid var(--line);overflow:hidden;min-width:0}
+.ticket:after{content:'';position:absolute;right:-18px;top:-18px;width:44px;height:44px;border-radius:50%;
+  background:radial-gradient(circle,rgba(234,203,140,.16),transparent 70%)}
+.ticket span{display:block;font-size:8.5px;font-weight:800;letter-spacing:.14em;color:var(--muted)}
+.ticket b{display:block;font-size:15px;font-weight:800;letter-spacing:-.02em;margin-top:3px;color:var(--ink);
+  font-family:var(--serif);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ticket i{display:block;font-style:normal;font-size:8.5px;color:var(--dim);margin-top:2px;font-variant-numeric:tabular-nums;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ticket.rev b{animation:tick .42s cubic-bezier(.2,.8,.2,1)}
+@keyframes tick{0%{opacity:0;transform:translateY(7px) scale(.96)}60%{opacity:1;transform:none}100%{transform:none}}
+.tinynote{font-size:9px;color:var(--dim);text-align:center;margin-top:8px;line-height:1.6}
+.how{display:flex;flex-direction:column;gap:0}
+.howrow{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-top:1px solid var(--line2)}
+.howrow:first-child{border-top:0;padding-top:2px}
+.howrow em{font-style:normal;flex:0 0 auto;width:20px;height:20px;border-radius:6px;display:grid;place-items:center;
+  background:rgba(234,203,140,.13);color:#F0DDB2;font-size:9.5px;font-weight:800;margin-top:1px}
+.howrow div{min-width:0}
+.howrow b{display:block;font-size:11px;font-weight:800;letter-spacing:-.01em}
+.howrow p{font-size:10px;line-height:1.65;color:var(--muted);margin-top:2px;word-break:keep-all}
+.past{display:flex;flex-direction:column;gap:6px}
+.pastrow{display:flex;align-items:center;gap:9px;padding:8px 9px;border-radius:11px;background:var(--card2);
+  border:1px solid var(--line2);text-align:left;min-width:0}
+.pastrow:active{background:var(--card3)}
+.pastrow .pt{min-width:0;flex:1 1 auto}
+.pastrow b{display:block;font-size:11px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pastrow i{display:block;font-style:normal;font-size:9px;color:var(--muted);margin-top:2px;font-variant-numeric:tabular-nums;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pastrow em{font-style:normal;flex:0 0 auto;font-size:9px;font-weight:800;color:#F0DDB2;padding:3px 7px;border-radius:99px;
+  background:rgba(234,203,140,.1);border:1px solid rgba(234,203,140,.22)}
+.empty{font-size:10px;line-height:1.7;color:var(--dim);padding:2px 0 1px;word-break:keep-all}
+.footnote{font-size:8.5px;line-height:1.72;color:var(--dim);padding:0 3px;word-break:keep-all}
+.footnote b{color:var(--muted);font-weight:700}
+
+/* ---------- buttons ---------- */
+.btn{height:46px;border-radius:13px;display:flex;align-items:center;justify-content:center;gap:6px;
+  font-size:12.5px;font-weight:700;color:var(--ink2);background:var(--card2);border:1px solid var(--line)}
+.btn svg{width:15px;height:15px;flex:0 0 auto}
+.btn:active{transform:translateY(1px)}
+.btn.primary{background:var(--grad);color:#1A1408;border:0;box-shadow:0 7px 20px rgba(199,154,78,.24);font-weight:800}
+.btn.wide{width:100%}
+.btn.ghost{background:transparent;border-color:var(--line)}
+.btn:disabled{opacity:.45}
+
+/* ---------- life ---------- */
+.toprow{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;padding:4px 2px 0}
+.ycol{display:flex;align-items:baseline;gap:5px;min-width:0}
+.ycol b{font-size:31px;font-weight:800;letter-spacing:-.045em;font-variant-numeric:tabular-nums;line-height:1}
+.ycol span{font-size:11px;color:var(--muted);font-weight:700}
+.ycol em{font-style:normal;font-size:11px;font-weight:800;color:var(--gold);margin-left:5px;
+  padding:3px 7px;border-radius:99px;background:rgba(234,203,140,.1);border:1px solid rgba(234,203,140,.2);
+  font-variant-numeric:tabular-nums;white-space:nowrap}
+.ident{flex:0 1 auto;min-width:0;text-align:right;font-size:9.5px;line-height:1.5;color:var(--muted);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ident b{display:block;color:var(--ink2);font-size:10px;font-weight:800;letter-spacing:.01em}
+.chapters{display:flex;gap:4px;padding:0 2px}
+.chap{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:3px;opacity:.34;transition:opacity .3s}
+.chap i{display:block;height:2px;border-radius:2px;background:rgba(255,255,255,.16)}
+.chap span{font-size:7.5px;font-weight:800;letter-spacing:.02em;color:var(--muted);white-space:nowrap;
+  overflow:hidden;text-overflow:ellipsis}
+.chap.doney i{background:rgba(234,203,140,.4)}
+.chap.on{opacity:1}
+.chap.on i{background:var(--grad);height:3px;margin-top:-.5px}
+.chap.on span{color:var(--gold)}
+.chap.past{opacity:.55}
+
+.statcard{display:flex;flex-direction:column;gap:11px;padding:13px 14px}
+.stat{display:grid;grid-template-columns:44px 1fr 62px;align-items:center;gap:9px}
+.stat .sl{font-size:8.5px;font-weight:800;letter-spacing:.1em;color:var(--muted)}
+.stat .sb{position:relative;height:5px;border-radius:99px;background:rgba(255,255,255,.075);overflow:hidden}
+.stat .sb i{position:absolute;left:0;top:0;bottom:0;border-radius:99px;transition:width .45s cubic-bezier(.3,.9,.3,1)}
+.stat .sv{text-align:right;font-size:12px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.02em;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stat .sv small{font-size:8.5px;font-weight:700;color:var(--muted);margin-left:2px}
+.stat[data-s=health] .sb i{background:linear-gradient(90deg,#6FBF98,#A6E3C4)}
+.stat[data-s=health] .sv{color:var(--health)}
+.stat[data-s=money] .sb i{background:var(--grad)}
+.stat[data-s=money] .sv{color:var(--money);font-size:11px}
+.stat[data-s=know] .sb i{background:linear-gradient(90deg,#8E85D6,#CFC9F5)}
+.stat[data-s=know] .sv{color:var(--know)}
+.stat[data-s=rel] .sb i{background:linear-gradient(90deg,#C97E71,#EDBDB4)}
+.stat[data-s=rel] .sv{color:var(--rel)}
+
+/* now / choice */
+.now{padding:13px 14px;border-color:rgba(234,203,140,.2);background:linear-gradient(180deg,#191719,#131316)}
+.nowhead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.nowhead em{font-style:normal;font-size:9px;color:var(--muted);font-variant-numeric:tabular-nums}
+.nowq{font-size:14.5px;font-weight:800;letter-spacing:-.025em;line-height:1.42;word-break:keep-all}
+.nowb{font-size:10.5px;line-height:1.72;color:var(--ink2);margin-top:6px;word-break:keep-all}
+.opts{display:flex;flex-direction:column;gap:6px;margin-top:11px}
+.opt{display:flex;align-items:center;gap:9px;width:100%;text-align:left;padding:10px 11px;border-radius:11px;
+  background:var(--card2);border:1px solid var(--line);min-width:0}
+.opt:active{background:var(--card3)}
+.opt .ot{min-width:0;flex:1 1 auto}
+.opt b{display:block;font-size:11.5px;font-weight:800;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.opt i{display:block;font-style:normal;font-size:9px;color:var(--muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.opt .oa{flex:0 0 auto;color:var(--gold);opacity:.55}
+.opt .oa svg{width:13px;height:13px}
+.opt.lock{opacity:.42}
+.opt.lock i{color:#B4716A}
+.done{font-size:10px;line-height:1.7;color:var(--muted);display:flex;gap:7px;align-items:flex-start;word-break:keep-all}
+.done svg{width:13px;height:13px;flex:0 0 auto;margin-top:1px;color:var(--gold)}
+
+/* feed */
+.feedcard{padding:12px 13px 10px;flex:0 0 auto;display:flex;flex-direction:column}
+.feed{display:flex;flex-direction:column;gap:0;height:186px;flex:0 0 auto;overflow-y:auto;
+  -webkit-overflow-scrolling:touch;scrollbar-width:none;overscroll-behavior:contain}
+.feed::-webkit-scrollbar{display:none}
+.fi{display:grid;grid-template-columns:40px 1fr;gap:8px;padding:6px 0;border-top:1px solid var(--line2);
+  animation:fin .3s ease both}
+.fi:first-child{border-top:0}
+@keyframes fin{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.fi .fy{font-size:8.5px;font-weight:800;color:var(--dim);font-variant-numeric:tabular-nums;padding-top:1px}
+.fi .ft{font-size:10px;line-height:1.62;color:var(--ink2);word-break:keep-all;min-width:0}
+.fi .ft b{color:var(--ink);font-weight:800}
+.fi.hist .fy{color:var(--gold2)}
+.fi.hist .ft{color:#EBDDBF}
+.fi.hist .ft b{color:var(--gold3)}
+.fi.peer .fy{color:#8E9BC4}
+.fi.peer .ft{color:#C6CCE0}
+.fi.big .ft{font-size:10.5px}
+.fi.choiceok .ft b{color:var(--gold)}
+
+/* bottom bars */
+.bar{position:relative;flex:0 0 auto;z-index:20;display:flex;gap:6px;
+  padding:9px 14px calc(env(safe-area-inset-bottom,0px) + 9px);
+  background:linear-gradient(180deg,rgba(10,10,12,0),rgba(10,10,12,.95) 42%)}
+.bbtn{height:46px;border-radius:12px;display:flex;align-items:center;justify-content:center;gap:6px;
+  font-size:11.5px;font-weight:800;color:var(--ink2);background:var(--card2);border:1px solid var(--line);
+  flex:0 0 auto;padding:0 12px;white-space:nowrap}
+.bbtn svg{width:15px;height:15px}
+.bbtn:active{transform:translateY(1px)}
+.bbtn.on{background:rgba(234,203,140,.14);border-color:rgba(234,203,140,.42);color:#F6E3B8}
+.bbtn.primary{background:var(--grad);color:#1A1408;border:0;flex:1 1 auto;font-size:12.5px}
+.spd{display:flex;gap:2px;padding:3px;border-radius:12px;background:var(--bg2);border:1px solid var(--line);
+  flex:0 0 auto}
+.spd button{width:38px;height:38px;border-radius:9px;font-size:10.5px;font-weight:800;color:var(--muted);
+  font-variant-numeric:tabular-nums}
+.spd button.on{background:var(--grad);color:#1A1408}
+.bicon{width:46px;padding:0;flex:0 0 46px}
+.bauto i{font-style:normal;font-size:9px;font-weight:800;color:var(--muted);margin-left:3px}
+.bauto.on i{color:#F6E3B8}
+
+/* ---------- ending ---------- */
+.endhero{padding:18px 16px 16px;background:
+  radial-gradient(120% 90% at 50% -10%,rgba(234,203,140,.16),transparent 66%),linear-gradient(180deg,#17161A,#111114);
+  border:1px solid rgba(234,203,140,.16);border-radius:18px;position:relative;overflow:hidden}
+.endkicker{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.endkicker span{font-size:8.5px;font-weight:800;letter-spacing:.18em;color:var(--gold)}
+.endkicker em{font-style:normal;font-size:8.5px;color:var(--dim);font-variant-numeric:tabular-nums}
+.endtype{margin:12px 0 0;font-family:var(--serif);font-size:33px;font-weight:700;letter-spacing:-.03em;line-height:1.2;
+  background:linear-gradient(100deg,#FBF0D4,#EACB8C 50%,#C08F45);-webkit-background-clip:text;background-clip:text;color:transparent}
+.enddesc{margin:6px 0 0;font-size:11px;color:var(--ink2);letter-spacing:.01em}
+.endmeta{margin-top:13px;font-size:9.5px;line-height:1.75;color:var(--muted);font-variant-numeric:tabular-nums}
+.endmeta b{color:var(--ink2);font-weight:700}
+.endcause{margin-top:8px;padding-top:9px;border-top:1px solid var(--line2);font-size:10px;line-height:1.7;color:var(--ink2);word-break:keep-all}
+.endstats{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.es{padding:9px 10px;border-radius:11px;background:var(--card2);border:1px solid var(--line2);min-width:0}
+.es span{display:block;font-size:8px;font-weight:800;letter-spacing:.12em;color:var(--muted)}
+.es b{display:block;font-size:20px;font-weight:800;letter-spacing:-.04em;font-variant-numeric:tabular-nums;margin-top:3px}
+.es i{display:block;font-style:normal;font-size:8.5px;color:var(--dim);margin-top:2px}
+.es[data-s=health] b{color:var(--health)}
+.es[data-s=money] b{color:var(--money)}
+.es[data-s=know] b{color:var(--know)}
+.es[data-s=rel] b{color:var(--rel)}
+.netbox{margin-top:10px;padding:11px 12px;border-radius:12px;background:rgba(234,203,140,.07);
+  border:1px solid rgba(234,203,140,.18);display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.netbox span{font-size:8.5px;font-weight:800;letter-spacing:.1em;color:var(--muted);flex:0 0 auto}
+.netbox b{font-size:17px;font-weight:800;letter-spacing:-.03em;color:var(--gold3);font-variant-numeric:tabular-nums;
+  text-align:right;word-break:keep-all}
+.lines{margin-top:10px;font-size:10px;line-height:1.78;color:var(--ink2);word-break:keep-all}
+.lines b{color:var(--ink);font-weight:700}
+.memolist{display:flex;flex-direction:column;gap:8px}
+.memo{display:flex;gap:9px;align-items:flex-start}
+.memo em{font-style:normal;flex:0 0 auto;font-size:8.5px;font-weight:800;color:var(--gold2);padding-top:2px;
+  font-variant-numeric:tabular-nums;width:32px}
+.memo p{font-family:var(--serif);font-size:12px;line-height:1.6;color:#EFE6D3;word-break:keep-all}
+.tl{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.tl li{display:grid;grid-template-columns:44px 1fr;gap:9px;padding:6px 0;border-top:1px solid var(--line2);min-width:0}
+.tl li:first-child{border-top:0}
+.tl em{font-style:normal;font-size:8.5px;font-weight:800;color:var(--gold2);font-variant-numeric:tabular-nums;padding-top:1px}
+.tl span{font-size:10px;line-height:1.6;color:var(--ink2);word-break:keep-all;min-width:0}
+.tl span b{color:var(--ink);font-weight:700}
+.peers{display:flex;flex-direction:column;gap:7px}
+.peer{padding:9px 10px;border-radius:11px;background:var(--card2);border:1px solid var(--line2);min-width:0}
+.peer .pt{display:flex;align-items:center;gap:6px;margin-bottom:4px;min-width:0}
+.peer .pt b{font-size:10px;font-weight:800;flex:0 0 auto}
+.peer .pt span{font-size:8.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.peer .pt em{font-style:normal;margin-left:auto;flex:0 0 auto;font-size:8.5px;font-weight:800;color:#F0DDB2;
+  padding:2px 6px;border-radius:6px;background:rgba(234,203,140,.1);white-space:nowrap}
+.peer p{font-size:9.5px;line-height:1.6;color:var(--muted);word-break:keep-all}
+.peer p b{color:var(--ink2);font-weight:700}
+.endactions{display:flex;flex-direction:column;gap:7px;margin-top:2px}
+
+/* ---------- modal ---------- */
+.modal{position:fixed;inset:0;z-index:70;display:grid;place-items:center;padding:20px;
+  background:rgba(4,4,6,.74);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);animation:mfin .22s ease}
+@keyframes mfin{from{opacity:0}to{opacity:1}}
+.mbox{width:100%;max-width:340px;background:linear-gradient(180deg,#1B1A1F,#141417);border:1px solid rgba(234,203,140,.2);
+  border-radius:20px;padding:18px 17px 15px;box-shadow:0 22px 60px rgba(0,0,0,.6);animation:mbox .26s cubic-bezier(.2,.8,.2,1)}
+@keyframes mbox{from{opacity:0;transform:translateY(10px) scale(.985)}to{opacity:1;transform:none}}
+.mhead{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.mhead b{font-size:10px;font-weight:800;letter-spacing:.14em;color:var(--gold)}
+.mhead em{font-style:normal;font-size:9px;color:var(--dim);font-variant-numeric:tabular-nums}
+.mq{margin:12px 0 0;font-family:var(--serif);font-size:18px;line-height:1.52;font-weight:600;letter-spacing:-.02em;
+  color:#F6F0E4;word-break:keep-all}
+.minput{margin-top:14px;width:100%;height:44px;border-radius:11px;background:var(--bg2);border:1px solid var(--line);
+  color:var(--ink);font-size:13px;padding:0 12px;outline:none;-webkit-user-select:text;user-select:text;display:block}
+.minput:focus{border-color:rgba(234,203,140,.5);box-shadow:0 0 0 3px rgba(234,203,140,.08)}
+.minput::placeholder{color:#615E58}
+.mnote{font-size:8.5px;color:var(--dim);margin-top:7px;line-height:1.6}
+.mrow{display:flex;gap:6px;margin-top:12px}
+.mrow .btn{flex:1 1 0;height:43px;font-size:11.5px}
+
+/* ---------- toast / busy ---------- */
+.toast{position:fixed;left:12px;right:12px;margin:0 auto;max-width:436px;z-index:90;
+  bottom:calc(env(safe-area-inset-bottom,0px) + 74px);
+  display:flex;align-items:center;gap:10px;background:#222229;border:1px solid rgba(255,255,255,.11);
+  border-radius:14px;padding:11px 13px;box-shadow:0 14px 34px rgba(0,0,0,.55);animation:tin .18s ease}
+@keyframes tin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+#toastText{flex:1 1 auto;min-width:0;font-size:11.5px;font-weight:700;line-height:1.45;word-break:keep-all}
+#toastText i{display:block;font-style:normal;font-size:9.5px;font-weight:500;color:var(--muted);margin-top:2px}
+.busy{position:fixed;inset:0;z-index:80;display:grid;place-items:center;padding:24px;
+  background:rgba(5,5,7,.66);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.busybox{width:100%;max-width:280px;background:#1B1A20;border:1px solid rgba(255,255,255,.1);
+  border-radius:16px;padding:16px;text-align:center;box-shadow:0 18px 50px rgba(0,0,0,.6)}
+.busybox b{display:block;font-size:12px;font-weight:800;margin-bottom:11px}
+.bar2{height:5px;border-radius:99px;background:rgba(255,255,255,.09);overflow:hidden}
+.bar2 i{display:block;height:100%;width:30%;border-radius:99px;background:var(--grad);animation:bslide 1.1s ease-in-out infinite}
+@keyframes bslide{0%{transform:translateX(-110%)}100%{transform:translateX(340%)}}
+
+/* deed.page 무료 배지 자리 */
+body.deed-badge .views,body:has([data-deed-badge]) .views{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 18px)}
+body.deed-badge .app,body:has([data-deed-badge]) .app{height:calc(100dvh - 4px)}
+body.deed-badge .bar,body:has([data-deed-badge]) .bar{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 62px)}
+body.deed-badge .toast,body:has([data-deed-badge]) .toast{bottom:calc(env(safe-area-inset-bottom,0px) + 118px)}
+
+@media (max-width:360px){
+  .hero h1{font-size:33px}
+  .ycol b{font-size:28px}
+  .stat{grid-template-columns:38px 1fr 56px;gap:7px}
+  .ticket b{font-size:13.5px}
+  .spd button{width:33px}
+  .bbtn{padding:0 9px;font-size:10.5px}
+}
+@media (max-height:720px){
+  .feed{height:146px}
+  .hero{padding-top:8px}
+  .hero h1{font-size:33px}
+}
+@media (prefers-reduced-motion:reduce){
+  .view,.fi,.mbox,.modal,.toast{animation:none}
+  .bar2 i{animation:none;width:100%}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="hdr">
+    <div class="brand">
+      <div class="mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3.2" y="3.2" width="17.6" height="17.6" rx="5"></rect>
+          <circle cx="8.6" cy="8.6" r="1.15" fill="currentColor" stroke="none"></circle>
+          <circle cx="15.4" cy="8.6" r="1.15" fill="currentColor" stroke="none"></circle>
+          <circle cx="12" cy="12" r="1.15" fill="currentColor" stroke="none"></circle>
+          <circle cx="8.6" cy="15.4" r="1.15" fill="currentColor" stroke="none"></circle>
+          <circle cx="15.4" cy="15.4" r="1.15" fill="currentColor" stroke="none"></circle>
+        </svg>
+      </div>
+      <div class="bt">
+        <b>대한민국 랜덤 인생</b>
+        <i id="hdrSub">출생은 선택할 수 없습니다</i>
+      </div>
+    </div>
+    <div class="pill" id="hdrPill">1960—2015</div>
+  </header>
+
+  <main class="views">
+    <!-- ============ 시작 ============ -->
+    <section id="vStart" class="view">
+      <div class="hero">
+        <div class="kicker">80억 분의 1 · 한국판</div>
+        <h1>대한민국<br><em>랜덤 인생</em></h1>
+        <p class="lead">태어나는 곳도, 집안 형편도, 성별도 내가 고를 수 없다.<br>
+        <b>1960~2015년</b> 사이 어느 하루로 들어가<br>70여 년을 살아본다.</p>
+        <div class="tickets" id="tickets">
+          <div class="ticket" data-k="year"><span>출생 연도</span><b>?</b><i>1960 — 2015</i></div>
+          <div class="ticket" data-k="region"><span>지역</span><b>?</b><i>서울 · 수도권 · 광역시 · 농어촌</i></div>
+          <div class="ticket" data-k="class"><span>가정 형편</span><b>?</b><i>소득 1 — 10분위</i></div>
+          <div class="ticket" data-k="gender"><span>성별</span><b>?</b><i>남 · 여</i></div>
+        </div>
+        <p class="tinynote">출생 정보는 무작위로 정해집니다 · 다시 뽑기 없음</p>
+      </div>
+
+      <div class="card">
+        <div class="cardhead"><b>이렇게 흘러갑니다</b><span>약 3~5분</span></div>
+        <div class="how">
+          <div class="howrow"><em>1</em><div><b>태어난다</b><p>연도·지역·형편·성별이 정해지고, 같은 해 태어난 동기 3명이 함께 출발합니다.</p></div></div>
+          <div class="howrow"><em>2</em><div><b>현대사를 통과한다</b><p>88 올림픽, 1997 IMF, 2008 금융위기, 2020 코로나, 2026 AI 파동이 내 나이에 맞춰 찾아옵니다.</p></div></div>
+          <div class="howrow"><em>3</em><div><b>갈림길에서 고른다</b><p>진학·취업·결혼·투자·건강. 건강·자산·지식·관계 네 지표가 함께 움직입니다.</p></div></div>
+          <div class="howrow"><em>4</em><div><b>삶의 결을 본다</b><p>엔딩에서 유형·타임라인·동기 3명 비교가 나오고, SNS 카드로 저장할 수 있습니다.</p></div></div>
+        </div>
+      </div>
+
+      <div class="card" id="pastCard">
+        <div class="cardhead"><b>전생 기록</b><span id="pastCount">최근 10개</span></div>
+        <div class="past" id="pastList"></div>
+        <p class="empty" id="pastEmpty">아직 지나온 삶이 없습니다. 첫 삶을 뽑아보세요.</p>
+      </div>
+
+      <p class="footnote"><b>데이터 안내</b> · 출생 연도는 연도별 출생아 수, 지역·형편은 주민등록 인구와 소득분위 분포를 근사해 가중했습니다. 금액은 2025년 원화 구매력으로 환산했고, 2026년 이후 사건은 <b>가상 시나리오</b>입니다. 입력한 메모와 기록은 이 기기의 브라우저에만 저장되며 서버로 보내지 않습니다.</p>
+    </section>
+
+    <!-- ============ 삶 ============ -->
+    <section id="vLife" class="view" hidden>
+      <div class="toprow">
+        <div class="ycol"><b id="lYear">1960</b><span>년</span><em id="lAge">0세</em></div>
+        <div class="ident" id="lIdent"><b>서울 강북</b>4분위 · 남</div>
+      </div>
+      <div class="chapters" id="chapters">
+        <div class="chap on"><i></i><span>유년기</span></div>
+        <div class="chap"><i></i><span>청년기</span></div>
+        <div class="chap"><i></i><span>장년기</span></div>
+        <div class="chap"><i></i><span>중년기</span></div>
+        <div class="chap"><i></i><span>노년기</span></div>
+      </div>
+
+      <div class="card statcard">
+        <div class="stat" data-s="health"><span class="sl">건강</span><div class="sb"><i id="barHealth"></i></div><span class="sv" id="valHealth">60</span></div>
+        <div class="stat" data-s="money"><span class="sl">자산</span><div class="sb"><i id="barMoney"></i></div><span class="sv" id="valMoney">0원</span></div>
+        <div class="stat" data-s="know"><span class="sl">지식</span><div class="sb"><i id="barKnow"></i></div><span class="sv" id="valKnow">30</span></div>
+        <div class="stat" data-s="rel"><span class="sl">관계</span><div class="sb"><i id="barRel"></i></div><span class="sv" id="valRel">50</span></div>
+      </div>
+
+      <div class="card now" id="nowCard">
+        <div class="nowhead"><span class="kicker" id="nowKicker">지금</span><em id="nowYear">1960년</em></div>
+        <p class="nowq" id="nowQ">첫 울음</p>
+        <p class="nowb" id="nowB">세상에 나왔다. 이름이 붙었다.</p>
+        <div class="opts" id="nowOpts"></div>
+        <div class="done" id="nowDone" hidden>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>
+          <span id="nowDoneText"></span>
+        </div>
+      </div>
+
+      <div class="card feedcard">
+        <div class="cardhead"><b>삶의 흐름</b><span id="feedCount">0줄</span></div>
+        <div class="feed" id="feed"></div>
+      </div>
+    </section>
+
+    <!-- ============ 엔딩 ============ -->
+    <section id="vEnd" class="view" hidden>
+      <div class="endhero">
+        <div class="endkicker"><span>이 삶의 결</span><em id="endYears">1960 — 2030</em></div>
+        <h2 class="endtype" id="endType">평범한 영웅</h2>
+        <p class="enddesc" id="endDesc">평범한 하루를 8만 번 쌓은 사람</p>
+        <div class="endmeta" id="endBirth"><b>1960년 · 서울 강북 · 4분위 · 남</b></div>
+        <p class="endcause" id="endCause"></p>
+      </div>
+
+      <div class="card">
+        <div class="cardhead"><b>최종 기록</b><span id="endRank"></span></div>
+        <div class="endstats" id="endStats"></div>
+        <div class="netbox"><span>최종 순자산</span><b id="endMoney">0원</b></div>
+        <p class="lines" id="endLines"></p>
+      </div>
+
+      <div class="card" id="memoCard">
+        <div class="cardhead"><b>내가 남긴 말</b><span>삶의 마디에서</span></div>
+        <div class="memolist" id="endMemos"></div>
+      </div>
+
+      <div class="card">
+        <div class="cardhead"><b>인생 타임라인</b><span id="endTlCount"></span></div>
+        <ol class="tl" id="endTimeline"></ol>
+      </div>
+
+      <div class="card">
+        <div class="cardhead"><b>같은 해 태어난 동기 3명</b><span id="endPeerRank"></span></div>
+        <div class="peers" id="endPeers"></div>
+      </div>
+
+      <div class="endactions">
+        <button class="btn wide" id="bAgain">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"></path><path d="M3 4v5h5"></path></svg>
+          다시 태어나기
+        </button>
+        <button class="btn wide ghost" id="bPast2">전생 기록 보기</button>
+      </div>
+      <p class="footnote">이 카드의 이름·지역·금액은 게임 안에서 만들어진 값입니다. 실제 개인정보와는 관계가 없습니다.</p>
+    </section>
+  </main>
+
+  <nav class="bar" id="barStart">
+    <button class="bbtn primary" id="bStart">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg>
+      이번 생 시작하기
+    </button>
+  </nav>
+
+  <nav class="bar" id="barLife" hidden>
+    <button class="bbtn bicon" id="bPause" aria-label="일시정지">
+      <svg id="icPause" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1.2"></rect><rect x="14" y="5" width="4" height="14" rx="1.2"></rect></svg>
+      <svg id="icPlay" viewBox="0 0 24 24" fill="currentColor" hidden><path d="M8 5.2v13.6c0 .8.9 1.3 1.6.9l10-6.8c.6-.4.6-1.3 0-1.7l-10-6.8C8.9 3.9 8 4.4 8 5.2Z"></path></svg>
+    </button>
+    <div class="spd" id="spd">
+      <button data-spd="1" class="on">1x</button>
+      <button data-spd="2">2x</button>
+      <button data-spd="4">4x</button>
+    </div>
+    <button class="bbtn bauto" id="bAuto">자동 결정<i>OFF</i></button>
+  </nav>
+
+  <nav class="bar" id="barEnd" hidden>
+    <button class="bbtn" id="bCopy" aria-label="텍스트 복사">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2.4"></rect><path d="M15 5.5A2.5 2.5 0 0 0 12.5 3H6a2.5 2.5 0 0 0-2.5 2.5V13"></path></svg>
+      복사
+    </button>
+    <button class="bbtn primary" id="bPng">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v11"></path><path d="m7 9 5 5 5-5"></path><path d="M4 18v2h16v-2"></path></svg>
+      인생 카드 PNG 저장
+    </button>
+  </nav>
+
+  <div class="modal" id="mReflect" hidden>
+    <div class="mbox">
+      <div class="mhead"><b>삶의 마디</b><em id="rMeta">10세 · 1970년</em></div>
+      <p class="mq" id="rQ"></p>
+      <input class="minput" id="rMemo" maxlength="46" placeholder="한 줄로 남겨보세요" autocomplete="off" enterkeyhint="done">
+      <p class="mnote" id="rNote">남긴 말은 엔딩의 인생 카드에 함께 담깁니다.</p>
+      <div class="mrow">
+        <button class="btn ghost" id="rSkip">건너뛰기</button>
+        <button class="btn primary" id="rSave">남기기</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" hidden>
+    <div id="toastText"></div>
+  </div>
+
+  <div class="busy" id="busy" hidden>
+    <div class="busybox">
+      <b>인생 카드를 그리는 중</b>
+      <div class="bar2"><i></i></div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ============================================================
+   대한민국 랜덤 인생 · 데이터
+   금액 단위: 만원 (2025년 원화 구매력 기준으로 환산)
+   ============================================================ */
+(function () {
+  var RK = (window.RK = window.RK || {});
+
+  RK.YEARS = { min: 1960, max: 2015 };
+
+  /* 연도별 출생아 수(천 명) — 통계청 발표값의 근사. 출생 연도 추첨 가중치로 쓴다. */
+  RK.BIRTHS = [
+    1080, 1030, 1030, 1030, 1000, 995, 1030, 1000, 1040, 1045, 1005, 1025,
+    955, 965, 925, 875, 875, 885, 865, 875, 863, 867, 848, 770, 675, 655,
+    636, 623, 633, 639, 650, 709, 730, 715, 721, 715, 691, 675, 640, 615,
+    640, 560, 495, 490, 475, 438, 450, 497, 466, 445, 470, 471, 485, 437,
+    435, 438
+  ];
+
+  /* 지역 · 출생 비중(%) · 지역 안 소득분위 분포(1~10분위 %) · 물가 · 교육 · 일자리 · 집값(만원) */
+  RK.REGIONS = [
+    { id: 'gangnam', name: '서울 강남', short: '강남', w: 5,
+      dec: [1.5, 2, 3, 4, 6, 8, 12, 17, 22, 24.5],
+      cost: 1.38, edu: 1.16, job: 1.22, house: 190000, desc: '강남·서초·송파·용산' },
+    { id: 'gangbuk', name: '서울 강북', short: '강북', w: 11,
+      dec: [5, 7, 9, 11, 13, 13, 12, 11, 10, 9],
+      cost: 1.06, edu: 1.05, job: 1.08, house: 95000, desc: '서울 나머지 23개 구' },
+    { id: 'metro', name: '수도권', short: '수도권', w: 34,
+      dec: [7, 8, 9, 10, 11, 11, 11, 11, 11, 11],
+      cost: 1.12, edu: 1.02, job: 1.12, house: 72000, desc: '경기·인천' },
+    { id: 'city', name: '광역시', short: '광역시', w: 24,
+      dec: [9, 10, 11, 11, 11, 11, 10, 10, 9, 8],
+      cost: 0.94, edu: 1.0, job: 0.98, house: 48000, desc: '부산·대구·광주·대전·울산' },
+    { id: 'rural', name: '농어촌', short: '농어촌', w: 26,
+      dec: [16, 15, 14, 13, 12, 10, 8, 6, 4, 2],
+      cost: 0.8, edu: 0.9, job: 0.72, house: 26000, desc: '군·읍 지역' }
+  ];
+
+  RK.DECILE_LABEL = ['기초생활', '저소득', '저소득', '서민', '중하위', '중산', '중산', '중상위', '고소득', '상위 10%'];
+
+  RK.STAGES = [
+    { min: 0, max: 15, name: '유년기', tick: 620 },
+    { min: 16, max: 29, name: '청년기', tick: 1600 },
+    { min: 30, max: 49, name: '장년기', tick: 1900 },
+    { min: 50, max: 69, name: '중년기', tick: 2000 },
+    { min: 70, max: 200, name: '노년기', tick: 2100 }
+  ];
+
+  /* 직업 갈래 — pay: 시작 연봉(만원), grow: 연 상승률, cap: 상한, risk: 구조조정 위험 */
+  RK.TRACKS = {
+    student: { name: '학생', pay: 0, grow: 0, cap: 0, risk: 0 },
+    corp:    { name: '대기업', pay: 4300, grow: 0.04, cap: 8600, risk: 0.018 },
+    gov:     { name: '공무원', pay: 3200, grow: 0.026, cap: 5800, risk: 0.003 },
+    pub:     { name: '공기업', pay: 3600, grow: 0.028, cap: 6600, risk: 0.005 },
+    sme:     { name: '중소기업', pay: 2700, grow: 0.02, cap: 4100, risk: 0.032 },
+    tech:    { name: '기술직', pay: 3050, grow: 0.026, cap: 5000, risk: 0.02 },
+    self:    { name: '자영업', pay: 2600, grow: 0.022, cap: 7600, risk: 0.05 },
+    free:    { name: '프리랜서', pay: 2400, grow: 0.024, cap: 5400, risk: 0.03 },
+    labor:   { name: '생산직', pay: 2500, grow: 0.018, cap: 3600, risk: 0.038 },
+    prof:    { name: '전문직', pay: 5000, grow: 0.035, cap: 9800, risk: 0.012 },
+    none:    { name: '무직', pay: 0, grow: 0, cap: 0, risk: 0 },
+    retire:  { name: '은퇴', pay: 0, grow: 0, cap: 0, risk: 0 }
+  };
+
+  /* 실제 연도에 닿으면 발생하는 현대사 이벤트 */
+  RK.HISTORY = [
+    { y: 1961, t: '5·16 군사정변', b: '거리마다 군인들이 서고, 신문이 호외를 냈다.', fx: { rel: -1 } },
+    { y: 1965, t: '한일 국교 정상화', b: '일본 물건과 돈이 들어오기 시작했다.', fx: {} },
+    { y: 1970, t: '새마을운동', b: '마을마다 길을 닦고 지붕을 바꿨다.', fx: { rel: 1 } },
+    { y: 1972, t: '유신 헌법', b: '교실에서도 정치 이야기는 조용히 해야 했다.', fx: {} },
+    { y: 1979, t: '10·26 사건', b: '대통령이 총에 맞았다는 뉴스가 밤새 흘렀다.', fx: { rel: 1 } },
+    { y: 1980, t: '5·18 광주', b: '멀리서 들려오는 소식에 모두 말을 잃었다.', fx: { rel: 2, know: 1 } },
+    { y: 1983, t: '컬러 TV 방송', b: '집집마다 안테나를 세우고 색이 있는 화면을 봤다.', fx: { rel: 1 } },
+    { y: 1986, t: '서울 아시안게임', b: '도시가 공사판이었고, 사람들의 걸음이 빨라졌다.', fx: { rel: 1 } },
+    { y: 1988, t: '서울 올림픽', b: '전 세계가 서울로 왔다. 거리마다 노래가 흘렀다.', fx: { rel: 3, know: 1, money: 1 } },
+    { y: 1993, t: '금융실명제', b: '이름 없는 통장이 사라지고, 돈의 흐름이 투명해졌다.', fx: { know: 1 } },
+    { y: 1995, t: 'OECD 가입', b: '선진국 대열에 들었다는 뉴스가 1면을 채웠다.', fx: { rel: 1 } },
+    { y: 1997, t: 'IMF 외환위기', b: '원화 가치가 폭락하고, 직장을 잃는 사람이 줄을 이었다.', fx: { know: 1 }, choice: 'imf' },
+    { y: 2000, t: '닷컴 버블', b: '이름만 닷컴이어도 주가가 뛰었다. 곧 꺼졌다.', fx: {} },
+    { y: 2002, t: '월드컵 4강', b: '거리가 붉었고, 낯선 사람과도 어깨를 잡고 소리쳤다.', fx: { rel: 5 } },
+    { y: 2003, t: '카드대란', b: '한 달 카드값이 월급을 넘었다는 사람이 주변에 늘었다.', fx: {} },
+    { y: 2008, t: '글로벌 금융위기', b: '세계가 한꺼번에 멈췄다. 회사도, 집값도 흔들렸다.', fx: {}, choice: 'gfc' },
+    { y: 2015, t: '메르스 사태', b: '마스크를 쓴 사람들로 병원 복도가 가득했다.', fx: { health: -1 } },
+    { y: 2016, t: '촛불 집회', b: '광장이 촛불로 가득했다. 내가 서 있을 자리도 있었다.', fx: { rel: 2 } },
+    { y: 2020, t: '코로나19', b: '모두가 집에 머물렀다. 삶의 방식이 통째로 바뀌었다.', fx: {}, choice: 'covid' },
+    { y: 2021, t: '부동산 폭등', b: '집값이 1년에 20%씩 뛰었다. 있는 사람과 없는 사람이 갈렸다.', fx: {} },
+    { y: 2022, t: '금리 급등', b: '영끌한 사람들의 이자 부담이 눈덩이처럼 커졌다.', fx: {} },
+    { y: 2024, t: '의료 공백·자산 파동', b: '병원은 비었고, 시장은 다시 요동쳤다.', fx: { health: -1 } },
+    { y: 2026, t: 'AI·자산 파동', b: 'AI가 사무실의 일을 바꾸고, 자산 시장이 다시 갈라졌다.', fx: {}, choice: 'ai' },
+    { y: 2030, t: 'AI 전환 가속', b: '회의록도 보고서도 AI가 썼다. 일하는 방식이 다시 바뀌었다.', f: 1, fx: {} },
+    { y: 2035, t: '초고령사회·연금 개혁', b: '다섯 명 중 한 명이 75세를 넘었다. 연금 규칙이 또 바뀌었다.', f: 1, fx: {} },
+    { y: 2040, t: '기후 적응 시대', b: '여름이 두 달 길어졌다. 도시의 그늘이 새로운 복지가 됐다.', f: 1, fx: {} },
+    { y: 2045, t: '인구 4천만 시대', b: '학교가 노인복지관으로 바뀌는 동네가 늘었다.', f: 1, fx: {} },
+    { y: 2050, t: 'AI 기본소득 논쟁', b: '일하지 않아도 되는 사회를 두고 사람들이 10년째 싸운다.', f: 1, fx: {} },
+    { y: 2060, t: '세대 교체', b: '내가 어린 시절 보던 풍경이 교과서 속 사진이 됐다.', f: 1, fx: {} },
+    { y: 2075, t: '기억 보존 시대', b: '삶의 기록을 통째로 남기는 서비스가 흔해졌다.', f: 1, fx: {} }
+  ];
+
+  /* 선택지 — at: 나이, once: 한 번만 */
+  RK.CHOICES = [
+    { id: 'after8', at: 8, title: '방과 후', body: '수업이 끝나면 오후 세 시간이 남는다. 오늘을 어디에 쓸까?',
+      opts: [
+        { k: '도서관에서 책 읽기', d: '지식 +7 · 관계 -2', fx: { know: 7, rel: -2 }, w: 2, log: '방과 후엔 도서관이었다. 책이 친구가 됐다.' },
+        { k: '운동장에서 축구', d: '건강 +7 · 관계 +3', fx: { health: 7, rel: 3 }, w: 3, log: '해 질 때까지 운동장을 달렸다. 몸이 튼튼해졌다.' },
+        { k: '골목에서 친구들과', d: '관계 +8 · 지식 +1', fx: { rel: 8, know: 1 }, w: 3, log: '골목 전체가 놀이터였다. 이름을 다 외웠다.' }
+      ] },
+    { id: 'mid14', at: 14, title: '중학교', body: '집에서 멀어도 이름 있는 중학교에 갈 수 있다. 어떻게 할까?',
+      opts: [
+        { k: '집 근처 중학교', d: '관계 +4 · 건강 +2', fx: { rel: 4, health: 2 }, w: 3, log: '걸어서 5분. 같은 동네 친구들과 3년을 보냈다.' },
+        { k: '특목·자사고 준비', d: '지식 +9 · 건강 -4 · 관계 -3', req: { know: 42 }, w: 3, log: '남들 노는 시간에 문제집을 폈다. 교복이 달라졌다.' },
+        { k: '가게 일 돕기', d: '현금 +600만 · 지식 -2 · 관계 +2', req: { decileMax: 4 }, w: 2, log: '학교 끝나면 가게 카운터에 섰다. 어른들을 일찍 이해했다.' },
+        { k: '게임과 취미', d: '관계 +5 · 건강 +1 · 지식 -2', fx: { rel: 5, health: 1, know: -2 }, w: 2, log: '게임 랭킹이 내 유일한 성적표였다.' }
+      ] },
+    { id: 'high17', at: 17, title: '고등학교', body: '성적표를 들고 원서를 앞에 두었다. 어디로 갈까?',
+      opts: [
+        { k: '인문계 고등학교', d: '지식 +6', fx: { know: 6 }, w: 3, log: '평범한 교실, 평범한 야자. 그게 다행이었다.' },
+        { k: '특목고·과학고', d: '지식 +13 · 건강 -5', req: { know: 56 }, w: 2, log: '전국에서 온 아이들 사이에서 내 순위를 알았다.' },
+        { k: '마이스터고(실업계)', d: '지식 +3 · 기술 +1', fx: { know: 3 }, set: { techReady: 1 }, w: 2, log: '손으로 만드는 일이 맞았다. 취업이 보였다.' },
+        { k: '검정고시 후 일', d: '현금 +900만 · 지식 -4', fx: { cash: 900, know: -4 }, w: 1, log: '교복 대신 작업복을 입었다. 남보다 3년 빨리 돈을 만졌다.' },
+        { k: '예술·체육 계열', d: '관계 +6 · 지식 +2 · 현금 -500만', fx: { rel: 6, know: 2, cash: -500 }, w: 1, log: '연습실에서 밤을 새웠다. 무대 위 조명이 나를 봤다.' }
+      ] },
+    { id: 'exam19', at: 19, title: '수능 이후', body: '점수가 나왔다. 이제 무엇을 할지 정해야 한다.',
+      opts: [
+        { k: '4년제 대학 진학', d: '지식 +14 · 학자금 -2,200만', req: { know: 44 }, w: 4, log: '캠퍼스에 첫발을 디뎠다. 등록금 영수증이 무거웠다.', sp: 'college' },
+        { k: '전문대 진학', d: '지식 +7 · 학자금 -1,200만', fx: { know: 7, cash: -1200 }, w: 2, log: '2년만에 실무를 배우고 현장으로 나갔다.' },
+        { k: '재수', d: '지식 +9 · 건강 -3 · 관계 -3', fx: { know: 9, health: -3, rel: -3 }, w: 2, log: '독서실 3층, 내 자리는 창가 두 번째였다.' },
+        { k: '바로 취업', d: '현금 +1,200만 · 지식 -2', fx: { cash: 1200, know: -2 }, w: 2, log: '스무 살에 첫 월급을 받았다. 부모님께 봉투를 드렸다.', sp: 'jobLabor' },
+        { k: '군 입대', d: '건강 +5 · 지식 +2 · 관계 +3', req: { male: 1 }, w: 2, log: '논산에서 18개월. 그 시간이 나를 단단하게 만들었다.', sp: 'army' },
+        { k: '기술을 배우기', d: '지식 +4 · 현금 +300만', fx: { know: 4, cash: 300 }, w: 2, log: '용접 자격증을 땄다. 불꽃 앞에서 2년을 보냈다.', sp: 'jobTech' }
+      ] },
+    { id: 'work23', at: 23, title: '첫 직장', body: '이제 내 이름으로 돈을 벌어야 한다. 어디로 갈까?',
+      opts: [
+        { k: '대기업 입사', d: '연봉 4,500만 · 건강 -3', req: { know: 54 }, w: 4, log: '사원증을 받았다. 이름 옆에 회사 이름이 붙었다.', sp: 'jobCorp' },
+        { k: '공무원 시험', d: '연봉 3,300만 · 안정', req: { know: 50 }, w: 3, log: '9급 합격. 책상 위에 작은 국기가 놓였다.', sp: 'jobGov' },
+        { k: '중소기업', d: '연봉 2,780만', w: 3, log: '직원 열 명짜리 회사. 대표가 내 이름을 금방 외웠다.', sp: 'jobSme' },
+        { k: '자영업 창업', d: '창업비 -1,500만 · 변동 큼', req: { cash: 800 }, w: 2, log: '간판을 걸었다. 첫 손님이 들어올 때 손이 떨렸다.', sp: 'jobSelf' },
+        { k: '프리랜서·부업', d: '연봉 2,450만 · 자유', w: 2, log: '출근 대신 납기를 지켰다. 내 시간이 내 것이 됐다.', sp: 'jobFree' },
+        { k: '대학원 진학', d: '지식 +12 · 현금 -1,500만', req: { know: 60 }, w: 1, log: '연구실 책상에서 3년. 논문이 내 이름으로 나왔다.', sp: 'grad' }
+      ] },
+    { id: 'invest27', at: 27, title: '첫 투자', body: '통장에 처음으로 여윳돈이 생겼다. 어디에 둘까?',
+      opts: [
+        { k: '예·적금', d: '안정 · 연 3.5%', fx: {}, w: 3, log: '월급날마다 자동이체. 숫자가 조금씩 늘었다.', sp: 'allocCash' },
+        { k: '주식', d: '변동 · 기대 7%', fx: { know: 2 }, w: 3, log: '처음 산 주식이 빨간불로 시작했다. 10년을 들고 갈 결심을 했다.', sp: 'allocStock' },
+        { k: '부동산 청약통장', d: '변동 · 기대 5%', fx: { know: 1 }, w: 2, log: '청약통장을 만들었다. 당첨은 운이었다.', sp: 'allocEstate' },
+        { k: '코인', d: '변동 큼 · 기대 7% (위험)', fx: { health: -1 }, w: 1, log: '새벽 3시 차트를 봤다. 심장이 먼저 지쳤다.', sp: 'allocCoin' }
+      ] },
+    { id: 'marry29', at: 29, title: '결혼', body: '오래 만난 사람이 있다. 함께 살자는 말을 꺼낼 수 있을까?',
+      opts: [
+        { k: '결혼', d: '관계 +14 · 비용 -2,500만', fx: { rel: 14 }, sp: 'marry', w: 4, log: '작은 식장에서 손을 잡았다. 두 사람의 통장이 하나가 됐다.' },
+        { k: '동거', d: '관계 +9', fx: { rel: 9 }, sp: 'cohabit', w: 2, log: '혼인신고 없이 같은 집에 살았다. 그것도 우리 방식이었다.' },
+        { k: '독신 선언', d: '관계 -4 · 자유', fx: { rel: -4 }, sp: 'single', w: 2, log: '혼자 사는 삶을 골랐다. 집이 조용하고, 내 것이 됐다.' },
+        { k: '부모와 함께', d: '현금 +1,200만 · 관계 +3', req: { decileMax: 5 }, fx: { rel: 3, cash: 1200 }, w: 1, log: '부모님 집에 방을 하나 얻었다. 대신 많은 걸 참았다.' }
+      ] },
+    { id: 'career33', at: 33, title: '커리어 분기점', body: '회사가 나를 다시 부른다. 자리도, 월급도 그대로다. 어떻게 할까?',
+      opts: [
+        { k: '이직', d: '연봉 +18% · 건강 -2', req: { know: 50 }, w: 3, log: '사직서를 냈다. 새 사무실 창밖 풍경이 달랐다.', sp: 'move' },
+        { k: '승진 준비(야근)', d: '연봉 +12% · 건강 -7 · 관계 -4', fx: { health: -7, rel: -4 }, sp: 'promote', w: 3, log: '1년 동안 마지막 퇴근이 자정이었다. 명함이 바뀌었다.' },
+        { k: '부업 시작', d: '연 +450만 · 건강 -3', fx: { health: -3 }, sp: 'side', w: 3, log: '퇴근 후 두 시간을 내 일에 썼다. 처음으로 내 고객이 생겼다.' },
+        { k: '안정 유지', d: '관계 +4 · 건강 +2', fx: { rel: 4, health: 2 }, w: 2, log: '나가지 않기로 했다. 대신 저녁이 생겼다.' },
+        { k: '사업 확장', d: '창업비 -3,000만 · 변동', req: { cash: 3000, track: 'self' }, w: 1, log: '가게를 하나 더 열었다. 매출은 늘고 잠은 줄었다.', sp: 'jobSelf' }
+      ] },
+    { id: 'house37', at: 37, title: '내 집', body: '전세가 또 올랐다. 이쯤에서 집을 사야 할까?',
+      opts: [
+        { k: '내 집 마련', d: '자기자본 30% · 대출 70%', req: { net: 5000 }, w: 4, log: '대출 서류에 도장을 찍었다. 열쇠를 쥔 손이 무거웠다.', sp: 'house' },
+        { k: '전세 유지', d: '보증금 -1,000만', fx: { cash: -1000 }, w: 3, log: '전세 계약서를 다시 썼다. 집주인 얼굴이 바뀌었다.' },
+        { k: '지방으로 이주', d: '집값 -55% · 관계 -3 · 건강 +2', fx: { rel: -3, health: 2 }, sp: 'houseRural', w: 1, log: '아파트를 팔고 작은 도시로 갔다. 출퇴근이 사라졌다.' },
+        { k: '월세로 계속', d: '현금 여유 · 관계 +1', fx: { rel: 1 }, w: 2, log: '월세를 내며 살았다. 집은 내 것이 아니었지만 삶은 내 것이었다.' }
+      ] },
+    { id: 'health42', at: 42, title: '몸의 신호', body: '건강검진 결과지에 빨간 글씨가 있다. 재검을 권한다.',
+      opts: [
+        { k: '운동을 시작', d: '건강 +12 · 현금 -200만', fx: { health: 12, cash: -200 }, w: 4, log: '아침 6시 러닝. 3개월 뒤 계단이 편해졌다.' },
+        { k: '병원부터', d: '건강 +8 · 현금 -150만', fx: { health: 8, cash: -150 }, w: 3, log: '일찍 찾아간 병원에서 작은 병을 잡았다.' },
+        { k: '일을 계속', d: '현금 +600만 · 건강 -9', fx: { cash: 600, health: -9 }, w: 2, log: '검진 결과지가 서랍 속으로 들어갔다. 일이 우선이었다.' },
+        { k: '술·담배를 끊기', d: '건강 +10 · 관계 -2', fx: { health: 10, rel: -2 }, w: 2, log: '술자리에서 물을 마셨다. 몸은 가벼워졌다.' }
+      ] },
+    { id: 'family46', at: 46, title: '가족의 무게', body: '아이의 학원비와 부모님 병원비가 같은 달에 왔다.',
+      opts: [
+        { k: '아이 교육에 올인', d: '현금 -1,200만 · 관계 +5', req: { child: 1 }, fx: { rel: 5, cash: -1200 }, sp: 'eduChild', w: 3, log: '학원 세 곳을 돌았다. 아이가 지쳤고, 나도 지쳤다.' },
+        { k: '공교육·자율', d: '관계 +2 · 현금 +200만', req: { child: 1 }, fx: { rel: 2, cash: 200 }, w: 3, log: '학원 대신 도서관. 아이가 스스로 시간표를 짰다.' },
+        { k: '부모님 곁으로', d: '관계 +6 · 현금 -700만', fx: { rel: 6, cash: -700 }, w: 3, log: '병실 의자를 접었다 폈다. 손을 잡아드릴 수 있어 다행이었다.' },
+        { k: '나를 위한 공부', d: '지식 +9 · 현금 -400만', fx: { know: 9, cash: -400 }, w: 2, log: '야간 대학원에 등록했다. 40대의 공부는 달랐다.' }
+      ] },
+    { id: 'second51', at: 51, title: '인생 2막', body: '한 번쯤 처음부터 다시 해볼 수 있을까. 지금이 그때다.',
+      opts: [
+        { k: '사업 확장', d: '투자 -2,000만 · 변동 큼', req: { cash: 2500 }, fx: { cash: -2000 }, sp: 'expand', w: 2, log: '직원을 다섯 명 더 뽑았다. 책임도 다섯 배가 됐다.' },
+        { k: '안정 유지', d: '건강 +4 · 관계 +3', fx: { health: 4, rel: 3 }, w: 3, log: '지금 자리를 지키기로 했다. 익숙함도 실력이었다.' },
+        { k: '조기 은퇴 준비', d: '안전 자산으로 · 건강 +3', fx: { health: 3 }, sp: 'allocSafe', w: 2, log: '노후 계산기를 두드렸다. 숫자가 아직 부족했다.' },
+        { k: '귀농·전원', d: '건강 +9 · 관계 -4 · 현금 -1,500만', req: { cash: 3000 }, fx: { health: 9, rel: -4, cash: -1500 }, sp: 'rural', w: 1, log: '땅을 샀다. 손에 흙이 묻었고, 밤이 조용해졌다.' }
+      ] },
+    { id: 'pension57', at: 57, title: '노후 준비', body: '은퇴가 눈앞이다. 남은 돈을 어떻게 지킬까?',
+      opts: [
+        { k: '연금·보험 가입', d: '현금 -900만 · 안정', fx: { cash: -900 }, sp: 'pension', w: 4, log: '매달 들어가는 돈이 생겼다. 대신 마음이 놓였다.' },
+        { k: '임대 수익', d: '집을 임대 · 현금 +', req: { estate: 8000 }, w: 2, log: '전세를 놓고 월세를 받았다. 집이 월급이 됐다.', sp: 'rent' },
+        { k: '계속 일하기', d: '연 +800만 · 건강 -5', fx: { cash: 0, health: -5 }, sp: 'keepWork', w: 2, log: '정년을 넘겨 계약직으로 남았다. 이름표는 그대로였다.' },
+        { k: '자녀 지원', d: '관계 +8 · 현금 -2,000만', req: { child: 1 }, fx: { rel: 8, cash: -2000 }, w: 2, log: '아이 집 마련에 보탰다. 통장이 가벼워지고 마음이 무거워졌다.' }
+      ] },
+    { id: 'retire65', at: 65, title: '은퇴', body: '출근하지 않아도 되는 아침이 왔다. 무엇을 할까?',
+      opts: [
+        { k: '여행과 취미', d: '관계 +8 · 건강 +3 · 현금 -1,200만', fx: { rel: 8, health: 3, cash: -1200 }, w: 3, log: '지도 위에 동그라미를 그렸다. 처음 보는 바다가 있었다.' },
+        { k: '소일거리', d: '현금 +600만 · 건강 -5', fx: { cash: 600, health: -5 }, w: 2, log: '동네 가게에서 오전만 일했다. 손님들이 내 이름을 불렀다.' },
+        { k: '손주 돌봄', d: '관계 +9 · 건강 -3', req: { child: 1 }, fx: { rel: 9, health: -3 }, sp: 'grandchild', w: 3, log: '유치원 앞에 매일 섰다. 작은 손이 내 손을 잡았다.' },
+        { k: '건강 관리', d: '건강 +10 · 현금 -500만', fx: { health: 10, cash: -500 }, w: 3, log: '매일 만 보. 병원 갈 일이 줄었다.' }
+      ] },
+    { id: 'last73', at: 73, title: '남은 시간', body: '요즘 문득 드는 생각이 있다. 무엇을 남기고 갈까?',
+      opts: [
+        { k: '유산 정리·기부', d: '관계 +8 · 현금 -500만', fx: { rel: 8, cash: -500 }, w: 3, log: '작은 장학금을 만들었다. 이름은 남기지 않았다.' },
+        { k: '마지막 도전', d: '현금 변동 · 건강 -4', fx: { health: -4 }, sp: 'lastGamble', w: 1, log: '마지막으로 하나 더 해봤다. 결과보다 시도가 남았다.' },
+        { k: '조용한 나날', d: '건강 +4 · 관계 +4', fx: { health: 4, rel: 4 }, w: 3, log: '마당에 화분을 놓았다. 물 주는 일이 하루의 중심이 됐다.' }
+      ] }
+  ];
+
+  /* 현대사 갈림길 */
+  RK.HISTORY_CHOICES = [
+    { id: 'imf', at: 999, title: '1997 · IMF 외환위기', body: '회사가 흔들린다. 구조조정 명단이 돈다는 말이 있다.',
+      opts: [
+        { k: '버티기', d: '현금 -300만 · 건강 -5', fx: { cash: -300, health: -5 }, w: 3, log: '명단에 들지 않았다. 대신 두 사람 몫을 혼자 했다.' },
+        { k: '전직 준비', d: '지식 +4 · 이직', req: { know: 50 }, fx: { know: 4 }, sp: 'move', w: 3, log: '위기 때 자리를 옮겼다. 주변은 말렸지만 결과는 괜찮았다.' },
+        { k: '작은 가게 차리기', d: '창업비 -1,000만', req: { cash: 1200 }, fx: { cash: -1000 }, sp: 'jobSelf', w: 2, log: '실직 대신 간판을 걸었다. 그해 손님은 적었다.' },
+        { k: '고향으로', d: '관계 +4 · 현금 -500만', fx: { rel: 4, cash: -500 }, w: 1, log: '짐을 싸서 내려갔다. 부모님 밥을 오랜만에 먹었다.' }
+      ] },
+    { id: 'gfc', at: 999, title: '2008 · 글로벌 금융위기', body: '계좌가 반 토막 났고, 뉴스마다 최악이라고 한다.',
+      opts: [
+        { k: '손절', d: '손실 확정 · 현금 확보', sp: 'cutLoss', w: 3, log: '빨간 계좌를 팔았다. 후회는 반, 안도가 반이었다.' },
+        { k: '버티기', d: '지식 +3 · 회복 기다리기', fx: { know: 3 }, sp: 'hold', w: 3, log: '앱을 지웠다. 3년 뒤 계좌를 다시 열었다.' },
+        { k: '저점 매수', d: '현금 투입 · 변동', req: { cash: 2000 }, sp: 'buyDip', w: 2, log: '두려운 손으로 조금 더 샀다. 그 결정은 오래 남았다.' }
+      ] },
+    { id: 'covid', at: 999, title: '2020 · 코로나19', body: '거리두기 2단계. 삶의 반경이 집으로 줄었다.',
+      opts: [
+        { k: '온라인으로 전환', d: '지식 +5 · 관계 +2', fx: { know: 5, rel: 2 }, w: 3, log: '화상회의와 온라인 판매를 배웠다. 팬데믹이 선생님이었다.' },
+        { k: '건강부터 챙기기', d: '건강 +6', fx: { health: 6 }, w: 3, log: '집에서 매일 30분. 몸이 버텨줬다.' },
+        { k: '그냥 일한다', d: '현금 +400만 · 건강 -6', fx: { cash: 400, health: -6 }, w: 2, log: '마스크를 쓰고 계속 나갔다. 쉬는 법을 잊었다.' }
+      ] },
+    { id: 'ai', at: 999, title: '2026 · AI·자산 파동', body: '내 일을 AI가 절반쯤 한다고 한다. 자산 시장도 다시 갈라진다.',
+      opts: [
+        { k: 'AI를 배운다', d: '지식 +10 · 현금 -300만', fx: { know: 10, cash: -300 }, w: 4, log: '퇴근 후 AI 강의를 들었다. 일하는 속도가 두 배가 됐다.' },
+        { k: 'AI로 부업', d: '연 +700만 · 지식 +4', fx: { know: 4 }, sp: 'sideBig', w: 3, log: 'AI로 만든 콘텐츠가 처음으로 돈이 됐다.' },
+        { k: '현업 그대로', d: '관계 +2', fx: { rel: 2 }, w: 2, log: '도구는 바뀌어도 사람이 한다고 믿었다. 절반은 맞았다.' }
+      ] }
+  ];
+
+  /* 삶의 마디에서 던지는 질문 */
+  RK.REFLECT = {
+    10: '요즘 가장 좋아하는 것은 무엇인가?',
+    20: '나는 어떤 어른이 되고 싶은가?',
+    30: '지금 꼭 지키고 싶은 것은 무엇인가?',
+    50: '후회되는 한 가지와, 고마운 한 가지는?',
+    70: '다시 태어난다면 무엇을 먼저 해보고 싶나?'
+  };
+
+  /* 이 삶의 결 */
+  RK.TYPES = [
+    { id: 'reverse', name: '역전의 승부사', desc: '바닥을 한 번 찍고 일어선 사람',
+      test: function (f) { return (f.minNet < -1500 || f.flags.bankrupt) && f.net >= 20000; } },
+    { id: 'gold', name: '금빛 개척자', desc: '기회를 자기 것으로 만든 사람',
+      test: function (f) { return f.assetIdx >= 76 && f.net >= 40000; } },
+    { id: 'wisdom', name: '지혜의 기록자', desc: '아는 것을 쌓아 남긴 사람',
+      test: function (f) { return f.know >= 80; } },
+    { id: 'people', name: '사람의 부자', desc: '곁에 사람이 남은 사람',
+      test: function (f) { return f.rel >= 76 && f.assetIdx < 64; } },
+    { id: 'keeper', name: '조용한 수호자', desc: '가족의 하루를 지켜낸 사람',
+      test: function (f) { return f.rel >= 64 && f.child >= 1 && f.health >= 52; } },
+    { id: 'free', name: '불꽃 같은 자유인', desc: '정해진 길을 사양한 사람',
+      test: function (f) { return (f.flags.single || f.flags.rural) && f.rel < 62; } },
+    { id: 'worker', name: '뜨거운 노동자', desc: '몸을 태워 가족을 세운 사람',
+      test: function (f) { return f.health < 38 && f.net >= 15000; } },
+    { id: 'balance', name: '균형의 지혜자', desc: '어느 것도 놓지 않은 사람',
+      test: function (f) { return f.spread <= 20 && f.mid >= 50; } },
+    { id: 'late', name: '늦게 핀 꽃', desc: '마지막에 빛을 본 사람',
+      test: function (f) { return f.net >= 35000 && f.peakAge >= 58 && f.net50 < f.net * 0.5; } },
+    { id: 'long', name: '긴 여정의 증인', desc: '한 세기를 통과한 사람',
+      test: function (f) { return f.age >= 91; } },
+    { id: 'short', name: '짧은 불꽃', desc: '짧지만 선명했던 삶',
+      test: function (f) { return f.age < 62; } },
+    { id: 'plain', name: '평범한 영웅', desc: '평범한 하루를 8만 번 쌓은 사람', test: function () { return true; } }
+  ];
+
+  RK.COPY_TAIL = '\n\n나도 뽑아보기 → korlife-richkingdom.deed.page\n#대한민국랜덤인생 #인생시뮬레이션 #리치킹덤';
+})();
+
+/* ============================================================
+   대한민국 랜덤 인생 · 엔진 + 화면
+   ============================================================ */
+(function () {
+  'use strict';
+  var RK = window.RK;
+  var D = document;
+  var $ = function (id) { return D.getElementById(id); };
+
+  /* ---------- 작은 도구 ---------- */
+  function clamp(v, a, b) { return v < a ? a : (v > b ? b : v); }
+  function rnd(a, b) { return a + Math.random() * (b - a); }
+  function randInt(a, b) { return Math.floor(rnd(a, b + 1)); }
+  function chance(p) { return Math.random() < p; }
+  function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+  function round(v) { return Math.round(v); }
+  function comma(n) {
+    var s = String(Math.round(Math.abs(n)));
+    return s.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  }
+  function fmtMoney(m) {
+    m = Math.round(m);
+    if (!m) return '0원';
+    var neg = m < 0;
+    var a = Math.abs(m);
+    var eok = Math.floor(a / 10000);
+    var man = a % 10000;
+    var s;
+    if (eok > 0 && man > 0) s = comma(eok) + '억 ' + comma(man) + '만원';
+    else if (eok > 0) s = comma(eok) + '억원';
+    else if (man >= 100) s = comma(man) + '만원';
+    else s = comma(man) + '만원';
+    return (neg ? '-' : '') + s;
+  }
+  function fmtMoneyShort(m) {
+    m = Math.round(m);
+    var neg = m < 0, a = Math.abs(m), s;
+    if (a === 0) s = '0원';
+    else if (a >= 10000) { var e = a / 10000; s = (e >= 10 ? Math.round(e) : Math.round(e * 10) / 10) + '억'; }
+    else s = comma(a) + '만';
+    return (neg ? '-' : '') + s;
+  }
+  function moneyIdx(net) {
+    if (net === 0) return 0;
+    if (net < 0) return clamp(4 + net / 500, 0, 4);
+    return clamp(22 * Math.log(net + 1) / Math.LN10 - 38, 6, 100);
+  }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]; }); }
+  function uniq(arr) { var o = {}, r = []; arr.forEach(function (x) { if (!o[x]) { o[x] = 1; r.push(x); } }); return r; }
+
+  /* ---------- 저장 ---------- */
+  var LS_REC = 'rk_korlife_v1';
+  var LS_CFG = 'rk_korlife_cfg_v1';
+  var lives = [];
+  var cfg = { spd: 1, auto: false };
+
+  function loadStore() {
+    try {
+      var raw = localStorage.getItem(LS_REC);
+      if (raw) { var o = JSON.parse(raw); if (o && o.lives && o.lives.length) lives = o.lives.slice(0, 10); }
+    } catch (e) {}
+    try {
+      var c = JSON.parse(localStorage.getItem(LS_CFG) || '{}');
+      if (c && (c.spd === 1 || c.spd === 2 || c.spd === 4)) cfg.spd = c.spd;
+      cfg.auto = !!c.auto;
+    } catch (e) {}
+  }
+  function saveLives() {
+    try { localStorage.setItem(LS_REC, JSON.stringify({ v: 1, lives: lives.slice(0, 10) })); } catch (e) {}
+  }
+  function saveCfg() {
+    try { localStorage.setItem(LS_CFG, JSON.stringify(cfg)); } catch (e) {}
+  }
+
+  /* ---------- 상태 ---------- */
+  var S = null;
+  var paused = false;
+  var loopT = null;
+  var autoT = null;
+  var view = 'start';
+  var lastSummary = null;
+  var cardCanvas = null;
+
+  /* ---------- 출생 추첨 ---------- */
+  function weightedIndex(weights) {
+    var total = 0, i;
+    for (i = 0; i < weights.length; i++) total += weights[i];
+    var r = Math.random() * total;
+    for (i = 0; i < weights.length; i++) { r -= weights[i]; if (r <= 0) return i; }
+    return weights.length - 1;
+  }
+  function drawYear() {
+    var w = RK.BIRTHS;
+    var idx = weightedIndex(w);
+    return RK.YEARS.min + idx;
+  }
+  function drawRegion() {
+    var idx = weightedIndex(RK.REGIONS.map(function (r) { return r.w; }));
+    return RK.REGIONS[idx];
+  }
+  function drawDecile(region) {
+    var idx = weightedIndex(region.dec);
+    return idx + 1;
+  }
+  function drawBirth() {
+    var region = drawRegion();
+    return {
+      year: drawYear(),
+      region: region,
+      decile: drawDecile(region),
+      male: Math.random() < 0.512
+    };
+  }
+
+  /* ---------- 동기 3명 ---------- */
+  var PEER_NAMES = ['동기 A', '동기 B', '동기 C'];
+
+  function peerBase(track) {
+    return { corp: 30000, gov: 21000, pub: 24500, sme: 11500, tech: 12700, self: 15400, labor: 7000, prof: 40500, free: 9900, retire: 8000 }[track] || 8000;
+  }
+
+  function simPeer(birthYear, region, decile, male, name) {
+    var know = clamp(30 + decile * 2.7 + region.edu * 7 + rnd(-7, 15), 14, 94);
+    var track;
+    if (know >= 70 && decile >= 7) track = chance(0.5) ? 'prof' : 'corp';
+    else if (know >= 62) track = pick(['corp', 'gov', 'pub', 'prof']);
+    else if (know >= 48) track = pick(['sme', 'tech', 'self']);
+    else track = decile <= 3 ? pick(['labor', 'self']) : pick(['self', 'labor', 'sme']);
+
+    var married = chance(0.44 + decile * 0.028);
+    var child = married ? (chance(0.72) ? (chance(0.45) ? 2 : 1) : 0) : 0;
+
+    var net = peerBase(track) * (0.42 + decile * 0.09) * rnd(0.62, 1.5);
+    if (region.id === 'gangnam') net *= 1.28;
+    if (decile >= 9 && region.id === 'gangnam') net *= 1.45;
+    if (track === 'self' && birthYear < 1985) net *= rnd(0.62, 1.25);
+    if (track === 'corp' && birthYear < 1970) net *= 1.18;
+    net = Math.max(net, 400);
+
+    var health = clamp(58 + decile * 0.7 + rnd(-13, 13) - (track === 'labor' ? 5 : 0), 20, 94);
+    var le = 68 + (birthYear - 1960) * 0.335 + (male ? -3.2 : 3.2);
+    var deathAge = Math.round(clamp(le + rnd(-7, 9) + (health - 58) * 0.14, 45, 104));
+    var kidEdu = child > 0 && decile >= 6;
+
+    var f = {
+      net: net, assetIdx: moneyIdx(net), health: health, know: know,
+      rel: clamp(48 + decile * 1.6 + (married ? 12 : -2) + child * 4 + rnd(-10, 10), 10, 96),
+      age: deathAge, child: child, spread: 26, mid: 55, peakAge: 50,
+      flags: { single: !married, bankrupt: chance(0.08) }
+    };
+    var type = classify(f);
+    var jobName = track === 'prof' ? '전문직' : RK.TRACKS[track].name;
+
+    return {
+      name: name, region: region, decile: decile, male: male, track: track, jobName: jobName,
+      married: married, child: child, kidEdu: kidEdu, net: Math.round(net), health: Math.round(health),
+      deathAge: deathAge, know: Math.round(know), type: type, birthYear: birthYear
+    };
+  }
+
+  function makePeers(b) {
+    var others = RK.REGIONS.filter(function (r) { return r.id !== b.region.id; });
+    var pool = others.slice();
+    var peers = [];
+    for (var i = 0; i < 3 && pool.length; i++) {
+      var idx = Math.floor(Math.random() * pool.length);
+      var reg = pool.splice(idx, 1)[0];
+      peers.push(simPeer(b.year, reg, drawDecile(reg), chance(0.5), PEER_NAMES[peers.length]));
+    }
+    while (peers.length < 3) peers.push(simPeer(b.year, pick(others), drawDecile(pick(others)), chance(0.5), PEER_NAMES[peers.length]));
+    return peers;
+  }
+
+  /* ---------- 삶 초기화 ---------- */
+  function newLife(b, quiet) {
+    var reg = b.region;
+    var le = 68 + (b.year - 1960) * 0.335 + (b.male ? -3.2 : 3.2) + rnd(-2.2, 2.2);
+    var deathAge = Math.round(le + rnd(-4, 6));
+    S = {
+      birth: b,
+      year: b.year,
+      age: 0,
+      alive: true,
+      health: clamp(52 + b.decile * 0.95 + (reg.id === 'rural' ? 1 : 0) + rnd(0, 9), 30, 86),
+      know: clamp(15 + b.decile * 1.55 + reg.edu * 4 + rnd(0, 11), 10, 60),
+      rel: clamp(36 + b.decile * 1.05 + rnd(0, 11), 24, 70),
+      cash: 0, stock: 0, coin: 0, estate: 0, debt: 0,
+      house: false, married: false, cohabit: false, child: 0, childPlan: [],
+      grad: false, track: 'student', startAge: 0, payMult: 1, earn: false,
+      flags: {}, memos: [], log: [], timeline: [], doneIds: {},
+      pending: null, peakNet: 0, peakAge: 0, minNet: 0,
+      death: null, deathAge: deathAge, adjusted: false, finished: false, net50: 0,
+      peers: makePeers(b),
+      peerNews: 0, marryAge: 0, childEdu: false, histSeen: {},
+      lastLine: ''
+    };
+    tl(b.year, 0, b.year + '년, ' + reg.name + ' ' + b.decile + '분위 가정에서 태어났다.', 3);
+    pushLog('hist', '첫 울음', reg.name + ', ' + b.decile + '분위 가정의 ' + (b.male ? '아들' : '딸') + '로 태어났다.', 1);
+    if (!quiet) startClock();
+  }
+
+  function startClock() {
+    paused = false;
+    updatePauseBtn();
+    schedule(900);
+  }
+
+  function schedule(delay) {
+    clearTimeout(loopT);
+    loopT = null;
+    if (!S || !S.alive || paused || S.pending) return;
+    loopT = setTimeout(function () {
+      loopT = null;
+      if (!S || !S.alive || paused || S.pending) return;
+      step();
+      if (S && S.alive && !paused && !S.pending) schedule();
+    }, delay === undefined ? tickMs() : delay);
+  }
+
+  function tickMs() {
+    var a = S.age;
+    for (var i = 0; i < RK.STAGES.length; i++) {
+      var st = RK.STAGES[i];
+      if (a >= st.min && a <= st.max) return st.tick / cfg.spd;
+    }
+    return 1000 / cfg.spd;
+  }
+
+  /* ---------- 돈 ---------- */
+  function netWorth() { return S.cash + S.stock + S.coin + S.estate - S.debt; }
+
+  var SHOCK = {
+    1987: { stock: 0.34 }, 1989: { stock: 0.16 },
+    1997: { stock: -0.34, estate: -0.12 }, 1998: { stock: 0.46, estate: -0.05 },
+    2000: { stock: -0.42 }, 2001: { stock: -0.15 },
+    2008: { stock: -0.38, estate: -0.05 }, 2009: { stock: 0.43, estate: 0.05 },
+    2011: { stock: -0.09 }, 2018: { stock: -0.13 },
+    2020: { stock: -0.11, estate: 0.04 }, 2021: { stock: 0.25, estate: 0.22 },
+    2022: { stock: -0.26, estate: -0.06 }, 2024: { stock: 0.09 },
+    2026: { stock: 0.19, estate: 0.03 }
+  };
+
+  function marketTick() {
+    var sh = SHOCK[S.year] || {};
+    var stock = sh.stock !== undefined ? sh.stock : 0.052;
+    var estate = sh.estate !== undefined ? sh.estate : 0.027;
+    S.cash *= 1.015;
+    S.stock *= 1 + stock;
+    if (S.coin) S.coin *= 1 + clamp(rnd(-0.62, 0.9), -0.85, 2.4);
+    if (S.estate) S.estate *= 1 + estate;
+    S.debt *= 1.042;
+    if (S.stock < 1) S.stock = 0;
+    if (S.coin < 1) S.coin = 0;
+  }
+
+  function pension() {
+    var p = 0;
+    if (S.age >= 66) p += 520;
+    if (S.flags.pension) p += 780;
+    if (S.track === 'gov' || S.track === 'pub') p += 820;
+    return p;
+  }
+
+  function workIncome() {
+    if (S.track === 'student' || S.track === 'none' || S.track === 'retire') return 0;
+    var t = RK.TRACKS[S.track];
+    if (!t) return 0;
+    var yrs = Math.max(0, S.age - (S.startAge || 23));
+    var pay = t.pay * Math.pow(1 + t.grow, yrs) * S.payMult;
+    if (S.age >= 70) pay *= 0.12;
+    else if (S.age >= 66) pay *= S.flags.keepWork ? 0.5 : 0.3;
+    else if (S.age >= 61) pay *= S.flags.keepWork ? 0.75 : 0.55;
+    pay = Math.min(pay, t.cap * S.payMult);
+    if (S.track === 'self' || S.track === 'free') pay *= rnd(0.72, 1.32);
+    return Math.max(0, pay);
+  }
+
+  function housekeepingTick() {
+    if (!S.earn) return;
+    var reg = S.birth.region;
+    var inc = workIncome();
+    if (S.age >= 19) inc += pension();
+    if (S.married) inc += (1850 + S.birth.decile * 60) * rnd(0.85, 1.15);
+    if (S.flags.sidejob) inc += 430;
+    if (S.flags.sidejob2) inc += 680;
+    if (S.flags.rent) inc += 620;
+    if (S.age < 19 && S.birth.decile >= 8) inc += 150;
+
+    var cost = 1050 * reg.cost;
+    if (S.married) cost += 600;
+    cost += S.child * 430;
+    if (S.child > 0 && S.age >= 38 && S.age <= 56) cost += 380;
+    if (S.flags.rural) cost *= 0.84;
+    cost += S.house ? 280 : 620 * reg.cost;
+    if (S.cohabit) cost += 360;
+    if (S.age >= 60) cost += 350;
+    if (S.age >= 75) cost += 700;
+    cost += inc * 0.48;
+
+    var debtService = Math.min(S.debt * 0.028, 900);
+    var net = inc - cost - debtService;
+    if (net < 0) net = Math.max(net, -Math.min(700, inc * 0.3));
+    S.cash += net;
+    if (S.cash < 0) { S.debt += -S.cash; S.cash = 0; }
+    if (netWorth() < -1200 && S.debt > 1500 && chance(0.1)) {
+      S.debt *= 0.35;
+      S.flags.bankrupt = 1;
+      S.rel = clamp(S.rel - 3, 0, 100);
+      pushLog('life', '빚을 정리했다', '파산 절차를 밟았다. 채무는 줄었고, 이름은 오래 남았다.');
+      tl(S.year, S.age, '파산과 함께 빚을 정리했다.', 2);
+    }
+    S.debt = Math.max(0, S.debt - Math.min(S.debt, S.debt * 0.012));
+  }
+
+  /* ---------- 몸과 마음 ---------- */
+  function bodyTick() {
+    var d = 0;
+    if (S.age > 25) d -= 0.3;
+    if (S.age > 45) d -= 0.24;
+    if (S.age > 65) d -= 0.4;
+    if (S.age > 80) d -= 0.7;
+    if (S.married) d += 0.05;
+    if (S.flags.rural) d += 0.08;
+    S.health += d;
+    if (S.age > 42 && chance(0.02)) {
+      var hit = rnd(4, 11);
+      S.health -= hit;
+      pushLog('life', '몸이 보내온 신호', '며칠 앓았다. 건강이 ' + Math.round(hit) + '만큼 빠졌다.');
+    }
+    if (S.age <= 19) S.know += rnd(0.55, 1.35) * (1 + S.birth.decile * 0.02);
+    else S.know -= 0.22;
+    if (S.flags.study) S.know += 0.6;
+    if (S.married) S.rel += 0.03;
+    if (S.age > 50) S.rel -= 0.24;
+    if (S.age > 65) S.rel -= 0.3;
+    if (S.child > 0) S.rel += 0.06;
+    S.health = clamp(S.health, 0, 100);
+    S.know = clamp(S.know, 0, 100);
+    S.rel = clamp(S.rel, 0, 100);
+  }
+
+  function childrenTick() {
+    if (!S.childPlan.length) return;
+    for (var i = S.childPlan.length - 1; i >= 0; i--) {
+      if (S.age >= S.childPlan[i]) {
+        S.childPlan.splice(i, 1);
+        S.child += 1;
+        tl(S.year, S.age, '아이가 태어났다. 이제 가족이 ' + (S.child + 1) + '명이다.', 2);
+        pushLog('life', '가족이 늘었다', '아이 울음소리에 집이 좁아졌다. 관계 +6');
+        S.rel = clamp(S.rel + 4, 0, 100);
+        S.health = clamp(S.health - 1, 0, 100);
+      }
+    }
+  }
+
+  /* ---------- 기록 ---------- */
+  function tl(y, age, t, imp) {
+    if (!S) return;
+    S.timeline.push({ y: y, age: age, t: t, imp: imp || 1 });
+    if (S.timeline.length > 26) {
+      var low = 0;
+      for (var i = 1; i < S.timeline.length; i++) if (S.timeline[i].imp < S.timeline[low].imp) low = i;
+      if (low > 0) S.timeline.splice(low, 1); else S.timeline.shift();
+    }
+  }
+
+  function pushLog(kind, main, sub, big) {
+    if (!S) return;
+    var item = { k: kind, y: S.year, age: S.age, t: main, s: sub || '', big: !!big };
+    S.log.push(item);
+    if (S.log.length > 140) S.log.shift();
+    if (!itemSilent) addFeed(item);
+    S.lastLine = main + (sub ? ' ' + sub : '');
+  }
+  var itemSilent = false;
+
+  /* ---------- 연도별 잔문 ---------- */
+  var FLAVOR = {
+    child: ['단팥빵 하나가 세상에서 제일 비쌌다.', '운동장 흙먼지가 옷에 다 묻었다.', '형이나 누나의 옷을 물려 입었다.',
+      '골목 끝 문방구에서 딱지를 샀다.', '여름밤에 부채질을 하며 잠들었다.', '엄마가 부르는 소리에 집으로 뛰었다.'],
+    teen: ['야자 시간에 창밖만 봤다.', '교복 바짓단을 줄였다 늘였다 했다.', '첫 짝사랑의 이름을 일기장에 적었다.',
+      '버스에서 졸다가 두 정거장을 지나쳤다.', '시험 성적표 앞에서 한참을 앉아 있었다.', '친구와 라면을 하나 시켜 나눠 먹었다.'],
+    young: ['첫 월급으로 부모님께 봉투를 드렸다.', '자취방에 책상을 하나 들였다.', '새벽 택시비가 아까워 걸어갔다.',
+      '동아리 회비를 내고 사람들을 만났다.', '이력서를 열 번쯤 고쳐 썼다.', '친구 셋이 모여 각자의 꿈을 말했다.'],
+    adult: ['주말에 가구를 조립했다.', '점심 메뉴를 고르는 데 10분을 썼다.', '아이 손을 잡고 유치원에 갔다.',
+      '명절에 고속도로에서 네 시간을 보냈다.', '회식 자리에서 웃다가 문득 창밖을 봤다.', '은행 앱 숫자를 하루에 세 번 봤다.',
+      '부모님께 전화를 걸었다가 그냥 안부만 물었다.'],
+    mid: ['계단을 오르다 숨이 찼다.', '동창회에서 다들 나이를 먹은 걸 확인했다.', '집 앞 산책로를 처음 걸었다.',
+      '안경 도수를 다시 맞췄다.', '아이 방 문이 닫혀 있는 시간이 길어졌다.', '부모님 병원비를 계산하고 나왔다.'],
+    old: ['아침에 약을 먹는 순서가 정해졌다.', '공원 벤치의 내 자리가 생겼다.', '오래된 사진을 꺼내 봤다.',
+      '동네 사람이 내 이름을 먼저 불렀다.', '손녀가 그린 그림을 냉장고에 붙였다.', '저녁 뉴스를 보다 말고 잠들었다.']
+  };
+  var DECADE = {
+    1970: ['연탄불 위에 라면을 끓였다.', '텔레비전이 집에 처음 들어왔다.', '새마을 노래를 학교에서 배웠다.'],
+    1980: ['프로야구가 시작됐다. 온 동네가 야구 얘기였다.', '삐삐를 찼다.', '형광등 아래에서 야자를 했다.'],
+    1990: ['PC통신 하이텔에 접속했다.', '첫 CD를 샀다.', 'IMF 뉴스가 아침부터 저녁까지 이어졌다.'],
+    2000: ['폴더폰이 슬라이드폰이 됐다.', '미니홈피 배경음악을 골랐다.', '버스에서 MP3를 들었다.'],
+    2010: ['카카오톡 단톡방이 하루 종일 울렸다.', '배달 앱으로 첫 주문을 했다.', '지하철에서 넷플릭스를 봤다.'],
+    2020: ['재택근무 화면 뒤로 고양이가 지나갔다.', '무인 매장에서 계산했다.', 'AI에게 메일 초안을 맡겼다.'],
+    2030: ['자율주행 버스가 동네를 돌았다.', '로봇이 택배를 문 앞에 두고 갔다.', '회의는 대부분 아바타로 했다.'],
+    2050: ['여름이 두 달 길어졌다.', '도시의 그늘이 복지가 됐다.', '학교가 노인복지관으로 바뀌었다.']
+  };
+
+  function flavor() {
+    var pool;
+    if (S.age <= 12) pool = FLAVOR.child;
+    else if (S.age <= 19) pool = FLAVOR.teen;
+    else if (S.age <= 29) pool = FLAVOR.young;
+    else if (S.age <= 49) pool = FLAVOR.adult;
+    else if (S.age <= 69) pool = FLAVOR.mid;
+    else pool = FLAVOR.old;
+    if (chance(0.62)) pushLog('life', pick(pool));
+    var dec = Math.floor(S.year / 10) * 10;
+    if (DECADE[dec] && (S.year % 10 === 0 || chance(0.35))) pushLog('life', pick(DECADE[dec]));
+  }
+
+  /* ---------- 현대사 ---------- */
+  function historyTick() {
+    var ev = null;
+    for (var i = 0; i < RK.HISTORY.length; i++) if (RK.HISTORY[i].y === S.year) { ev = RK.HISTORY[i]; break; }
+    if (!ev || S.histSeen[ev.y]) return;
+    S.histSeen[ev.y] = 1;
+    pushLog('hist', ev.t + (ev.f ? ' (가상)' : ''), ev.b, 1);
+    tl(ev.y, S.age, ev.t + (ev.f ? ' (가상)' : ''), ev.choice ? 3 : 1);
+    if (ev.fx) {
+      if (ev.fx.health) S.health = clamp(S.health + ev.fx.health, 0, 100);
+      if (ev.fx.know) S.know = clamp(S.know + ev.fx.know, 0, 100);
+      if (ev.fx.rel) S.rel = clamp(S.rel + ev.fx.rel, 0, 100);
+      if (ev.fx.money && S.earn) S.cash += ev.fx.money * 100;
+    }
+    if (ev.y === 1997) {
+      if (S.track === 'self' || S.track === 'sme') S.payMult *= 0.86;
+      if (S.age >= 20 && S.age <= 62) openHistoryChoice('imf');
+    } else if (ev.y === 2008) {
+      if (S.age >= 25) openHistoryChoice('gfc');
+    } else if (ev.y === 2020) {
+      if (S.age >= 25) openHistoryChoice('covid');
+    } else if (ev.y === 2026) {
+      if (S.age >= 20 && S.age <= 66) openHistoryChoice('ai');
+    }
+  }
+
+  /* ---------- 선택지 ---------- */
+  function reqText(req) {
+    var out = [];
+    if (req.know) out.push('지식 ' + req.know);
+    if (req.cash) out.push('현금 ' + fmtMoney(req.cash));
+    if (req.net) out.push('순자산 ' + fmtMoney(req.net));
+    if (req.estate) out.push('부동산 ' + fmtMoney(req.estate));
+    if (req.child) out.push('자녀 ' + req.child + '명');
+    if (req.male) out.push('남성');
+    if (req.track) out.push(RK.TRACKS[req.track].name);
+    if (req.decileMax) out.push(req.decileMax + '분위 이하');
+    return out.join(' · ');
+  }
+  function reqOk(req) {
+    if (!req) return true;
+    if (req.know && S.know < req.know) return false;
+    if (req.cash && S.cash + S.stock + S.coin < req.cash) return false;
+    if (req.net && netWorth() < req.net) return false;
+    if (req.estate && S.estate < req.estate) return false;
+    if (req.child && S.child < req.child) return false;
+    if (req.male && !S.birth.male) return false;
+    if (req.track && S.track !== req.track) return false;
+    if (req.decileMax && S.birth.decile > req.decileMax) return false;
+    return true;
+  }
+
+  function openHistoryChoice(id) {
+    var ch = null;
+    for (var i = 0; i < RK.HISTORY_CHOICES.length; i++) if (RK.HISTORY_CHOICES[i].id === id) ch = RK.HISTORY_CHOICES[i];
+    if (!ch || S.doneIds[ch.id]) return;
+    setChoice(ch);
+  }
+
+  function choiceFor(age) {
+    for (var i = 0; i < RK.CHOICES.length; i++) {
+      var c = RK.CHOICES[i];
+      if (c.at === age && !S.doneIds[c.id]) return c;
+    }
+    return null;
+  }
+
+  function setChoice(ch) {
+    S.pending = { kind: 'choice', ch: ch };
+    paused = true;
+    renderNow();
+    if (cfg.auto) {
+      clearTimeout(autoT);
+      autoT = setTimeout(function () {
+        if (!S || !S.pending || S.pending.kind !== 'choice') return;
+        autoPick();
+      }, 780 / cfg.spd);
+    }
+  }
+
+  function autoPick() {
+    var ch = S.pending.ch;
+    var avail = [];
+    var i;
+    for (i = 0; i < ch.opts.length; i++) if (reqOk(ch.opts[i].req)) avail.push(i);
+    if (!avail.length) avail = [0];
+    var bag = [];
+    for (i = 0; i < avail.length; i++) {
+      var w = ch.opts[avail[i]].w || 1;
+      for (var k = 0; k < w; k++) bag.push(avail[i]);
+    }
+    chooseOption(pick(bag), true);
+  }
+
+  function chooseOption(idx, auto) {
+    if (!S || !S.pending || S.pending.kind !== 'choice') return;
+    var ch = S.pending.ch;
+    var opt = ch.opts[idx];
+    if (!opt || !reqOk(opt.req)) return;
+    S.doneIds[ch.id] = 1;
+    S.pending = null;
+    applyFx(opt.fx);
+    if (opt.set) for (var k in opt.set) S.flags[k] = opt.set[k];
+    if (opt.sp) special(opt.sp, opt);
+    var label = (auto ? '자동 · ' : '') + opt.k;
+    pushLog('choiceok', label, opt.log, 1);
+    var bigIds = ['high17', 'exam19', 'work23', 'marry29', 'house37', 'retire65', 'imf', 'gfc', 'covid', 'ai'];
+    var isHist = ['imf', 'gfc', 'covid', 'ai'].indexOf(ch.id) >= 0;
+    var tlText = isHist ? ch.title.replace(/^[0-9]{4} · /, '') + ' · ' + opt.k : (bigIds.indexOf(ch.id) >= 0 ? opt.k + ' — ' + ch.title : opt.k);
+    tl(S.year, S.age, tlText, bigIds.indexOf(ch.id) >= 0 ? 2 : 1);
+    paused = false;
+    render();
+    updatePauseBtn();
+    schedule(tickMs() * 0.35);
+  }
+
+  function applyFx(fx) {
+    if (!fx) return;
+    if (fx.health) S.health = clamp(S.health + fx.health, 0, 100);
+    if (fx.know) S.know = clamp(S.know + fx.know, 0, 100);
+    if (fx.rel) S.rel = clamp(S.rel + (fx.rel > 0 ? fx.rel * 0.72 : fx.rel), 0, 100);
+    if (fx.cash) {
+      S.cash += fx.cash;
+      if (S.cash < 0) { S.debt += -S.cash; S.cash = 0; }
+    }
+  }
+
+  function buyHouse(price) {
+    var down = Math.min(S.cash + S.stock + S.coin, price * 0.32);
+    S.cash += S.stock + S.coin;
+    S.stock = 0; S.coin = 0;
+    S.cash = Math.max(0, S.cash - down);
+    var loan = price - down;
+    S.debt += loan;
+    S.estate += price;
+    S.house = true;
+    tl(S.year, S.age, '내 집을 샀다. ' + fmtMoney(price) + ' 중 ' + fmtMoney(loan) + '을 빌렸다.', 3);
+  }
+
+  function special(sp, opt) {
+    var reg = S.birth.region;
+    if (sp === 'college') {
+      S.grad = true;
+      if (S.birth.decile <= 5) { S.debt += 900; pushLog('life', '학자금 대출', '등록금 900만원을 빌렸다.'); }
+      else S.cash += 600;
+    } else if (sp === 'grad') {
+      S.grad = true; S.track = 'student'; S.startAge = S.age;
+    } else if (sp === 'jobCorp') {
+      S.track = 'corp'; S.startAge = S.age; S.payMult = 1; S.earn = true; S.health = clamp(S.health - 3, 0, 100);
+    } else if (sp === 'jobGov') {
+      S.track = 'gov'; S.startAge = S.age; S.payMult = 1; S.earn = true;
+    } else if (sp === 'jobSme') {
+      S.track = 'sme'; S.startAge = S.age; S.payMult = 1; S.earn = true;
+    } else if (sp === 'jobTech') {
+      S.track = 'tech'; S.startAge = S.age; S.payMult = 1; S.earn = true;
+    } else if (sp === 'jobLabor') {
+      S.track = 'labor'; S.startAge = S.age; S.payMult = 1; S.earn = true;
+    } else if (sp === 'jobFree') {
+      S.track = 'free'; S.startAge = S.age; S.payMult = 1; S.earn = true;
+    } else if (sp === 'jobSelf') {
+      S.track = 'self'; S.startAge = S.age; S.payMult = 1; S.earn = true; S.cash = Math.max(0, S.cash - 800);
+    } else if (sp === 'army') {
+      S.health = clamp(S.health + 5, 0, 100); S.startAge = S.age + 2;
+    } else if (sp === 'marry') {
+      S.married = true; S.marryAge = S.age;
+      S.cash = Math.max(0, S.cash - 2500);
+      if (S.cash < 1200) S.debt += 800;
+      S.childPlan = [S.age + 2];
+      if (S.age <= 34) S.childPlan.push(S.age + 5);
+    } else if (sp === 'cohabit') {
+      S.cohabit = true;
+      S.childPlan = [S.age + 3];
+    } else if (sp === 'single') {
+      S.flags.single = 1;
+    } else if (sp === 'side') {
+      S.flags.sidejob = 1;
+    } else if (sp === 'sideBig') {
+      S.flags.sidejob2 = 1;
+    } else if (sp === 'move') {
+      if (S.track === 'student' || S.track === 'none') { S.track = 'corp'; S.startAge = S.age; S.earn = true; }
+      S.payMult *= 1.18; S.health = clamp(S.health - 2, 0, 100);
+    } else if (sp === 'promote') {
+      S.payMult *= 1.12;
+    } else if (sp === 'house') {
+      var price = reg.house * Math.pow(1.028, S.year - 2025);
+      if (S.flags.rural) price *= 0.55;
+      buyHouse(price);
+    } else if (sp === 'houseRural') {
+      buyHouse(reg.house * 0.45 * Math.pow(1.02, S.year - 2025));
+      S.flags.rural = 1;
+    } else if (sp === 'allocCash') {
+      var move = S.stock * 0.6;
+      S.cash += move; S.stock -= move;
+    } else if (sp === 'allocStock') {
+      var toS = S.cash * 0.6;
+      S.stock += toS; S.cash -= toS;
+    } else if (sp === 'allocEstate') {
+      S.cash = Math.max(0, S.cash - 300);
+      S.flags.cheongyak = 1;
+    } else if (sp === 'allocCoin') {
+      var toC = S.cash * 0.14;
+      S.coin += toC; S.cash -= toC;
+    } else if (sp === 'cutLoss') {
+      S.cash += S.stock * 0.62; S.stock = 0;
+      S.cash += S.coin * 0.45; S.coin = 0;
+    } else if (sp === 'buyDip') {
+      var half = S.cash * 0.5;
+      S.stock += half; S.cash -= half;
+    } else if (sp === 'expand') {
+      S.payMult *= 1.22; S.track = 'self';
+    } else if (sp === 'allocSafe') {
+      S.cash += S.stock * 0.7; S.stock *= 0.3;
+      S.cash += S.coin; S.coin = 0;
+    } else if (sp === 'rural') {
+      S.flags.rural = 1; S.payMult *= 0.7;
+    } else if (sp === 'pension') {
+      S.flags.pension = 1;
+    } else if (sp === 'rent') {
+      S.flags.rent = 1;
+    } else if (sp === 'keepWork') {
+      S.flags.keepWork = 1;
+    } else if (sp === 'grandchild') {
+      S.rel = clamp(S.rel + 4, 0, 100);
+    } else if (sp === 'lastGamble') {
+      if (chance(0.45)) { S.cash += 3000; pushLog('life', '마지막 도전이 통했다', '3,000만원이 늘었다.'); }
+      else { S.cash = Math.max(0, S.cash - 2000); pushLog('life', '마지막 도전은 실패', '2,000만원을 잃었다.'); }
+    } else if (sp === 'eduChild') {
+      S.childEdu = true;
+    }
+  }
+
+  /* ---------- 성찰 ---------- */
+  function reflectCheck() {
+    var q = RK.REFLECT[S.age];
+    if (!q || S.doneIds['rf' + S.age]) return false;
+    S.doneIds['rf' + S.age] = 1;
+    S.pending = { kind: 'reflect', age: S.age, q: q };
+    paused = true;
+    openReflect();
+    if (cfg.auto) {
+      clearTimeout(autoT);
+      autoT = setTimeout(function () {
+        if (S && S.pending && S.pending.kind === 'reflect') closeReflect(true);
+      }, 900 / cfg.spd);
+    }
+    return true;
+  }
+
+  function openReflect() {
+    $('rMeta').textContent = S.age + '세 · ' + S.year + '년';
+    $('rQ').textContent = S.pending.q;
+    $('rMemo').value = '';
+    $('rNote').textContent = cfg.auto ? '자동 결정 중입니다. 남기지 않고 지나갑니다.' : '남긴 말은 엔딩의 인생 카드에 함께 담깁니다.';
+    $('mReflect').hidden = false;
+    render();
+  }
+
+  function closeReflect(skip) {
+    var txt = skip ? '' : ($('rMemo').value || '').trim();
+    var p = S.pending;
+    $('mReflect').hidden = true;
+    if (!p) return;
+    if (txt) {
+      S.memos.push({ age: p.age, year: S.year, q: p.q, t: txt.slice(0, 46) });
+      pushLog('choiceok', p.age + '세, 스스로에게 남긴 말', '"' + txt.slice(0, 46) + '"');
+      tl(S.year, S.age, '스스로에게: "' + txt.slice(0, 46) + '"', 2);
+    } else {
+      pushLog('life', p.age + '세 · 한참 생각하다 지나갔다.');
+    }
+    S.pending = null;
+    paused = false;
+    render();
+    updatePauseBtn();
+    schedule(tickMs() * 0.5);
+  }
+
+  /* ---------- 한 해 ---------- */
+  function step(silent) {
+    if (!S || !S.alive) return;
+    itemSilent = !!silent;
+    S.age += 1;
+    S.year += 1;
+
+    historyTick();
+    if (S.pending) { itemSilent = false; render(); return; }
+
+    marketTick();
+    housekeepingTick();
+    bodyTick();
+    childrenTick();
+    flavor();
+
+    var n = netWorth();
+    if (n > S.peakNet) { S.peakNet = n; S.peakAge = S.age; }
+    if (n < S.minNet) S.minNet = n;
+
+    if (!S.net50 && S.age >= 50) S.net50 = n;
+    if (!S.adjusted && S.age >= 60) {
+      S.adjusted = true;
+      S.deathAge = Math.round(clamp(S.deathAge + (S.health - 58) * 0.16, 52, 106));
+    }
+
+    if (S.age === 26 && !S.earn) {
+      S.track = 'sme'; S.startAge = 26; S.earn = true;
+      pushLog('life', '일자리를 구했다', '학교를 떠나 중소기업에 들어갔다. 이제 내 월급으로 산다.');
+      tl(S.year, S.age, '중소기업에 취업했다.', 2);
+    }
+
+    var newsAge = [24, 33, 45, 60, 70];
+    if (newsAge.indexOf(S.age) >= 0) pushPeerNews(S.age);
+
+    if (!S.pending) {
+      var ch = choiceFor(S.age);
+      if (ch) setChoice(ch);
+    }
+    if (!S.pending && !reflectCheck()) { /* 지나감 */ }
+
+    if (!S.pending) {
+      var cause = null;
+      if (S.health <= 0) cause = '병환';
+      else if (S.age >= S.deathAge) cause = S.age >= 85 ? '노환' : (S.age < 60 ? '병환' : '노환');
+      else if (S.age >= 60 && S.health < 26 && chance(0.14)) cause = '병환';
+      if (cause) { die(cause, silent); return; }
+    }
+
+    itemSilent = false;
+    if (!silent) render();
+  }
+
+  function pushPeerNews(age) {
+    var i, p, line;
+    var pool = S.peers.slice();
+    var target = pool[S.peerNews % pool.length];
+    S.peerNews++;
+    if (!target) return;
+    if (age === 24) {
+      line = '대학 진학 후 ' + (target.track === 'labor' ? '현장 일을 시작했다' : target.jobName + '에 들어갔다');
+    } else if (age === 33) {
+      line = target.married ? '결혼해 ' + (target.child || 1) + '명의 아이를 두었다' : '혼자만의 속도로 살고 있다';
+    } else if (age === 45) {
+      line = target.net > 30000 ? '집을 사고 자산이 ' + fmtMoney(target.net) + '을 넘었다' : '월급과 생활비 사이에서 균형을 잡았다';
+    } else if (age === 60) {
+      line = '은퇴를 앞두고 자산 ' + fmtMoney(target.net) + ', 건강 ' + target.health;
+    } else {
+      line = target.deathAge <= age ? '세상을 떠났다 (' + target.deathAge + '세)' : '아직 ' + target.region.name + '에서 지내고 있다';
+    }
+    pushLog('peer', target.name + ' · ' + target.region.name + ' · ' + target.decile + '분위', age + '세, ' + line);
+  }
+
+  function die(cause, silent) {
+    S.alive = false;
+    S.death = { year: S.year, age: S.age, cause: cause };
+    S.health = Math.max(0, S.health);
+    tl(S.year, S.age, S.age + '세, ' + cause + '으로 세상을 떠났다.', 3);
+    pushLog('hist', S.year + ' · 마지막 날', S.age + '세, ' + cause + '. 삶이 여기서 끝났다.', 1);
+    render();
+    setTimeout(finishLife, silent ? 0 : 1100);
+  }
+
+  function finishLife() {
+    if (!S || S.finished || !S.death) return;
+    S.finished = true;
+    var sum = buildSummary();
+    saveLife(sum);
+    showEnding(sum, true);
+  }
+
+  /* ---------- 유형 ---------- */
+  function classify(f) {
+    for (var i = 0; i < RK.TYPES.length; i++) {
+      try { if (RK.TYPES[i].test(f)) return RK.TYPES[i]; } catch (e) {}
+    }
+    return RK.TYPES[RK.TYPES.length - 1];
+  }
+
+  function features() {
+    var n = netWorth();
+    var ai = moneyIdx(n);
+    var vals = [S.health, S.know, S.rel, ai];
+    var mn = Math.min.apply(null, vals), mx = Math.max.apply(null, vals);
+    var mid = (S.health + S.know + S.rel + ai) / 4;
+    return {
+      net: n, assetIdx: ai, health: S.health, know: S.know, rel: S.rel,
+      age: S.age, child: S.child, flags: S.flags, minNet: S.minNet,
+      peakAge: S.peakAge, net50: S.net50 || 0, spread: mx - mn, mid: mid
+    };
+  }
+
+  function buildSummary() {
+    var f = features();
+    var type = classify(f);
+    var n = Math.round(f.net);
+    var others = S.peers;
+    var rankNet = 1, rankHealth = 1, i;
+    for (i = 0; i < others.length; i++) {
+      if (others[i].net > n) rankNet++;
+      if (others[i].health > f.health) rankHealth++;
+    }
+    var best = '건강', bv = f.health;
+    if (f.know > bv) { best = '지식'; bv = f.know; }
+    if (f.rel > bv) { best = '관계'; bv = f.rel; }
+    var worst = '건강', wv = f.health;
+    if (f.know < wv) { worst = '지식'; wv = f.know; }
+    if (f.rel < wv) { worst = '관계'; wv = f.rel; }
+
+    var lines = [];
+    lines.push('총 ' + S.age + '년을 살았고, 마지막 순자산은 ' + fmtMoney(n) + '입니다.');
+    lines.push('가장 높은 지표는 ' + best + ' ' + Math.round(bv) + ', 가장 낮은 지표는 ' + worst + ' ' + Math.round(wv) + '입니다.');
+    lines.push('같은 해 태어난 4명 중 자산 ' + rankNet + '위, 건강 ' + rankHealth + '위였습니다.');
+    if (S.married) lines.push('한 사람과 ' + Math.max(0, S.age - S.marryAge) + '년을 함께 살았습니다.');
+    else if (S.cohabit) lines.push('혼인신고 없이 한 사람과 오래 살았습니다.');
+    else lines.push('끝까지 자기 몫의 삶을 혼자 지켰습니다.');
+
+    return {
+      v: 1, ts: Date.now(),
+      birth: {
+        year: S.birth.year, regionId: S.birth.region.id, region: S.birth.region.name,
+        decile: S.birth.decile, male: S.birth.male
+      },
+      death: { year: S.death.year, age: S.death.age, cause: S.death.cause },
+      stats: { health: Math.round(f.health), know: Math.round(f.know), rel: Math.round(f.rel), assetIdx: Math.round(f.assetIdx) },
+      money: { net: n },
+      type: { id: type.id, name: type.name, desc: type.desc },
+      flags: {
+        married: S.married, child: S.child, house: S.house, grad: S.grad,
+        track: S.track, trackName: RK.TRACKS[S.track].name, rural: !!S.flags.rural, single: !!S.flags.single
+      },
+      timeline: S.timeline.slice(),
+      memos: S.memos.slice(),
+      peers: S.peers.map(function (p) {
+        return {
+          name: p.name, region: p.region.name, decile: p.decile, male: p.male, jobName: p.jobName,
+          net: p.net, health: p.health, deathAge: p.deathAge, married: p.married, child: p.child,
+          type: { name: p.type.name, desc: p.type.desc }
+        };
+      }),
+      rank: { net: rankNet, health: rankHealth },
+      lines: lines
+    };
+  }
+
+  function saveLife(sum) {
+    var dup = lives.filter(function (x) { return x.ts === sum.ts; }).length;
+    if (!dup) { lives.unshift(sum); lives = lives.slice(0, 10); saveLives(); renderPast(); }
+  }
+
+  /* ============================================================
+     화면
+     ============================================================ */
+  function showView(name) {
+    view = name;
+    $('vStart').hidden = name !== 'start';
+    $('vLife').hidden = name !== 'life';
+    $('vEnd').hidden = name !== 'end';
+    $('barStart').hidden = name !== 'start';
+    $('barLife').hidden = name !== 'life';
+    $('barEnd').hidden = name !== 'end';
+    $('hdrSub').textContent = name === 'start' ? '출생은 선택할 수 없습니다'
+      : name === 'life' ? '삶이 흐르는 중' : '이 삶의 결';
+    $('hdrPill').textContent = name === 'life' && S ? S.year + '년'
+      : (name === 'end' && lastSummary ? lastSummary.birth.year + '년생' : '1960—2015');
+    var vs = D.querySelector('.views');
+    if (vs) vs.scrollTop = 0;
+    window.scrollTo(0, 0);
+  }
+
+  function render() {
+    if (!S) return;
+    $('lYear').textContent = S.year;
+    $('lAge').textContent = S.age + '세';
+    $('lIdent').innerHTML = '<b>' + esc(S.birth.region.name) + '</b>' +
+      S.birth.decile + '분위 · ' + (S.birth.male ? '남' : '여');
+    $('hdrPill').textContent = S.year + '년';
+
+    var n = netWorth();
+    var mi = moneyIdx(n);
+    setBar('barHealth', S.health); $('valHealth').textContent = Math.round(S.health);
+    setBar('barMoney', mi); $('valMoney').textContent = fmtMoneyShort(n);
+    setBar('barKnow', S.know); $('valKnow').textContent = Math.round(S.know);
+    setBar('barRel', S.rel); $('valRel').textContent = Math.round(S.rel);
+
+    var names = ['유년기', '청년기', '장년기', '중년기', '노년기'];
+    var bounds = [[0, 15], [16, 29], [30, 49], [50, 69], [70, 200]];
+    var kids = $('chapters').children;
+    for (var i = 0; i < kids.length; i++) {
+      kids[i].className = 'chap' + (S.age > bounds[i][1] ? ' past doney' : (S.age >= bounds[i][0] && S.age <= bounds[i][1] ? ' on doney' : ''));
+      kids[i].lastChild.textContent = names[i];
+    }
+    $('nowYear').textContent = S.year + '년';
+    $('feedCount').textContent = S.log.length + '줄';
+    renderNow();
+  }
+
+  function setBar(id, v) {
+    var el = $(id);
+    if (el) el.style.width = clamp(v, 0, 100).toFixed(1) + '%';
+  }
+
+  function role() {
+    if (S.age < 7) return '어린아이';
+    if (S.age < 13) return '초등학생';
+    if (S.age < 16) return '중학생';
+    if (S.age < 19) return '고등학생';
+    if (S.track === 'student') return S.grad ? '대학원생' : '대학생';
+    if (S.track === 'retire') return '은퇴 ' + Math.max(1, S.age - 65) + '년차';
+    if (S.age >= 65) return (S.flags.keepWork ? '계약직 ' : '은퇴 후 ') + (S.age - 64) + '년차';
+    var t = (RK.TRACKS[S.track] || { name: '무직' }).name;
+    var yrs = S.age - (S.startAge || S.age);
+    if (yrs <= 0) return t + ' 1년차';
+    return t + ' ' + (yrs + 1) + '년차';
+  }
+
+  function renderNow() {
+    var p = S.pending;
+    var opts = $('nowOpts');
+    var done = $('nowDone');
+    if (p && p.kind === 'choice') {
+      $('nowKicker').textContent = '갈림길';
+      $('nowQ').textContent = p.ch.title;
+      $('nowB').textContent = p.ch.body;
+      $('nowB').hidden = false;
+      done.hidden = true;
+      opts.innerHTML = '';
+      opts.hidden = false;
+      p.ch.opts.forEach(function (o, i) {
+        var ok = reqOk(o.req);
+        var b = D.createElement('button');
+        b.className = 'opt' + (ok ? '' : ' lock');
+        b.setAttribute('data-i', i);
+        b.disabled = !ok;
+        b.innerHTML = '<span class="ot"><b>' + esc(o.k) + '</b><i>' + esc(ok ? (o.d || '') : ('필요: ' + reqText(o.req))) + '</i></span>' +
+          '<span class="oa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"></path></svg></span>';
+        b.addEventListener('click', function () { chooseOption(i, false); });
+        opts.appendChild(b);
+      });
+      D.getElementById('nowCard').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+      return;
+    }
+    $('nowKicker').textContent = '지금';
+    $('nowQ').textContent = role();
+    var last = S.log.length ? S.log[S.log.length - 1] : null;
+    $('nowB').textContent = last ? last.t + (last.s ? ' ' + last.s : '') : '삶이 흐르는 중입니다.';
+    $('nowB').hidden = false;
+    opts.innerHTML = '';
+    opts.hidden = true;
+    if (p && p.kind === 'reflect') { done.hidden = true; return; }
+    done.hidden = false;
+    $('nowDoneText').textContent = paused ? '일시정지되어 있습니다.' : '삶이 흐르고 있습니다.';
+  }
+
+  /* ---------- feed ---------- */
+  function addFeed(item) {
+    var feed = $('feed');
+    if (!feed || view !== 'life') return;
+    var el = D.createElement('div');
+    el.className = 'fi ' + (item.k || '');
+    var t = item.k === 'life' ? esc(item.t) + (item.s ? ' ' + esc(item.s) : '')
+      : '<b>' + esc(item.t) + '</b>' + (item.s ? ' ' + esc(item.s) : '');
+    el.innerHTML = '<span class="fy">' + (item.y || '') + '</span><span class="ft">' + t + '</span>';
+    feed.appendChild(el);
+    while (feed.children.length > 60) feed.removeChild(feed.firstChild);
+    requestAnimationFrame(function () { feed.scrollTop = feed.scrollHeight; });
+  }
+
+  function clearFeed() {
+    var f = $('feed');
+    if (f) f.innerHTML = '';
+  }
+
+  function syncFeed(n) {
+    clearFeed();
+    if (!S) return;
+    var from = Math.max(0, S.log.length - (n || 40));
+    for (var i = from; i < S.log.length; i++) addFeed(S.log[i]);
+    var f = $('feed');
+    if (f) requestAnimationFrame(function () { f.scrollTop = f.scrollHeight; });
+  }
+
+  /* ---------- 엔딩 화면 ---------- */
+  function showEnding(sum, isNew) {
+    lastSummary = sum;
+    paused = true;
+    clearTimeout(loopT);
+    clearTimeout(autoT);
+    if (S) S.pending = null;
+    $('mReflect').hidden = true;
+    var b = sum.birth;
+    var d = sum.death;
+    $('endType').textContent = sum.type.name;
+    $('endDesc').textContent = sum.type.desc;
+    $('endYears').textContent = b.year + ' — ' + d.year;
+    $('endBirth').innerHTML = '<b>' + b.year + '년 · ' + esc(b.region) + ' · ' + b.decile + '분위 · ' + (b.male ? '남' : '여') + '</b><br>' +
+      d.year + '년 ' + d.age + '세, ' + d.cause;
+    $('endCause').textContent = causeLine(sum);
+    $('endRank').textContent = '동기 4명 중 자산 ' + sum.rank.net + '위';
+    $('endStats').innerHTML =
+      esHtml('health', '건강', sum.stats.health) +
+      esHtml('money', '자산 지수', sum.stats.assetIdx) +
+      esHtml('know', '지식', sum.stats.know) +
+      esHtml('rel', '관계', sum.stats.rel);
+    $('endMoney').textContent = fmtMoney(sum.money.net);
+    $('endLines').innerHTML = sum.lines.map(function (l) { return esc(l); }).join(' ');
+
+    var memos = sum.memos || [];
+    $('memoCard').hidden = !memos.length;
+    $('endMemos').innerHTML = memos.map(function (m) {
+      return '<div class="memo"><em>' + m.age + '세</em><p>' + esc(m.t) + '</p></div>';
+    }).join('');
+
+    var allTl = (sum.timeline || []).slice();
+    var major = allTl.filter(function (e) { return e.imp >= 2; });
+    var shownTl = major.length >= 5 ? major : allTl;
+    shownTl.sort(function (a, b) { return a.y - b.y; });
+    var tlHtml = shownTl.map(function (e) {
+      return '<li><em>' + e.y + '</em><span>' + esc(e.t) + '</span></li>';
+    }).join('');
+    $('endTimeline').innerHTML = tlHtml || '<li><em>—</em><span>기록이 없습니다.</span></li>';
+    $('endTlCount').textContent = shownTl.length + '개 장면 / 전체 ' + allTl.length;
+
+    $('endPeers').innerHTML = sum.peers.map(function (p) {
+      return '<div class="peer"><div class="pt"><b>' + esc(p.name) + '</b><span>' + esc(p.region) + ' · ' + p.decile + '분위 · ' + (p.male ? '남' : '여') + '</span>' +
+        '<em>' + esc(p.type.name) + '</em></div>' +
+        '<p>' + esc(p.jobName) + ' · ' + (p.married ? '기혼' : '미혼') + (p.child ? ' · 자녀 ' + p.child : '') +
+        ' · 자산 <b>' + fmtMoney(p.net) + '</b> · 건강 ' + p.health + ' · ' + p.deathAge + '세</p></div>';
+    }).join('');
+    $('endPeerRank').textContent = '자산 ' + sum.rank.net + '위 / 건강 ' + sum.rank.health + '위';
+
+    showView('end');
+    renderPast();
+    if (isNew) toast('삶이 끝났습니다', sum.type.name + ' · 전생 기록에 저장했습니다');
+  }
+
+  function esHtml(k, label, v) {
+    return '<div class="es" data-s="' + k + '"><span>' + label + '</span><b>' + v + '</b><i>/ 100</i></div>';
+  }
+
+  function causeLine(sum) {
+    var age = sum.death.age;
+    var cause = sum.death.cause;
+    if (sum.type.id === 'long') return age + '년. 한 세기를 통과해 마지막 잔을 스스로 내려놓았습니다.';
+    if (cause === '병환') return '몸이 먼저 멈췄습니다. ' + age + '세, 남은 계획은 다음 사람의 몫이 되었습니다.';
+    if (age < 60) return '너무 이른 마무리였습니다. ' + age + '년의 삶이 남긴 것을 세어 봅니다.';
+    return '평범한 아침이 어느 날 마지막이 되었습니다. ' + age + '년, 그렇게 흘러갔습니다.';
+  }
+
+  /* ---------- 전생 기록 ---------- */
+  function renderPast() {
+    var list = $('pastList');
+    if (!list) return;
+    list.innerHTML = '';
+    $('pastEmpty').hidden = lives.length > 0;
+    $('pastCount').textContent = lives.length ? '최근 ' + lives.length + '개' : '최근 10개';
+    lives.forEach(function (l, i) {
+      var b = l.birth, d = l.death;
+      var row = D.createElement('button');
+      row.className = 'pastrow';
+      row.innerHTML = '<span class="pt"><b>' + esc(l.type.name) + ' · ' + b.year + '년 ' + esc(b.region) + '</b>' +
+        '<i>' + b.decile + '분위 · ' + (b.male ? '남' : '여') + ' · ' + d.age + '세 · ' + fmtMoney(l.money.net) + '</i></span>' +
+        '<em>보기</em>';
+      row.addEventListener('click', function () { showEnding(l, false); });
+      list.appendChild(row);
+    });
+  }
+
+  /* ---------- 카드 그리기 ---------- */
+  function cardDraw(sum) {
+    var W = 1080, H = 1350;
+    var c = D.createElement('canvas');
+    c.width = W; c.height = H;
+    var x = c.getContext('2d');
+    var PAD = 78;
+    var gold = '#EACB8C', gold3 = '#F6E3B8', ink = '#F7F5F0', ink2 = '#B9B4AA', muted = '#86817A', dim = '#615D57';
+    var sans = '"Pretendard", "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif';
+    var serif = '"Noto Serif KR", "Nanum Myeongjo", Georgia, serif';
+
+    x.fillStyle = '#0A0A0C';
+    x.fillRect(0, 0, W, H);
+    var g = x.createRadialGradient(W * 0.5, -H * 0.05, 0, W * 0.5, -H * 0.05, H * 0.85);
+    g.addColorStop(0, 'rgba(234,203,140,0.20)');
+    g.addColorStop(0.55, 'rgba(234,203,140,0.05)');
+    g.addColorStop(1, 'rgba(234,203,140,0)');
+    x.fillStyle = g;
+    x.fillRect(0, 0, W, H);
+    x.strokeStyle = 'rgba(234,203,140,0.22)';
+    x.lineWidth = 2;
+    x.strokeRect(38, 38, W - 76, H - 76);
+
+    function font(size, weight, fam) { x.font = (weight || 400) + ' ' + size + 'px ' + (fam || sans); }
+    function text(s, px, py, col, size, weight, fam, align) {
+      font(size, weight, fam);
+      x.fillStyle = col;
+      x.textAlign = align || 'left';
+      x.textBaseline = 'alphabetic';
+      x.fillText(s, px, py);
+    }
+    function wrap(s, maxW, size, weight, fam) {
+      font(size, weight, fam);
+      var words = String(s).split(' ');
+      var lines = [], cur = '';
+      for (var i = 0; i < words.length; i++) {
+        var t = cur ? cur + ' ' + words[i] : words[i];
+        if (x.measureText(t).width > maxW && cur) { lines.push(cur); cur = words[i]; }
+        else cur = t;
+      }
+      if (cur) lines.push(cur);
+      return lines;
+    }
+    function clip(s, maxW, size, weight, fam) {
+      font(size, weight, fam);
+      s = String(s);
+      if (x.measureText(s).width <= maxW) return s;
+      while (s.length > 1 && x.measureText(s + '…').width > maxW) s = s.slice(0, -1);
+      return s + '…';
+    }
+    function rule(y, alpha) {
+      var lg = x.createLinearGradient(PAD, 0, W - PAD, 0);
+      lg.addColorStop(0, 'rgba(234,203,140,' + (alpha || 0.4) + ')');
+      lg.addColorStop(1, 'rgba(234,203,140,0)');
+      x.strokeStyle = lg;
+      x.lineWidth = 1.5;
+      x.beginPath(); x.moveTo(PAD, y); x.lineTo(W - PAD, y); x.stroke();
+    }
+
+    /* 머리 */
+    text('대한민국 랜덤 인생', PAD, 122, gold, 30, 700);
+    text('80억 분의 1 · 한국판', W - PAD, 122, dim, 24, 600, sans, 'right');
+    rule(150, 0.45);
+
+    text('이 삶의 결', PAD, 224, muted, 26, 800);
+    var grad = x.createLinearGradient(PAD, 0, W - PAD, 0);
+    grad.addColorStop(0, '#FBF0D4');
+    grad.addColorStop(0.5, '#EACB8C');
+    grad.addColorStop(1, '#C08F45');
+    font(88, 700, serif);
+    x.fillStyle = grad;
+    x.textAlign = 'left';
+    var tw = x.measureText(sum.type.name).width;
+    var tsize = 88;
+    while (tw > W - PAD * 2 && tsize > 54) { tsize -= 4; font(tsize, 700, serif); tw = x.measureText(sum.type.name).width; }
+    x.fillText(sum.type.name, PAD, 310);
+
+    text(sum.type.desc, PAD, 374, ink2, 29, 400);
+
+    var b = sum.birth, d = sum.death;
+    text(b.year + '년 · ' + b.region + ' · ' + b.decile + '분위 · ' + (b.male ? '남' : '여'), PAD, 434, '#D9D2C4', 27, 600);
+    text(d.year + '년 ' + d.age + '세 · ' + d.cause + '  |  ' + sum.timeline.length + '개의 장면', PAD, 472, dim, 23, 500);
+    rule(504, 0.3);
+
+    /* 지표 */
+    var stats = [
+      { k: '건강', v: sum.stats.health, col: '#8FD3B0' },
+      { k: '자산', v: sum.stats.assetIdx, col: '#EACB8C' },
+      { k: '지식', v: sum.stats.know, col: '#BDB6EC' },
+      { k: '관계', v: sum.stats.rel, col: '#E3A79C' }
+    ];
+    var cw = (W - PAD * 2 - 24 * 3) / 4;
+    stats.forEach(function (s, i) {
+      var cx = PAD + i * (cw + 24);
+      text(s.k, cx, 550, muted, 21, 800);
+      text(String(s.v), cx, 610, s.col, 44, 800);
+      x.fillStyle = 'rgba(255,255,255,0.10)';
+      x.fillRect(cx, 630, cw, 6);
+      x.fillStyle = s.col;
+      x.fillRect(cx, 630, cw * clamp(s.v, 0, 100) / 100, 6);
+    });
+
+    /* 순자산 */
+    text('마지막 순자산', PAD, 702, muted, 21, 800);
+    var moneySize = 42;
+    font(moneySize, 800);
+    var mw = x.measureText(fmtMoney(sum.money.net)).width;
+    while (mw > W - PAD * 2 && moneySize > 26) { moneySize -= 2; font(moneySize, 800); mw = x.measureText(fmtMoney(sum.money.net)).width; }
+    text(fmtMoney(sum.money.net), PAD, 750, gold3, moneySize, 800);
+    rule(784, 0.3);
+
+    /* 타임라인 */
+    text('인생 타임라인', PAD, 830, muted, 21, 800);
+    var items = (sum.timeline || []).slice();
+    items.sort(function (a, b) { return a.y - b.y; });
+    var picks = [];
+    if (items.length) {
+      var mid = items.slice(1, items.length - 1);
+      var cand = mid.filter(function (e) { return e.imp >= 2; });
+      if (cand.length < 3) cand = mid;
+      var take = [];
+      if (cand.length <= 3) take = cand.slice();
+      else take = [cand[Math.floor(cand.length * 0.12)], cand[Math.floor(cand.length * 0.45)], cand[Math.floor(cand.length * 0.78)]];
+      picks = [items[0]].concat(take, items.length > 1 ? [items[items.length - 1]] : []);
+      picks = picks.filter(function (v, i, a) { return a.indexOf(v) === i; });
+    }
+    picks.sort(function (a, b) { return a.y - b.y; });
+    var y0 = 876;
+    picks.forEach(function (e, i) {
+      var yy = y0 + i * 38;
+      text(String(e.y), PAD, yy, '#C79A4E', 22, 800);
+      text(clip(e.t, W - PAD * 2 - 86, 22, 500), PAD + 86, yy, '#C9C3B7', 22, 500);
+    });
+
+    /* 동기 */
+    var py = y0 + picks.length * 38 + 34;
+    text('같은 해 태어난 동기', PAD, py, muted, 21, 800);
+    sum.peers.slice(0, 3).forEach(function (p, i) {
+      var yy = py + 36 + i * 30;
+      text(p.region + ' · ' + p.decile + '분위', PAD, yy, '#8E8981', 19, 600);
+      text(clip(p.jobName + ' · ' + fmtMoney(p.net) + ' · ' + p.type.name, 440, 19, 600), PAD + 210, yy, '#B7B1A6', 19, 600);
+      text(p.deathAge + '세', W - PAD, yy, '#7E7A73', 19, 700, sans, 'right');
+    });
+
+    /* 바 닥 */
+    x.fillStyle = 'rgba(234,203,140,0.16)';
+    x.fillRect(PAD, H - 132, W - PAD * 2, 1);
+    text('나도 뽑아보기', PAD, H - 88, muted, 20, 800);
+    text('korlife-richkingdom.deed.page', PAD, H - 52, gold, 26, 700);
+    text('리치킹덤', W - PAD, H - 52, dim, 21, 700, sans, 'right');
+    text('#대한민국랜덤인생', W - PAD, H - 88, dim, 19, 600, sans, 'right');
+
+    cardCanvas = c;
+    return c;
+  }
+
+  function downloadCard() {
+    if (!lastSummary) return;
+    $('busy').hidden = false;
+    setTimeout(function () {
+      try {
+        var c = cardDraw(lastSummary);
+        var name = '대한민국랜덤인생_' + lastSummary.birth.year + '_' + lastSummary.birth.region + '_' + lastSummary.type.name + '.png';
+        if (c.toBlob) {
+          c.toBlob(function (blob) {
+            var url = URL.createObjectURL(blob);
+            var a = D.createElement('a');
+            a.href = url; a.download = name;
+            D.body.appendChild(a); a.click();
+            setTimeout(function () { D.body.removeChild(a); URL.revokeObjectURL(url); }, 1200);
+            $('busy').hidden = true;
+            toast('인생 카드를 저장했습니다', '1080 × 1350 PNG · 스레드·카톡에 바로 올리세요');
+          }, 'image/png');
+        } else {
+          var a2 = D.createElement('a');
+          a2.href = c.toDataURL('image/png'); a2.download = name;
+          D.body.appendChild(a2); a2.click(); D.body.removeChild(a2);
+          $('busy').hidden = true;
+          toast('인생 카드를 저장했습니다', '1080 × 1350 PNG');
+        }
+      } catch (e) {
+        $('busy').hidden = true;
+        toast('저장하지 못했습니다', '잠시 뒤 다시 시도해 주세요');
+      }
+    }, 60);
+  }
+
+  function summaryText(sum) {
+    var b = sum.birth, d = sum.death;
+    var out = [];
+    out.push('[대한민국 랜덤 인생]');
+    out.push(b.year + '년 · ' + b.region + ' · ' + b.decile + '분위 · ' + (b.male ? '남' : '여'));
+    out.push(b.year + ' — ' + d.year + ' (' + d.age + '세)');
+    out.push('');
+    out.push('「' + sum.type.name + '」');
+    out.push(sum.type.desc);
+    out.push('');
+    out.push('건강 ' + sum.stats.health + ' · 자산 ' + sum.stats.assetIdx + ' · 지식 ' + sum.stats.know + ' · 관계 ' + sum.stats.rel);
+    out.push('마지막 순자산 ' + fmtMoney(sum.money.net));
+    out.push('');
+    var picks = (sum.timeline || []).slice().sort(function (a, c) { return a.y - c.y; });
+    var key = picks.filter(function (e) { return e.imp >= 2; }).slice(0, 6);
+    if (!key.length) key = picks.slice(0, 5);
+    key.forEach(function (e) { out.push('· ' + e.y + ' — ' + e.t); });
+    if ((sum.memos || []).length) {
+      out.push('');
+      out.push('내가 남긴 말');
+      sum.memos.forEach(function (m) { out.push('· ' + m.age + '세: ' + m.t); });
+    }
+    out.push('');
+    out.push('같은 해 태어난 동기 3명');
+    sum.peers.forEach(function (p) {
+      out.push('- ' + p.region + ' · ' + p.decile + '분위 · ' + p.jobName + ' · ' + fmtMoney(p.net) + ' · ' + p.type.name);
+    });
+    out.push(RK.COPY_TAIL);
+    return out.join('\n');
+  }
+
+  function copyText() {
+    if (!lastSummary) return;
+    var txt = summaryText(lastSummary);
+    function ok() { toast('결과 텍스트를 복사했습니다', '스레드·카톡에 그대로 붙여넣으세요'); }
+    function fallback() {
+      var ta = D.createElement('textarea');
+      ta.value = txt;
+      ta.style.position = 'fixed';
+      ta.style.left = '-9999px';
+      D.body.appendChild(ta);
+      ta.select();
+      try { D.execCommand('copy'); ok(); } catch (e) { toast('복사가 막혔습니다', '카드 PNG로 저장해 주세요'); }
+      D.body.removeChild(ta);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt).then(ok, fallback);
+    } else fallback();
+  }
+
+  /* ---------- 토스트 ---------- */
+  var toastT = null;
+  function toast(main, sub) {
+    var t = $('toast');
+    $('toastText').innerHTML = esc(main) + (sub ? '<i>' + esc(sub) + '</i>' : '');
+    t.hidden = false;
+    clearTimeout(toastT);
+    toastT = setTimeout(function () { t.hidden = true; }, 3400);
+  }
+
+  /* ---------- 시작 ---------- */
+  function beginLife() {
+    var b = drawBirth();
+    var tickets = $('tickets').children;
+    var vals = [
+      b.year + '년',
+      b.region.name,
+      b.decile + '분위',
+      b.male ? '남' : '여'
+    ];
+    for (var i = 0; i < tickets.length; i++) {
+      tickets[i].querySelector('b').textContent = vals[i];
+      tickets[i].classList.add('rev');
+      (function (el) { setTimeout(function () { el.classList.remove('rev'); }, 900); })(tickets[i]);
+    }
+    $('bStart').disabled = true;
+    setTimeout(function () {
+      newLife(b);
+      clearFeed();
+      showView('life');
+      render();
+      for (var j = 0; j < S.log.length; j++) addFeed(S.log[j]);
+      $('bStart').disabled = false;
+      toast('삶이 시작되었습니다', b.year + '년 ' + b.region.name + ' · ' + b.decile + '분위');
+    }, 1050);
+  }
+
+  function updatePauseBtn() {
+    var p = $('bPause');
+    if (!p) return;
+    $('icPause').hidden = paused;
+    $('icPlay').hidden = !paused;
+    p.setAttribute('aria-label', paused ? '계속' : '일시정지');
+  }
+  function updateAutoBtn() {
+    var b = $('bAuto');
+    b.classList.toggle('on', cfg.auto);
+    b.lastChild.textContent = cfg.auto ? 'ON' : 'OFF';
+  }
+  function setSpeed(n) {
+    cfg.spd = n;
+    saveCfg();
+    var btns = $('spd').children;
+    for (var i = 0; i < btns.length; i++) btns[i].classList.toggle('on', +btns[i].getAttribute('data-spd') === n);
+    if (S && S.alive && !paused) schedule();
+  }
+  function togglePause() {
+    if (!S || !S.alive) return;
+    paused = !paused;
+    updatePauseBtn();
+    renderNow();
+    if (paused) clearTimeout(loopT);
+    else if (!S.pending) schedule(300);
+  }
+  function toggleAuto() {
+    cfg.auto = !cfg.auto;
+    saveCfg();
+    updateAutoBtn();
+    if (cfg.auto && S && S.pending) {
+      if (S.pending.kind === 'choice') { clearTimeout(autoT); autoT = setTimeout(autoPick, 400); }
+      else if (S.pending.kind === 'reflect') { clearTimeout(autoT); autoT = setTimeout(function () { closeReflect(true); }, 500); }
+    }
+    toast(cfg.auto ? '자동 결정을 켰습니다' : '자동 결정을 껐습니다', cfg.auto ? '갈림길을 앱이 대신 고릅니다' : '이제 직접 고릅니다');
+  }
+
+  function restartToStart() {
+    paused = true;
+    clearTimeout(loopT);
+    clearTimeout(autoT);
+    $('mReflect').hidden = true;
+    S = null;
+    showView('start');
+    renderPast();
+  }
+
+  /* ---------- 이벤트 묶기 ---------- */
+  $('bStart').addEventListener('click', beginLife);
+  $('bPause').addEventListener('click', togglePause);
+  $('bAuto').addEventListener('click', toggleAuto);
+  $('bAgain').addEventListener('click', beginLife);
+  $('bPast2').addEventListener('click', restartToStart);
+  $('bPng').addEventListener('click', downloadCard);
+  $('bCopy').addEventListener('click', copyText);
+  $('rSave').addEventListener('click', function () { closeReflect(false); });
+  $('rSkip').addEventListener('click', function () { closeReflect(true); });
+  $('rMemo').addEventListener('keydown', function (e) { if (e.key === 'Enter') closeReflect(false); });
+  Array.prototype.forEach.call($('spd').children, function (b) {
+    b.addEventListener('click', function () { setSpeed(+b.getAttribute('data-spd')); });
+  });
+
+  /* ---------- 디버그 API ---------- */
+  window.__rk = {
+    RK: RK,
+    get state() { return S; },
+    get view() { return view; },
+    get lives() { return lives; },
+    get summary() { return lastSummary; },
+    get cfg() { return cfg; },
+    drawBirth: drawBirth,
+    drawYear: drawYear,
+    drawRegion: drawRegion,
+    newLife: newLife,
+    begin: beginLife,
+    startFixed: function (year, regionId, decile, male) {
+      clearTimeout(loopT);
+      clearTimeout(autoT);
+      var reg = null;
+      for (var i = 0; i < RK.REGIONS.length; i++) if (RK.REGIONS[i].id === regionId) reg = RK.REGIONS[i];
+      var b = { year: year, region: reg || RK.REGIONS[1], decile: decile || 5, male: male !== false };
+      newLife(b, true);
+      paused = true;
+      clearFeed();
+      showView('life');
+      render();
+      syncFeed(40);
+      updatePauseBtn();
+      return { year: b.year, region: b.region.name, decile: b.decile, male: b.male };
+    },
+    jumpStop: function (age) {
+      if (!S) return;
+      clearTimeout(loopT);
+      paused = true;
+      var g = 0;
+      while (S.alive && S.age < age && !S.pending && g++ < 220) step(true);
+      syncFeed(40);
+      render();
+      updatePauseBtn();
+    },
+    jumpStopYear: function (y) {
+      if (!S) return;
+      clearTimeout(loopT);
+      paused = true;
+      var g = 0;
+      while (S.alive && S.year < y && !S.pending && g++ < 220) step(true);
+      syncFeed(40);
+      render();
+      updatePauseBtn();
+    },
+    chooseFirstAvailable: function () {
+      if (!S || !S.pending || S.pending.kind !== 'choice') return -1;
+      var ch = S.pending.ch;
+      for (var i = 0; i < ch.opts.length; i++) {
+        if (reqOk(ch.opts[i].req)) { chooseOption(i, false); return i; }
+      }
+      return -1;
+    },
+    pause: function () { paused = true; clearTimeout(loopT); updatePauseBtn(); renderNow(); },
+    closeReflect: function (skip) { if (S && S.pending && S.pending.kind === 'reflect') closeReflect(!!skip); },
+    jump: function (age) {
+      if (!S) return;
+      clearTimeout(loopT);
+      paused = true;
+      var g = 0;
+      while (S.alive && S.age < age && g++ < 220) {
+        if (S.pending) {
+          if (S.pending.kind === 'choice') autoPick(); else closeReflect(true);
+          continue;
+        }
+        step(true);
+      }
+      syncFeed(40);
+      render();
+      updatePauseBtn();
+    },
+    jumpYear: function (y) {
+      if (!S) return;
+      clearTimeout(loopT);
+      paused = true;
+      var g = 0;
+      while (S.alive && S.year < y && g++ < 220) {
+        if (S.pending) {
+          if (S.pending.kind === 'choice') autoPick(); else closeReflect(true);
+          continue;
+        }
+        step(true);
+      }
+      syncFeed(40);
+      render();
+      updatePauseBtn();
+    },
+    step: function () { step(false); },
+    choose: chooseOption,
+    resume: function () { paused = false; updatePauseBtn(); if (S && !S.pending) schedule(200); },
+    auto: function (on) { cfg.auto = !!on; updateAutoBtn(); },
+    speed: setSpeed,
+    fastForward: function () {
+      var g = 0;
+      while (S && S.alive && g++ < 400) {
+        if (S.pending) {
+          if (S.pending.kind === 'choice') { cfg.auto = true; autoPick(); }
+          else { closeReflect(true); }
+          continue;
+        }
+        step(true);
+      }
+      if (S && !S.alive) finishLife();
+      return lastSummary;
+    },
+    simulate: function (n) {
+      var res = [];
+      for (var i = 0; i < n; i++) {
+        clearTimeout(loopT);
+        clearTimeout(autoT);
+        var b = drawBirth();
+        newLife(b, true);
+        paused = true;
+        var g = 0;
+        while (S && S.alive && g++ < 420) {
+          if (S.pending) {
+            if (S.pending.kind === 'choice') autoPick(); else closeReflect(true);
+            continue;
+          }
+          step(true);
+        }
+        var sm = buildSummary();
+        res.push({
+          type: sm.type.id, net: sm.money.net, age: sm.death.age, stats: sm.stats,
+          track: sm.flags.track, child: sm.flags.child, married: sm.flags.married,
+          peers: sm.peers.map(function (p) { return p.net; }), tl: sm.timeline.length
+        });
+      }
+      S = null;
+      showView('start');
+      renderPast();
+      return res;
+    },
+    card: function () { return lastSummary ? cardDraw(lastSummary) : null; },
+    text: function () { return lastSummary ? summaryText(lastSummary) : ''; },
+    summaryOf: function (sum) { return cardDraw(sum); },
+    save: saveLife,
+    resetAll: function () { try { localStorage.removeItem(LS_REC); localStorage.removeItem(LS_CFG); } catch (e) {} lives = []; renderPast(); },
+    pushPending: function (id) {
+      if (!S) return;
+      var ch = null;
+      for (var i = 0; i < RK.HISTORY_CHOICES.length; i++) if (RK.HISTORY_CHOICES[i].id === id) ch = RK.HISTORY_CHOICES[i];
+      if (ch) { S.doneIds[ch.id] = 0; setChoice(ch); }
+    },
+    logCount: function () { return S ? S.log.length : 0; }
+  };
+
+  /* ---------- 서비스워커 ---------- */
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('sw.js').catch(function () {});
+    });
+  }
+
+  /* ---------- 시작 ---------- */
+  loadStore();
+  renderPast();
+  setSpeed(cfg.spd);
+  updateAutoBtn();
+  showView('start');
+  window.__rkReady = true;
+})();
+
+</script>
+</body>
+</html>

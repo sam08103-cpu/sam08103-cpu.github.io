@@ -1,0 +1,37 @@
+{
+  "name": "부업·대박 복채방 — 목탁·소원지·황금 부적",
+  "short_name": "복채방",
+  "description": "고즈넉한 한옥 신당에서 목탁을 두드리고 염주를 돌리고 소원지를 걸어 보세요. 공덕이 쌓이면 오늘의 재물운과 황금 부적이 열립니다.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#080A11",
+  "theme_color": "#080A11",
+  "lang": "ko",
+  "dir": "ltr",
+  "categories": [
+    "lifestyle",
+    "entertainment"
+  ],
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
