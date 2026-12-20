@@ -965,7 +965,7 @@ svg{display:block}
     } else if (dChk <= 0) {
       dCard = '이미 카드 소득공제 한도(기본 ' + man(baseLimit) + '만원 + 추가 ' + man(addLimit) + '만원)를 다 채웠거나 전환이 공제를 늘리지 않아요.';
     } else {
-      dCard = '12월 남은 지출 <b>' + man(spend) + '만원</b>을 체크카드로 결제하면 소득공제 +' + man(dChk) + '만원 → 세금 약 <b>' + won(cardSwitch) + '</b> 절감. 신용카드로 결제하면 ' + won(dCrd * taxMul) + ' 절감이라 ' + (dChk >= dCrd ? '체크카드' : '신용카드') + '가 유리해요.';
+      dCard = '12월 남은 지출 <b>' + man(spend) + '만원</b>을 체크카드로 결제하면 소득공제 +' + man(dChk) + '만원 → 세금 약 <b>' + won(cardSwitch) + '</b> 절감. 신용카드로 결제하면 ' + won(dCrd * taxMul) + ' 절감이라 ' + (dChk > dCrd ? '체크카드' : dChk < dCrd ? '신용카드' : '둘 다') + (dChk === dCrd ? ' 같아요 — 아직 문턱 구간이라 결제수단 차이가 없어요.' : '가 유리해요.');
     }
     var cardDedPct = c0.deduct / (baseLimit + addLimit) * 100;
     tasks.push({
@@ -1208,7 +1208,7 @@ svg{display:block}
     } else if (r.dChk <= 0) {
       adv = '→ 입력한 12월 지출을 체크카드로 결제해도 소득공제가 더 늘지 않아요(한도 소진 또는 전환 효과 없음).';
     } else {
-      adv = '→ 12월 남은 지출 <b>' + man(r.spend) + '만원</b>: 체크카드 결제 시 세금 약 <b>' + won(r.cardSwitch) + '</b> 절감 vs 신용카드 결제 시 ' + won(r.dCrd * r.taxMul) + ' 절감 → <b>' + (r.dChk >= r.dCrd ? '체크카드가 유리해요' : '신용카드가 유리해요') + '</b>.';
+      adv = '→ 12월 남은 지출 <b>' + man(r.spend) + '만원</b>: 체크카드 결제 시 세금 약 <b>' + won(r.cardSwitch) + '</b> 절감 vs 신용카드 결제 시 ' + won(r.dCrd * r.taxMul) + ' 절감 → <b>' + (r.dChk > r.dCrd ? '체크카드가 유리해요' : r.dChk < r.dCrd ? '신용카드가 유리해요' : '둘 다 같아요(아직 문턱 구간)') + '</b>.';
     }
     adv += ' 전통시장·대중교통은 40%, 문화체육(도서·공연·영화·수영장·헬스장)은 30%(총급여 7,000만원 이하)예요.';
     $('#cardAdvice').innerHTML = adv;
